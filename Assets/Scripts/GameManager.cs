@@ -103,6 +103,8 @@ public class GameManager : MonoBehaviour
 
     private void CheckFullRows()
     {
+        int clearedRows = 0;
+
         for (int y = 0; y < 20; y++)
         {
             if (IsRowFull(y))
@@ -110,8 +112,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Full row: " + y);
                 ClearRow(y);
                 MoveRowsDown(y);
+                clearedRows++;
                 y--;
             }
+        }
+
+        if (clearedRows > 0)
+        {
+            Debug.Log("Cleared rows: " + clearedRows);
         }
     }
 
