@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("Piece landed!");
             RegisterPiece(activePiece);
+            CheckFullRows();
             activePiece = null;
             SpawnPiece();
         }
@@ -86,5 +87,16 @@ public class GameManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void CheckFullRows()
+    {
+        for (int y = 0; y < 20; y++)
+        {
+            if (IsRowFull(y))
+            {
+                Debug.Log("Full row: " + y);
+            }
+        }
     }
 }
