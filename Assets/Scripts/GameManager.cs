@@ -98,6 +98,7 @@ public class GameManager : MonoBehaviour
             if (IsRowFull(y))
             {
                 Debug.Log("Full row: " + y);
+                ClearRow(y);
             }
         }
     }
