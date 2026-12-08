@@ -1,0 +1,26 @@
+# BlockFall Architecture
+
+## Responsibilities
+
+| Component | Role |
+| --- | --- |
+| [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
+| [SquarePiece](../Assets/Prefabs/SquarePiece.prefab) | Groups four 1×1 blocks under a movable root. |
+| [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
+| [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the square prefab and the TextMeshPro score label. |
+
+## Board Coordinates
+
+The grid spans X = −5 to 5 and Y = −10 to 10 in world space. A block in the bottom-left cell has its center at `(-4.5, -9.5)`. The conversion `(FloorToInt(x + 5), FloorToInt(y + 10))` maps that center to index `(0, 0)`. Valid indices are X = 0–9 and Y = 0–19.
+
+Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains a locked block. `placedBlocks` stores the corresponding `Transform`, which lets the manager move or destroy each block. The active piece stays outside these arrays until it locks.
+
+## Landing and Spawn Sequence
+
+1. At startup, the manager creates the `PlacedBlocks` container and spawns a square at `(-1, 8, 0)`. The four starting cells are columns 4–5 and rows 18–19.
+2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The square locks once downward movement is blocked, or when Hard Drop finishes.
+3. `RegisterPiece()` stores the four block references and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
+4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
+5. The manager counts the rows cleared in this landing. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the total, and writes it to the serialized `TMP_Text` reference.
+6. The manager clears its active-piece reference and checks the four starting cells. If any are occupied, it logs `Game Over!` and leaves the board in place. Otherwise it spawns a new square.

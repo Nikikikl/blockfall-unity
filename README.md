@@ -1,14 +1,33 @@
 # BlockFall
 
-## Project Overview
-
-BlockFall is an original 2D falling-block game prototype built with Unity 6.6, C#, and Unity's Universal 2D rendering setup (URP). It is a first game project for learning Unity and building game systems in small steps. The goal is to place falling pieces on a 10×20 board and clear completed rows. A free browser release on itch.io is planned.
+BlockFall is a playable falling-block prototype and a first project for learning Unity and C#. It uses Unity 6.6 and the Universal 2D renderer (URP). Development advances in small steps so each change can be reviewed and tested on its own.
 
 ## Current Status
 
-The scene creates a 10×20 grid and spawns one cyan 2×2 square at the top. You can move it sideways, speed up its fall, or drop it in one frame. The square locks when it can no longer move down, and the game records the four cells it occupies.
+Place cyan 2×2 squares on a 10×20 board. A square locks when it can no longer fall, and the next one spawns if the starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
+
+Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
+
+| Rows cleared in one landing | Points added |
+| --- | ---: |
+| 1 | 100 |
+| 2 | 300 |
+| 3 | 500 |
+| 4 | 800 |
+
+## Controls
+
+Click inside the Game view in Play Mode to give it keyboard focus.
+
+| Input | Action |
+| --- | --- |
+| Left Arrow / Right Arrow | Move one cell per press if the destination is clear. |
+| Hold Down Arrow | Soft Drop. The fall interval drops from one second to 0.1 seconds. |
+| Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
 
 ## Gameplay Screenshots
+
+These Unity screenshots show earlier milestones, from the empty board to the first piece landing.
 
 | Playfield setup | Square piece spawn |
 | --- | --- |
@@ -21,53 +40,6 @@ The scene creates a 10×20 grid and spawns one cyan 2×2 square at the top. You 
 **Landing**. The square locks at the bottom, and the Unity Console shows one `Piece landed!` message.
 
 <img src="docs/images/piece-landed.png" alt="Square at the bottom of the board with one Piece landed message in the Unity Console" width="520">
-
-## Development Milestones
-
-1. Set up the Unity project and drew a centered 10×20 grid. An orthographic camera frames the full board in a portrait Game view.
-2. Built the first 2×2 square from four cyan blocks.
-3. Added left and right arrow controls and checked the side boundaries.
-4. Added automatic falling, one cell at a time.
-5. Added Soft Drop on Down Arrow and Hard Drop on Space.
-6. Locked the piece on landing and disabled further movement.
-7. Saved the square as `SquarePiece.prefab` and used `GameManager` to create it when the scene starts.
-8. Added a record of occupied cells and checked each move against the board edges and those cells.
-9. Moved creation into `SpawnPiece()` so a future game loop can reuse it. Today, only `Start()` calls it.
-
-## Controls
-
-Click inside the Game view in Play Mode before using the keyboard.
-
-| Input | Action |
-| --- | --- |
-| Left Arrow / Right Arrow | Move one cell per press if the destination is clear. |
-| Hold Down Arrow | Soft Drop. Try to fall one cell every 0.1 seconds. Release to restore the normal one-second interval. |
-| Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
-
-## Project Structure
-
-| Path | Purpose |
-| --- | --- |
-| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the camera, grid, and game manager. |
-| [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable square piece with four blocks and a movement component. |
-| [Assets/Scripts/BoardGrid.cs](Assets/Scripts/BoardGrid.cs) | Draws the grid when the scene starts. |
-| [Assets/Scripts/PieceMovement.cs](Assets/Scripts/PieceMovement.cs) | Reads keyboard input, checks moves, and locks the piece. |
-| [Assets/Scripts/GameManager.cs](Assets/Scripts/GameManager.cs) | Spawns the first piece and records occupied cells. |
-| [Assets/Settings/](Assets/Settings/) | Rendering, input, and scene template assets. |
-| [Assets/Welcome/](Assets/Welcome/) | Welcome content from the Unity 2D template. |
-| [Packages/](Packages/) | Unity package list and locked package versions. |
-| [ProjectSettings/](ProjectSettings/) | Unity version and project settings. |
-| [docs/images/](docs/images/) | Screenshots from the project's milestones. |
-
-Keep `.meta` files with their assets. Unity uses the identifiers in them to find assets referenced by scenes and prefabs. See [AGENTS.md](AGENTS.md) for the project workflow.
-
-## How It Works
-
-**BoardGrid** draws 11 vertical and 21 horizontal lines using Unity's `SpriteRenderer`, which draws 2D images. The lines are one Unity unit apart. The board runs from X = −5 to 5 and Y = −10 to 10, with the lower-left cell at index `(0, 0)`.
-
-**SquarePiece and PieceMovement.** A prefab is a saved object you can create copies of. This prefab groups four block objects under one parent so they move together. `PieceMovement` reads keys through the Unity Input System. Before moving, `CanMove()` works out the destination cell of each block and asks `GameManager.IsCellFree()` whether the cell is inside the board and empty. The piece locks when the step below it is blocked.
-
-**GameManager** calls `SpawnPiece()` at startup to create the square at `(-1, 8, 0)`. The manager stores a 10×20 array named `occupiedCells`, with one true-or-false value per cell. When the piece locks, `WorldToCell()` maps each block's world position to a column and row. The manager marks all four cells as occupied, logs `Piece landed!` once, and clears its reference to the active piece.
 
 ## Getting Started
 
@@ -98,7 +70,7 @@ git clone https://github.com/Nikikikl/blockfall-unity.git
 3. Open the project with `6000.6.9f1`.
 4. Wait for Unity to import the assets, download the project's packages, and compile the scripts. Keep an internet connection available for the first import.
 
-Open this existing project; there is no need to create another project from a template.
+Select the extracted project in the Hub to open it.
 
 ### 4. Run the scene
 
@@ -111,25 +83,40 @@ Open this existing project; there is no need to create another project from a te
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-A cyan square appears at the top of the board and starts falling. Click inside the **Game** view to give it keyboard focus, then try the controls above. Press **Space** to drop the piece to the bottom. It should stay in place, and the **Console** should show one `Piece landed!` message.
+A cyan square appears at the top of the board, and **Score: 0** appears above it. Click inside the **Game** view and press **Space**. The square should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
+## How It Works
+
+`BoardGrid` draws a one-unit grid spanning X = −5 to 5 and Y = −10 to 10. Board indices start at the lower-left cell `(0, 0)`. `PieceMovement` translates the square in whole-cell steps after checking each block's destination against the board edges and occupied cells.
+
+When a piece locks, `GameManager` records occupancy in `occupiedCells` and stores individual block transforms in `placedBlocks`. It moves those blocks into the `PlacedBlocks` scene container and destroys the empty square parent. The manager clears full rows, shifts the remaining blocks and both arrays together, then updates the score once for the landing. It checks the spawn cells before creating the next square. See the [architecture notes](docs/ARCHITECTURE.md) for the coordinate conversion and the full sequence.
+
+## Project Structure
+
+| Path | Purpose |
+| --- | --- |
+| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, and score canvas. |
+| [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable four-block square. |
+| [Assets/Scripts/](Assets/Scripts/) | Grid drawing, piece movement, and the game loop. |
+| [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
+| [Assets/Settings/](Assets/Settings/) | Rendering and input assets. |
+| [Packages/](Packages/) and [ProjectSettings/](ProjectSettings/) | Package versions, Unity version, and project configuration. |
+| [docs/](docs/) | Architecture, testing, and milestone screenshots. |
+
+## Verification and Known Limitations
+
+Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. The one-, three-, and four-row score values were reviewed in code. See the [test record and remaining checks](docs/TESTING.md).
+
+The prototype uses one square shape. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
+
 ## Development Roadmap
 
-- [x] Draw the grid and frame it with an orthographic camera.
-- [x] Move the square and enforce the board boundaries.
-- [x] Add automatic falling, Soft Drop, Hard Drop, and locking.
-- [x] Spawn the initial square from a prefab and record its occupied cells.
-- [x] Check moves against boundaries and occupied cells.
-- [ ] Spawn the next piece on landing and test stacking in Play Mode.
-- [ ] Add more piece shapes, random selection, and rotation.
-- [ ] Clear full rows and add scoring, levels, and game over.
-- [ ] Add restart, pause, a next-piece preview, menus, and audio.
-- [ ] Build and test the browser version, then publish on itch.io.
-
-## Known Limitations
-
-- Each Play Mode run uses one square. Restart Play Mode to try another drop.
-- The movement code checks occupied cells. Stacking and collisions between separate pieces still need Play Mode testing once the next piece can spawn.
-- The camera has a fixed size, so a very narrow Game view can crop the board. A browser release is still planned.
+- [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
+- [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
+- [x] Clear full rows and shift blocks, including consecutive rows.
+- [x] Score each landing and display the total.
+- [ ] Add more shapes, rotation, and random piece selection.
+- [ ] Add levels, restart, pause, a next-piece preview, menus, and audio.
+- [ ] Build and test a browser version for itch.io.

@@ -10,13 +10,17 @@ BlockFall is a first learning project: an original 2D falling-block game built w
 
 ## Incremental workflow
 
+- The developer implements gameplay in VS Code and Unity. Codex reviews the changes, runs available checks, and helps with Git.
+- Work in small, numbered steps. A typical batch contains about five completed steps, each in its own sequential commit and published together with one normal push when requested.
 - Implement only the requested task in small, independently testable changes. Start the next development stage only when asked.
 - Explain what changed and why in plain language. Help the developer understand the C# and Unity concepts involved.
+- Update the README and relevant notes in `docs/` after major milestones. Keep documentation commits separate from gameplay commits.
 
 ## Testing and verification
 
 - Check the modified code and relevant project files. Give exact steps and expected results for testing each change in the Unity Editor.
 - Claim that Unity compilation, Play Mode, or a Web build succeeded only after verifying it. Report what was not verified and any unresolved issues.
+- Attribute manual Play Mode results to the developer when Codex has only reviewed the source or run standalone checks.
 
 ## Git safety
 
