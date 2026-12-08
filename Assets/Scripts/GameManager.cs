@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject squarePiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
+    private Transform[,] placedBlocks = new Transform[10, 20];
 
     void Start()
     {
