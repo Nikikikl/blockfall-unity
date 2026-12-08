@@ -1,4 +1,5 @@
 
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     private Transform[,] placedBlocks = new Transform[10, 20];
     private Transform placedBlocksParent;
     private int score = 0;
+    [SerializeField] private TMP_Text scoreText;
 
     void Start()
     {
@@ -180,5 +182,6 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log("Score: " + score);
+        scoreText.text = "Score: " + score;
     }
 }

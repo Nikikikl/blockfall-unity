@@ -693,6 +693,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   squarePiecePrefab: {fileID: 3835945524733648279, guid: 23adc5dd039894625a31828aec64742d, type: 3}
+  scoreText: {fileID: 2599576}
 --- !u!1 &1694376372
 GameObject:
   m_ObjectHideFlags: 0
