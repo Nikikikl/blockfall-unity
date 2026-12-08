@@ -59,12 +59,19 @@ public class GameManager : MonoBehaviour
 
     private void RegisterPiece(PieceMovement piece)
     {
-        foreach (Transform block in piece.transform)
+        while (piece.transform.childCount > 0)
         {
+            Transform block = piece.transform.GetChild(0);
+
             Vector2Int cell = WorldToCell(block.position);
+
             occupiedCells[cell.x, cell.y] = true;
             placedBlocks[cell.x, cell.y] = block;
+
+            block.SetParent(null);
         }
+
+        Destroy(piece.gameObject);
     }
 
     public bool IsCellFree(Vector2Int cell)
