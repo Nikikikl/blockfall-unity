@@ -99,6 +99,7 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("Full row: " + y);
                 ClearRow(y);
+                MoveRowsDown(y);
             }
         }
     }
