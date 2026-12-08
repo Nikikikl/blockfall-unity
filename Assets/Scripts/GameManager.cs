@@ -116,4 +116,24 @@ public class GameManager : MonoBehaviour
             occupiedCells[x, row] = false;
         }
     }
+
+    private void MoveRowsDown(int clearedRow)
+    {
+        for (int y = clearedRow + 1; y < 20; y++)
+        {
+            for (int x = 0; x < 10; x++)
+            {
+                if (placedBlocks[x, y] != null)
+                {
+                    placedBlocks[x, y].position += Vector3.down;
+
+                    placedBlocks[x, y - 1] = placedBlocks[x, y];
+                    occupiedCells[x, y - 1] = true;
+
+                    placedBlocks[x, y] = null;
+                    occupiedCells[x, y] = false;
+                }
+            }
+        }
+    }
 }
