@@ -63,6 +63,7 @@ public class GameManager : MonoBehaviour
         {
             Vector2Int cell = WorldToCell(block.position);
             occupiedCells[cell.x, cell.y] = true;
+            placedBlocks[cell.x, cell.y] = block;
         }
     }
 
