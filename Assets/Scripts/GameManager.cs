@@ -74,4 +74,17 @@ public class GameManager : MonoBehaviour
 
         return !occupiedCells[cell.x, cell.y];
     }
+
+    private bool IsRowFull(int row)
+    {
+        for (int x = 0; x < 10; x++)
+        {
+            if (!occupiedCells[x, row])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
