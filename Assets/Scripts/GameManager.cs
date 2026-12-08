@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     private bool[,] occupiedCells = new bool[10, 20];
     private Transform[,] placedBlocks = new Transform[10, 20];
     private Transform placedBlocksParent;
+    private int score = 0;
 
     void Start()
     {
