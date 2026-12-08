@@ -101,4 +101,18 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    private void ClearRow(int row)
+    {
+        for (int x = 0; x < 10; x++)
+        {
+            if (placedBlocks[x, row] != null)
+            {
+                Destroy(placedBlocks[x, row].gameObject);
+                placedBlocks[x, row] = null;
+            }
+
+            occupiedCells[x, row] = false;
+        }
+    }
 }
