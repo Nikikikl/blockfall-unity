@@ -7,9 +7,11 @@ public class GameManager : MonoBehaviour
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
     private Transform[,] placedBlocks = new Transform[10, 20];
+    private Transform placedBlocksParent;
 
     void Start()
     {
+        placedBlocksParent = new GameObject("PlacedBlocks").transform;
         SpawnPiece();
     }
 
@@ -68,7 +70,7 @@ public class GameManager : MonoBehaviour
             occupiedCells[cell.x, cell.y] = true;
             placedBlocks[cell.x, cell.y] = block;
 
-            block.SetParent(null);
+            block.SetParent(placedBlocksParent);
         }
 
         Destroy(piece.gameObject);
