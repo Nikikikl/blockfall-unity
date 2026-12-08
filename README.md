@@ -27,6 +27,36 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 
 ## Gameplay Screenshots
 
+### Stacking and continuous spawning
+
+Landed squares stay on the board as the next square falls.
+
+<img src="docs/images/multiple-placed-pieces.png" alt="Unity Game view with several cyan squares filling the bottom two rows and another square falling above them" width="760">
+
+### Row detection, clearing, and shifting
+
+**Earlier development milestone.** The Console reports four full rows while those rows are still visible. This capture comes from the row detection stage before automatic clearing.
+
+<img src="docs/images/completed-rows-before-clear.png" alt="Unity Game view with four complete bottom rows and Console entries for Full row 0 through Full row 3" width="760">
+
+After two consecutive rows clear, the blocks above them shift down and the next square falls into view.
+
+<img src="docs/images/row-clearing-and-shift.png" alt="Post-clear board with cyan blocks near the bottom, a new square near the top, and two Full row 2 entries in the Console" width="760">
+
+### Game Over
+
+A stack reaches the spawn area. The Console reports `Game Over!` when the next square cannot spawn.
+
+<img src="docs/images/game-over.png" alt="Cyan stack reaching the top of the board and a Game Over message in the Unity Console" width="760">
+
+### Dynamic scoring
+
+After two double clears, the TextMeshPro label shows **Score: 600**, matching the Console.
+
+<img src="docs/images/dynamic-score-ui.png" alt="Score 600 above the board, with Console totals of 300 and 600 after two double clears" width="760">
+
+### Early playfield and controls
+
 These Unity screenshots show earlier milestones, from the empty board to the first piece landing.
 
 | Playfield setup | Square piece spawn |
