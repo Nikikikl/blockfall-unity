@@ -93,6 +93,12 @@ public class GameManager : MonoBehaviour
         if (!CanSpawnPiece(selectedPrefab, spawnPosition))
         {
             Debug.Log("Game Over!");
+
+            if (nextPiecePreview != null)
+            {
+                nextPiecePreview.Clear();
+            }
+
             return;
         }
 
