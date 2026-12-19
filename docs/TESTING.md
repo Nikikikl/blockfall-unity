@@ -23,25 +23,29 @@ For step 97, the developer checked that an empty prefab array reports `No piece 
 
 For step 98, the developer confirmed both piece colors remain visible after landing.
 
+## Mixed-Piece Integration (Step 108)
+
+The developer reported all four shapes appearing, support for three-, four-, and five-block pieces, and working rotation, movement, landing, and stacking. Piece colors remained visible. Two rows cleared in separate events, taking the score from 0 to 100 to 200. The Console showed zero errors and warnings.
+
 ## Remaining Checks
 
-- Confirm row clearing and score updates with a mix of squares and lines. Earlier manual scoring checks used squares.
-- The switch values for one, three, and four rows were checked in source. Those cases have no reported Play Mode verification.
+- Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
+- The switch values for three and four rows were checked in source. Those cases have no reported Play Mode verification.
 - Try several Game view sizes and aspect ratios. The score is a top-center 18 px label on a constant-pixel-size canvas, so the scale and spacing relative to the board can vary.
 - Verify a Web build and browser behavior before release.
 
 ## Rotation and Spawn Checks
 
-These Unity checks still need confirmation. Standalone compilation and coordinate checks do not constitute a Play Mode pass.
+Step 108 confirmed general rotation and mixed-piece play. The targeted checks below still need individual confirmation in Unity, including successful kicks at both walls.
 
 | Scenario | Expected result |
 | --- | --- |
-| Start Play Mode until both shapes spawn | Both appear centered with their highest blocks in row 19. |
+| Inspect a fresh spawn for each shape | The highest blocks occupy row 19 and the prefab is centered as closely as the grid permits. |
 | Press X, Z, and Up Arrow on a falling line | X turns clockwise, Z turns counterclockwise, and Up Arrow has no effect. |
 | Turn a vertical line back to horizontal near each wall | A valid horizontal offset lets the turn succeed without crossing the board edge. |
 | Attempt a turn where all offsets hit a boundary or placed blocks | The turn leaves the piece orientation and position unchanged. |
-| Turn a square in open space | Its footprint may move around its corner pivot while staying aligned to the grid. |
-| Clear rows using a mix of squares and lines | Completed rows disappear, blocks above shift down, and the score matches the number cleared. |
+| Turn a square in open space | The square turns in place and keeps the same footprint. |
+| Clear multiple rows in a single landing with mixed pieces | Completed rows disappear, blocks above shift down, and the score matches the number cleared together. |
 
 ## Import and Repository Notes
 

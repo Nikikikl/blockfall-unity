@@ -5,7 +5,7 @@
 | Component | Role |
 | --- | --- |
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
-| [SquarePiece](../Assets/Prefabs/SquarePiece.prefab) and [LinePiece](../Assets/Prefabs/LinePiece.prefab) | Group four 1×1 blocks under a movable root. |
+| [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
 | [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to both piece prefabs and the TextMeshPro score label. |
@@ -20,9 +20,9 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at least one entry, and contains no missing references. Invalid configuration stops spawning and reports an error in the Console.
 
-1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab and spawns it at X = −1, Z = 0. The spawn Y is `9.5 - highestBlockY`, where `highestBlockY` is the maximum child-block local Y. The square starts at Y = 8 and the line at Y = 9. Both footprints occupy centered columns. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
+1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The odd-width stair sits half a cell left of the board center. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
-3. `RegisterPiece()` stores the four block references and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
+3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager counts the rows cleared in this landing. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the total, and writes it to the serialized `TMP_Text` reference.
 6. The manager clears its active-piece reference and selects another prefab with `Random.Range()`. If any of its starting cells are occupied, it logs `Game Over!` and leaves the board in place. Otherwise it spawns that piece.
@@ -33,4 +33,4 @@ A quarter-turn is applied only after every rotated block passes the same board b
 
 The rotation checks horizontal offsets in order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.
 
-`rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. LinePiece uses `(1, 0, 0)`. SquarePiece uses the root origin, which is at a corner of its footprint. Its occupied cells can move when it turns.
+`rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. SquarePiece and CornerPiece use `(1, 1, 0)`. LinePiece uses `(1, 0, 0)` and StairPiece uses `(1.5, 1.5, 0)`. The square keeps the same occupied cells when it turns in place.

@@ -4,7 +4,7 @@ BlockFall is a playable falling-block prototype and a first project for learning
 
 ## Current Status
 
-Place turquoise 2×2 squares and golden-orange four-block lines on a 10×20 board. A piece locks when it can no longer fall. The game randomly selects the next prefab and spawns it if its starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
+Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. The four shapes contain three, four, or five blocks. A piece locks when it can no longer fall. The game randomly selects the next prefab and spawns it if its starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
 
 Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
 
@@ -77,7 +77,7 @@ Select the extracted project in the Hub to open it.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-A square or line appears at the top of the board, and **Score: 0** appears above it. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
+One of the four shapes appears near the top center, and **Score: 0** appears above it. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
@@ -94,6 +94,8 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 | [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, and score canvas. |
 | [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable four-block square. |
 | [Assets/Prefabs/LinePiece.prefab](Assets/Prefabs/LinePiece.prefab) | Horizontal four-block piece. |
+| [Assets/Prefabs/CornerPiece.prefab](Assets/Prefabs/CornerPiece.prefab) | Purple three-block corner. |
+| [Assets/Prefabs/StairPiece.prefab](Assets/Prefabs/StairPiece.prefab) | Pink five-block staircase. |
 | [Assets/Scripts/](Assets/Scripts/) | Grid drawing, piece movement, and the game loop. |
 | [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
 | [Assets/Settings/](Assets/Settings/) | Rendering and input assets. |
@@ -102,9 +104,9 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 ## Verification and Known Limitations
 
-Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. The one-, three-, and four-row score values were reviewed in code. See the [test record and remaining checks](docs/TESTING.md).
+Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. In a later mixed-piece run, the developer cleared two rows in separate events and observed the score advance from 0 to 100 to 200. Three- and four-row scoring still have no reported Play Mode verification. See the [test record and remaining checks](docs/TESTING.md).
 
-The prototype has two shapes. Square rotation can shift its footprint because its pivot is at a corner. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
+The prototype has four shapes. The square rotates around its center and keeps the same footprint. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
 
 ## Development Roadmap
 
@@ -114,6 +116,7 @@ The prototype has two shapes. Square rotation can shift its footprint because it
 - [x] Score each landing and display the total.
 - [x] Add a horizontal line and randomly select between the two prefabs.
 - [x] Add clockwise and counterclockwise rotation, horizontal wall kicks, and a configurable pivot.
+- [x] Add CornerPiece and StairPiece, center spawns from prefab geometry, and verify mixed-piece play.
 - [ ] Add more shapes.
 - [ ] Add levels, restart, pause, a next-piece preview, menus, and audio.
 - [ ] Build and test a browser version for itch.io.
