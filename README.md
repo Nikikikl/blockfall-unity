@@ -92,6 +92,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 | --- | --- |
 | [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, and score canvas. |
 | [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable four-block square. |
+| [Assets/Prefabs/LinePiece.prefab](Assets/Prefabs/LinePiece.prefab) | Horizontal four-block piece. |
 | [Assets/Scripts/](Assets/Scripts/) | Grid drawing, piece movement, and the game loop. |
 | [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
 | [Assets/Settings/](Assets/Settings/) | Rendering and input assets. |

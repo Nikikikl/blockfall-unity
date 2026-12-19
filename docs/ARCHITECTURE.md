@@ -5,7 +5,7 @@
 | Component | Role |
 | --- | --- |
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
-| [SquarePiece](../Assets/Prefabs/SquarePiece.prefab) | Groups four 1×1 blocks under a movable root. |
+| [SquarePiece](../Assets/Prefabs/SquarePiece.prefab) and [LinePiece](../Assets/Prefabs/LinePiece.prefab) | Group four 1×1 blocks under a movable root. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
 | [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the square prefab and the TextMeshPro score label. |
