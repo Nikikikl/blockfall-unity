@@ -30,3 +30,5 @@ Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at le
 ## Rotation
 
 A quarter-turn is applied only after every rotated block passes the same board bounds and occupancy checks used for movement.
+
+The rotation checks horizontal offsets in order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.

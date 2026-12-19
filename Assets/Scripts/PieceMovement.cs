@@ -41,23 +41,42 @@ public class PieceMovement : MonoBehaviour
     {
         Quaternion rotation = Quaternion.Euler(0, 0, angle);
 
-        foreach (Transform block in transform)
+        Vector3 pivot = transform.position;
+
+        int[] kickOffsets = { 0, -1, 1, -2, 2, -3, 3 };
+
+        foreach (int kick in kickOffsets)
         {
-            Vector3 offset = block.position - transform.position;
-            Vector3 newPosition = transform.position + rotation * offset;
+            bool canRotate = true;
 
-            Vector2Int cell = new Vector2Int(
-                Mathf.FloorToInt(newPosition.x + 5),
-                Mathf.FloorToInt(newPosition.y + 10)
-            );
-
-            if (!gameManager.IsCellFree(cell))
+            foreach (Transform block in transform)
             {
+                Vector3 offset = block.position - pivot;
+
+                Vector3 newPosition =
+                    pivot +
+                    rotation * offset +
+                    Vector3.right * kick;
+
+                Vector2Int cell = new Vector2Int(
+                    Mathf.FloorToInt(newPosition.x + 5),
+                    Mathf.FloorToInt(newPosition.y + 10)
+                );
+
+                if (!gameManager.IsCellFree(cell))
+                {
+                    canRotate = false;
+                    break;
+                }
+            }
+
+            if (canRotate)
+            {
+                transform.rotation = rotation * transform.rotation;
+                transform.position += Vector3.right * kick;
                 return;
             }
         }
-
-        transform.rotation = rotation * transform.rotation;
     }
     void Update()
     {
