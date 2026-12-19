@@ -102,6 +102,8 @@ public class GameManager : MonoBehaviour
 
         activePiece = piece.GetComponent<PieceMovement>();
 
+        Debug.Log("Current piece: " + selectedPrefab.name);
+
         nextPiecePrefab = SelectRandomPrefab();
 
         Debug.Log("Next piece: " + nextPiecePrefab.name);
