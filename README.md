@@ -23,6 +23,7 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 | --- | --- |
 | Left Arrow / Right Arrow | Move one cell per press if the destination is clear. |
 | Hold Down Arrow | Soft Drop. The fall interval drops from one second to 0.1 seconds. |
+| Up Arrow | Rotate clockwise by 90° if the destination is clear. |
 | Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
 
 ## Gameplay Screenshots

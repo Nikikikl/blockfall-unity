@@ -26,3 +26,7 @@ Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at le
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager counts the rows cleared in this landing. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the total, and writes it to the serialized `TMP_Text` reference.
 6. The manager clears its active-piece reference and selects another prefab with `Random.Range()`. If any of its starting cells are occupied, it logs `Game Over!` and leaves the board in place. Otherwise it spawns that piece.
+
+## Rotation
+
+A quarter-turn is applied only after every rotated block passes the same board bounds and occupancy checks used for movement.

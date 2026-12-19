@@ -36,11 +36,40 @@ public class PieceMovement : MonoBehaviour
 
         return true;
     }
+
+    private void TryRotate(float angle)
+    {
+        Quaternion rotation = Quaternion.Euler(0, 0, angle);
+
+        foreach (Transform block in transform)
+        {
+            Vector3 offset = block.position - transform.position;
+            Vector3 newPosition = transform.position + rotation * offset;
+
+            Vector2Int cell = new Vector2Int(
+                Mathf.FloorToInt(newPosition.x + 5),
+                Mathf.FloorToInt(newPosition.y + 10)
+            );
+
+            if (!gameManager.IsCellFree(cell))
+            {
+                return;
+            }
+        }
+
+        transform.rotation = rotation * transform.rotation;
+    }
     void Update()
     {
         if (isLocked)
         {
             return;
+        }
+
+        if (Keyboard.current != null &&
+            Keyboard.current.upArrowKey.wasPressedThisFrame)
+        {
+            TryRotate(-90f);
         }
 
         float currentInterval = fallInterval;
