@@ -8,7 +8,21 @@
 | [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
-| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to both piece prefabs and the TextMeshPro score label. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to all four piece prefabs and the TextMeshPro score label. |
+
+## Game Loop
+
+```mermaid
+flowchart TD
+    A["Select a prefab and compute spawn cells"] --> B{"All spawn cells free?"}
+    B -->|Yes| C["Spawn active piece"]
+    B -->|No| D["Game Over"]
+    C --> E["Validate movement and rotation"]
+    E --> F["Lock piece and register blocks"]
+    F --> G["Clear full rows and shift blocks down"]
+    G --> H["Update score and label"]
+    H --> A
+```
 
 ## Board Coordinates
 
@@ -31,6 +45,6 @@ Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at le
 
 A quarter-turn is applied only after every rotated block passes the same board bounds and occupancy checks used for movement.
 
-The rotation checks horizontal offsets in order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.
+When a turn would overlap a wall or a placed block, the rotation tries horizontal offsets in this order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.
 
 `rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. SquarePiece and CornerPiece use `(1, 1, 0)`. LinePiece uses `(1, 0, 0)` and StairPiece uses `(1.5, 1.5, 0)`. The square keeps the same occupied cells when it turns in place.

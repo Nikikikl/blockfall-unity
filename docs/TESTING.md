@@ -27,6 +27,8 @@ For step 98, the developer confirmed both piece colors remain visible after land
 
 The developer reported all four shapes appearing, support for three-, four-, and five-block pieces, and working rotation, movement, landing, and stacking. Piece colors remained visible. Two rows cleared in separate events, taking the score from 0 to 100 to 200. The Console showed zero errors and warnings.
 
+The [piece schematics](../README.md#available-pieces) document prefab geometry. See the [game loop](ARCHITECTURE.md#game-loop) for the order of spawn validation, rotation, locking, row clearing, and scoring.
+
 ## Remaining Checks
 
 - Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.

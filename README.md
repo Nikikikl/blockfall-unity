@@ -1,6 +1,28 @@
 # BlockFall
 
-BlockFall is a playable falling-block prototype and a first project for learning Unity and C#. It uses Unity 6.6 and the Universal 2D renderer (URP). Development advances in small steps so each change can be reviewed and tested on its own.
+A playable falling-block game built with C# and Unity 6.6. Rotate and stack four colorful shapes on a 10×20 board, clear rows, and build your score before the spawn area fills.
+
+[Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+
+## Gameplay Screenshots
+
+These earlier Unity captures show the square-piece milestones.
+
+| Stacking | After a row clear | Game Over | Live score |
+| --- | --- | --- | --- |
+| <img src="docs/images/gameplay/multiple-placed-pieces.png" alt="A falling cyan square above two rows of landed blocks" width="172"> | <img src="docs/images/gameplay/row-clearing-and-shift.png" alt="Blocks shifted to the bottom after a clear, with a new square near the top" width="172"> | <img src="docs/images/gameplay/game-over.png" alt="A stack of cyan blocks filling the center columns up to the spawn area" width="172"> | <img src="docs/images/gameplay/dynamic-score-ui.png" alt="Score 600 above the board after two double clears" width="172"> |
+| Landed pieces stay on the board as the next square falls. | Blocks above the cleared rows shift down. | The stack blocks the next spawn. | The score updates after each clear. |
+
+The [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) preserves the full Unity captures, including the earlier row-detection milestone and the Console messages.
+
+## Available Pieces
+
+These schematics show the actual prefab cells in their starting orientations. Colors come from the prefabs’ SpriteRenderer tints.
+
+| SquarePiece | LinePiece | CornerPiece | StairPiece |
+| --- | --- | --- | --- |
+| <img src="docs/images/pieces/square.svg" alt="Turquoise square of four cells arranged two by two" width="144" height="112"> | <img src="docs/images/pieces/line.svg" alt="Golden-orange line of four cells in one row" width="144" height="112"> | <img src="docs/images/pieces/corner.svg" alt="Purple corner with two bottom cells and one above the left cell" width="144" height="112"> | <img src="docs/images/pieces/stair.svg" alt="Pink five-cell stair ascending from left to right" width="144" height="112"> |
+| 4 blocks · pivot `(1, 1, 0)` | 4 blocks · pivot `(1, 0, 0)` | 3 blocks · pivot `(1, 1, 0)` | 5 blocks · pivot `(1.5, 1.5, 0)` |
 
 ## Current Status
 
@@ -25,15 +47,6 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 | Hold Down Arrow | Soft Drop. The fall interval drops from one second to 0.1 seconds. |
 | X / Z | Rotate 90° clockwise / counterclockwise. The game tries horizontal shifts if needed. |
 | Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
-
-## Gameplay Screenshots
-
-| Stacking | After a row clear | Game Over | Live score |
-| --- | --- | --- | --- |
-| <img src="docs/images/gameplay/multiple-placed-pieces.png" alt="A falling cyan square above two rows of landed blocks" width="172"> | <img src="docs/images/gameplay/row-clearing-and-shift.png" alt="Blocks shifted to the bottom after a clear, with a new square near the top" width="172"> | <img src="docs/images/gameplay/game-over.png" alt="A stack of cyan blocks filling the center columns up to the spawn area" width="172"> | <img src="docs/images/gameplay/dynamic-score-ui.png" alt="Score 600 above the board after two double clears" width="172"> |
-| Landed pieces stay on the board as the next square falls. | Blocks above the cleared rows shift down. | The stack blocks the next spawn. | The score updates after each clear. |
-
-The [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) preserves the full Unity captures, including the earlier row-detection milestone and the Console messages.
 
 ## Getting Started
 
@@ -110,6 +123,8 @@ The prototype has four shapes. The square rotates around its center and keeps th
 
 ## Development Roadmap
 
+**Steps 1–108 complete.** The current milestone brings four shapes, geometry-based spawning, rotation, and mixed-piece scoring together.
+
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
 - [x] Clear full rows and shift blocks, including consecutive rows.
@@ -118,5 +133,7 @@ The prototype has four shapes. The square rotates around its center and keeps th
 - [x] Add clockwise and counterclockwise rotation, horizontal wall kicks, and a configurable pivot.
 - [x] Add CornerPiece and StairPiece, center spawns from prefab geometry, and verify mixed-piece play.
 - [ ] Add more shapes.
-- [ ] Add levels, restart, pause, a next-piece preview, menus, and audio.
+- [ ] Show the next piece before it spawns.
+- [ ] Add restart and pause.
+- [ ] Introduce difficulty progression, menus, and audio.
 - [ ] Build and test a browser version for itch.io.
