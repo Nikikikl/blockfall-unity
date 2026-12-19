@@ -18,17 +18,28 @@ public class GameManager : MonoBehaviour
         SpawnPiece();
     }
 
-    private bool CanSpawnPiece()
+    private bool CanSpawnPiece(GameObject prefab, Vector3 spawnPosition)
     {
-        return IsCellFree(new Vector2Int(4, 18)) &&
-               IsCellFree(new Vector2Int(5, 18)) &&
-               IsCellFree(new Vector2Int(4, 19)) &&
-               IsCellFree(new Vector2Int(5, 19));
+        foreach (Transform block in prefab.transform)
+        {
+            Vector3 worldPosition = spawnPosition + block.localPosition;
+
+            Vector2Int cell = WorldToCell(worldPosition);
+
+            if (!IsCellFree(cell))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void SpawnPiece()
     {
-        if (!CanSpawnPiece())
+        Vector3 spawnPosition = new Vector3(-1, 8, 0);
+
+        if (!CanSpawnPiece(squarePiecePrefab, spawnPosition))
         {
             Debug.Log("Game Over!");
             return;
@@ -36,7 +47,7 @@ public class GameManager : MonoBehaviour
 
         GameObject piece = Instantiate(
             squarePiecePrefab,
-            new Vector3(-1, 8, 0),
+            spawnPosition,
             Quaternion.identity);
 
         activePiece = piece.GetComponent<PieceMovement>();
