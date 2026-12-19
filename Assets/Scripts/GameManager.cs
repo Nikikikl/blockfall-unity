@@ -1,8 +1,10 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     public enum GameState
@@ -15,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
     [SerializeField] private GameObject lifecycleOverlay;
+    [SerializeField] private TMP_Text lifecycleTitle;
     [SerializeField] private TMP_Text finalScoreText;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
@@ -24,12 +27,17 @@ public class GameManager : MonoBehaviour
     private int score = 0;
     [SerializeField] private TMP_Text scoreText;
 
+    private int resumedFrame = -1;
+
     public GameState State { get; private set; } = GameState.Playing;
 
-    public bool CanUpdateGameplay => State == GameState.Playing;
+    // Both updates skip the resume frame so the pause toggle cannot also move a piece.
+    public bool CanUpdateGameplay =>
+        State == GameState.Playing && Time.frameCount != resumedFrame;
 
     void Start()
     {
+        RefreshLifecycleUI();
         placedBlocksParent = new GameObject("PlacedBlocks").transform;
         SpawnPiece();
     }
@@ -136,6 +144,19 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (State == GameState.Playing)
+            {
+                PauseGame();
+            }
+            else if (State == GameState.Paused)
+            {
+                ResumeGame();
+            }
+        }
+
         if (!CanUpdateGameplay)
         {
             return;
@@ -148,6 +169,25 @@ public class GameManager : MonoBehaviour
             CheckFullRows();
             activePiece = null;
             SpawnPiece();
+        }
+    }
+
+    public void PauseGame()
+    {
+        if (State == GameState.Playing)
+        {
+            State = GameState.Paused;
+            RefreshLifecycleUI();
+        }
+    }
+
+    public void ResumeGame()
+    {
+        if (isActiveAndEnabled && State == GameState.Paused)
+        {
+            resumedFrame = Time.frameCount;
+            State = GameState.Playing;
+            RefreshLifecycleUI();
         }
     }
 
@@ -178,8 +218,17 @@ public class GameManager : MonoBehaviour
             nextPiecePreview.Clear();
         }
 
+        RefreshLifecycleUI();
+    }
+
+    private void RefreshLifecycleUI()
+    {
+        bool isPlaying = State == GameState.Playing;
+        bool isPaused = State == GameState.Paused;
+        lifecycleOverlay.SetActive(!isPlaying);
+        finalScoreText.gameObject.SetActive(State == GameState.GameOver);
+        lifecycleTitle.text = isPaused ? "PAUSED" : "GAME OVER";
         finalScoreText.text = "Final score: " + score;
-        lifecycleOverlay.SetActive(true);
     }
 
     private Vector2Int WorldToCell(Vector3 position)
