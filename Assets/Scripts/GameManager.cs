@@ -35,6 +35,11 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
+    private GameObject SelectRandomPrefab()
+    {
+        return piecePrefabs[Random.Range(0, piecePrefabs.Length)];
+    }
+
     private void SpawnPiece()
     {
         if (piecePrefabs == null || piecePrefabs.Length == 0)
@@ -52,8 +57,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        GameObject selectedPrefab =
-            piecePrefabs[Random.Range(0, piecePrefabs.Length)];
+        GameObject selectedPrefab = SelectRandomPrefab();
 
         float highestBlockY = float.NegativeInfinity;
         float minX = float.PositiveInfinity;
