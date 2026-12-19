@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     private const float BaseFallInterval = 1f;
     private const float FallIntervalMultiplier = 0.85f;
     private const float MinimumFallInterval = 0.1f;
+    private const string HighScoreKey = "BlockFall.HighScore";
 
     public enum GameState
     {
@@ -33,6 +34,8 @@ public class GameManager : MonoBehaviour
     private Transform placedBlocksParent;
     private int score = 0;
     [SerializeField] private TMP_Text scoreText;
+    private int highScore;
+    private bool highScoreNeedsSave;
 
     private int resumedFrame = -1;
 
@@ -49,6 +52,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        highScore = Mathf.Max(0, PlayerPrefs.GetInt(HighScoreKey, 0));
         RefreshLifecycleUI();
         placedBlocksParent = new GameObject("PlacedBlocks").transform;
         SpawnPiece();
@@ -212,6 +216,7 @@ public class GameManager : MonoBehaviour
 
         // The scene loads on the next frame. Ignore further UI events during that wait.
         enabled = false;
+        SaveHighScore();
         SceneManager.LoadScene(gameObject.scene.buildIndex);
     }
 
@@ -224,6 +229,7 @@ public class GameManager : MonoBehaviour
 
         State = GameState.GameOver;
         Debug.Log("Game Over!");
+        SaveHighScore();
 
         if (nextPiecePreview != null)
         {
@@ -374,6 +380,37 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log("Score: " + score);
+        if (score > highScore)
+        {
+            highScore = score;
+            highScoreNeedsSave = true;
+        }
+
         scoreText.text = "Score: " + score;
+    }
+
+    private void SaveHighScore()
+    {
+        if (!highScoreNeedsSave)
+        {
+            return;
+        }
+
+        PlayerPrefs.SetInt(HighScoreKey, highScore);
+        PlayerPrefs.Save();
+        highScoreNeedsSave = false;
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused)
+        {
+            SaveHighScore();
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveHighScore();
     }
 }
