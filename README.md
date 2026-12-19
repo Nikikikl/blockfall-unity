@@ -117,9 +117,9 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 ## Verification and Known Limitations
 
-Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. In a later mixed-piece run, the developer cleared two rows in separate events and observed the score advance from 0 to 100 to 200. Three- and four-row scoring still have no reported Play Mode verification. See the [test record and remaining checks](docs/TESTING.md).
+In the developer's Portrait 9:16 session, ten single-row clears brought the score to 1,000 and the run to Level 2. The developer confirmed that the record survived closing and reopening Unity Editor. Nine automated tests passed in an isolated copy, covering progression, lifecycle, HUD bounds, and saving and reloading the record across Editor processes. See the [test record](docs/TESTING.md#difficulty-progression-and-high-score-steps-119123).
 
-The [lifecycle test record](docs/TESTING.md#game-lifecycle-steps-114118) covers the developer's portrait 9:16 session and three automated Play Mode tests. The HUD scales by height against a 360 × 640 reference resolution. High scores, other aspect ratios, and browser behavior still need checks. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded.
+The HUD uses a 360 × 640 reference resolution. Narrower portrait layouts and very large values still need visual checks. Targeted wall kicks, simultaneous mixed-piece multi-row scoring through normal play, standalone persistence, and browser play also remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
 
 ## Development Roadmap
 

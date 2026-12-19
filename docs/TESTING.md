@@ -76,14 +76,30 @@ To repeat the checks, open **Assets > Scenes > SampleScene**, choose **Portrait 
 | Click **Restart** on Game Over. Stack a few blocks, then open Pause and click **Restart**. Repeat the pause restart twice. | Each reload starts with an empty stack, **Score: 0**, one active piece, one upcoming preview, and the overlay hidden. In the Hierarchy, check for one GameManager, one PlacedBlocks container, one Canvas, and one EventSystem. Each button click triggers one action. |
 | Inspect both overlays and the HUD at 9:16, then check the Console. | Headings, score, and buttons stay readable and clickable. The board remains visible around the overlay. No new errors or warnings appear during the run. |
 
+## Difficulty Progression and High Score (Steps 119–123)
+
+### Developer Play Mode evidence
+
+The Console export contains 50 current-piece records, 50 NEXT records, 49 landings, and two scene initializations. The first session had one spawn and no landings. The second had 49 spawns and 49 landings, with all 48 within-session NEXT transitions matching. Across the export, 15 stairs, 14 lines, 11 corners, and 10 squares spawned.
+
+The completed run logged ten single-row clears, and Score rose from 100 to 1,000 in 100-point increments. The final queued StairPiece was blocked and the Console logged one Game Over event. The progression screenshots show the full 10×20 board at Portrait 9:16, Level 2 at ten lines, and Score and High Score both at 1,000. The Game Over capture preserves those values and shows 180 informational messages, zero warnings, and zero errors. A later run is pictured after its first clear, with Score 100, Level 1, Lines 1, and High Score still 1,000. The exported log ends at Game Over and does not include that later run.
+
+The developer reported that Level 2 felt faster, that Escape and the UI buttons both pause and resume, and that Restart works from both overlays. Restart from Pause reset the run and kept the record. The developer also confirmed that Escape leaves Game Over in place and that High Score 1,000 survived fully closing and reopening Unity Editor. The fall-speed observation was qualitative. The action sequence and the Editor relaunch are developer confirmations separate from the captured screens and exported log.
+
+### Automated Play Mode tests
+
+The implementation report recorded nine passing tests, and all nine passed again during publication in Unity 6000.6.9f1. Seven covered the board-clearing path, cumulative and multi-row counts, levels, gravity, movement, both rotations, drops, pause, Game Over, restart, the NEXT queue, and HUD geometry. The geometry checks passed at 9:16, 5:8, and 3:4, and the TextMeshPro bounds tests covered ten-digit values.
+
+The other two tests saved High Score 1,200 in one Editor process and loaded it from disk in a separate Editor process. The temporary test project's application identity isolated its PlayerPrefs from the developer's profile. The tests used synthetic keyboard input and direct button events. The harness and result files stayed outside the repository.
+
 ## Remaining Checks
 
-- Exercise the exact restart click sequence and Escape during Game Over in a manual session. The automated rerun covered both through button events and synthetic input.
-- Check the score label and preview spacing at scores higher than 100.
+- Check visual readability with very large numerical values. Manual captures reach 1,000, and the ten-digit check was automated.
 - Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
-- The switch values for three and four rows were checked in source. Those cases have no reported Play Mode verification.
-- Check HUD spacing at different aspect ratios. The canvas matches height and the score is anchored at the upper left.
-- Verify a Web build and browser behavior before release.
+- Verify three- and four-row scoring through normal manual gameplay. The progression tests seeded the board for multi-row clears.
+- Check narrower portrait aspect ratios where the HUD may crowd or clip the board.
+- Verify high-score persistence across a standalone player relaunch.
+- Verify a Web build and play it in a browser before release.
 
 ## Rotation and Spawn Checks
 
