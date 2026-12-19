@@ -4,6 +4,13 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public enum GameState
+    {
+        Playing,
+        Paused,
+        GameOver
+    }
+
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
     private GameObject nextPiecePrefab;
@@ -13,6 +20,10 @@ public class GameManager : MonoBehaviour
     private Transform placedBlocksParent;
     private int score = 0;
     [SerializeField] private TMP_Text scoreText;
+
+    public GameState State { get; private set; } = GameState.Playing;
+
+    public bool CanUpdateGameplay => State == GameState.Playing;
 
     void Start()
     {
@@ -44,6 +55,11 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPiece()
     {
+        if (State != GameState.Playing)
+        {
+            return;
+        }
+
         if (piecePrefabs == null || piecePrefabs.Length == 0)
         {
             Debug.LogError("No piece prefabs assigned!");
@@ -98,7 +114,6 @@ public class GameManager : MonoBehaviour
             {
                 nextPiecePreview.Clear();
             }
-
             return;
         }
 
@@ -123,6 +138,11 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (!CanUpdateGameplay)
+        {
+            return;
+        }
+
         if (activePiece != null && activePiece.IsLocked)
         {
             Debug.Log("Piece landed!");

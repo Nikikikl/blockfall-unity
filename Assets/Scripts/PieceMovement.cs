@@ -81,7 +81,7 @@ public class PieceMovement : MonoBehaviour
     }
     void Update()
     {
-        if (isLocked)
+        if (isLocked || !gameManager.CanUpdateGameplay)
         {
             return;
         }
