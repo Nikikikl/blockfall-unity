@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private GameObject squarePiecePrefab;
+    [SerializeField] private GameObject[] piecePrefabs;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
     private Transform[,] placedBlocks = new Transform[10, 20];
@@ -39,14 +39,17 @@ public class GameManager : MonoBehaviour
     {
         Vector3 spawnPosition = new Vector3(-1, 8, 0);
 
-        if (!CanSpawnPiece(squarePiecePrefab, spawnPosition))
+        GameObject selectedPrefab =
+            piecePrefabs[Random.Range(0, piecePrefabs.Length)];
+
+        if (!CanSpawnPiece(selectedPrefab, spawnPosition))
         {
             Debug.Log("Game Over!");
             return;
         }
 
         GameObject piece = Instantiate(
-            squarePiecePrefab,
+            selectedPrefab,
             spawnPosition,
             Quaternion.identity);
 

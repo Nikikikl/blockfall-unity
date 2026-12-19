@@ -4,7 +4,7 @@ BlockFall is a playable falling-block prototype and a first project for learning
 
 ## Current Status
 
-Place cyan 2×2 squares on a 10×20 board. A square locks when it can no longer fall, and the next one spawns if the starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
+Place 2×2 squares and horizontal four-block lines on a 10×20 board. A piece locks when it can no longer fall. The game randomly selects the next prefab and spawns it if its starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
 
 Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
 
@@ -76,15 +76,15 @@ Select the extracted project in the Hub to open it.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-A cyan square appears at the top of the board, and **Score: 0** appears above it. Click inside the **Game** view and press **Space**. The square should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
+A square or line appears at the top of the board, and **Score: 0** appears above it. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
 ## How It Works
 
-`BoardGrid` draws a one-unit grid spanning X = −5 to 5 and Y = −10 to 10. Board indices start at the lower-left cell `(0, 0)`. `PieceMovement` translates the square in whole-cell steps after checking each block's destination against the board edges and occupied cells.
+`BoardGrid` draws a one-unit grid spanning X = −5 to 5 and Y = −10 to 10. Board indices start at the lower-left cell `(0, 0)`. `PieceMovement` moves the active piece in whole-cell steps after checking each block's destination against the board edges and occupied cells.
 
-When a piece locks, `GameManager` records occupancy in `occupiedCells` and stores individual block transforms in `placedBlocks`. It moves those blocks into the `PlacedBlocks` scene container and destroys the empty square parent. The manager clears full rows, shifts the remaining blocks and both arrays together, then updates the score once for the landing. It checks the spawn cells before creating the next square. See the [architecture notes](docs/ARCHITECTURE.md) for the coordinate conversion and the full sequence.
+When a piece locks, `GameManager` records occupancy in `occupiedCells` and stores individual block transforms in `placedBlocks`. It moves those blocks into the `PlacedBlocks` scene container and destroys the empty piece parent. The manager clears full rows, shifts the remaining blocks and both arrays together, then updates the score once for the landing. It checks the selected prefab’s starting cells before creating the next piece. See the [architecture notes](docs/ARCHITECTURE.md) for the coordinate conversion and the full sequence.
 
 ## Project Structure
 
@@ -103,7 +103,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. The one-, three-, and four-row score values were reviewed in code. See the [test record and remaining checks](docs/TESTING.md).
 
-The prototype uses one square shape. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
+The prototype has two shapes and fixed orientations. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
 
 ## Development Roadmap
 
@@ -111,6 +111,7 @@ The prototype uses one square shape. Game Over has a Console message, and restar
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
 - [x] Clear full rows and shift blocks, including consecutive rows.
 - [x] Score each landing and display the total.
-- [ ] Add more shapes, rotation, and random piece selection.
+- [x] Add a horizontal line and randomly select between the two prefabs.
+- [ ] Add more shapes and rotation.
 - [ ] Add levels, restart, pause, a next-piece preview, menus, and audio.
 - [ ] Build and test a browser version for itch.io.

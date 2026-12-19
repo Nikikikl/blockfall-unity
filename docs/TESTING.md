@@ -15,10 +15,13 @@ The developer ran these checks during the numbered development steps. The mainte
 | Complete three double clears | The Console score advances to 300, 600, and 900. |
 | Complete two double clears with the score UI connected | The label starts at `Score: 0` and reaches `Score: 600`, matching the Console. |
 
-The developer reported zero errors and warnings in the final Play Mode Console.
+The developer reported zero errors and warnings in the final scoring Play Mode check.
+
+For steps 94–96, the developer verified that both prefabs spawn and move, and that landing, stacking, collisions, and Game Over still work.
 
 ## Remaining Checks
 
+- Confirm row clearing and score updates with a mix of squares and lines. Earlier manual scoring checks used squares.
 - The switch values for one, three, and four rows were checked in source. Those cases have no reported Play Mode verification.
 - Try several Game view sizes and aspect ratios. The score is a top-center 18 px label on a constant-pixel-size canvas, so the scale and spacing relative to the board can vary.
 - Verify a Web build and browser behavior before release.
