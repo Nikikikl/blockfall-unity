@@ -16,9 +16,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
+    [SerializeField] private GameObject pauseButton;
     [SerializeField] private GameObject lifecycleOverlay;
     [SerializeField] private TMP_Text lifecycleTitle;
     [SerializeField] private TMP_Text finalScoreText;
+    [SerializeField] private GameObject resumeButton;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
@@ -225,7 +227,9 @@ public class GameManager : MonoBehaviour
     {
         bool isPlaying = State == GameState.Playing;
         bool isPaused = State == GameState.Paused;
+        pauseButton.SetActive(isPlaying);
         lifecycleOverlay.SetActive(!isPlaying);
+        resumeButton.SetActive(isPaused);
         finalScoreText.gameObject.SetActive(State == GameState.GameOver);
         lifecycleTitle.text = isPaused ? "PAUSED" : "GAME OVER";
         finalScoreText.text = "Final score: " + score;
