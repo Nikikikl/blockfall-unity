@@ -4,7 +4,7 @@ BlockFall is a playable falling-block prototype and a first project for learning
 
 ## Current Status
 
-Place 2×2 squares and horizontal four-block lines on a 10×20 board. A piece locks when it can no longer fall. The game randomly selects the next prefab and spawns it if its starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
+Place turquoise 2×2 squares and golden-orange four-block lines on a 10×20 board. A piece locks when it can no longer fall. The game randomly selects the next prefab and spawns it if its starting cells are clear. A blocked spawn ends the run and logs `Game Over!` in the Unity Console.
 
 Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
 

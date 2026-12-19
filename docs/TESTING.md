@@ -21,6 +21,8 @@ For steps 94–96, the developer verified that both prefabs spawn and move, and 
 
 For step 97, the developer checked that an empty prefab array reports `No piece prefabs assigned!` and a missing entry reports `Piece prefab is missing!`. The developer restored both prefab assignments after testing.
 
+For step 98, the developer confirmed both piece colors remain visible after landing.
+
 ## Remaining Checks
 
 - Confirm row clearing and score updates with a mix of squares and lines. Earlier manual scoring checks used squares.
