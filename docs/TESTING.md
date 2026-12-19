@@ -122,7 +122,21 @@ Step 108 confirmed general rotation and mixed-piece play. The targeted checks be
 
 ## Technical Screenshot Gallery
 
-### Step 118 lifecycle run
+### Step 123 progression run
+
+| Tenth line and score | Blocked spawn |
+| --- | --- |
+| <img src="images/technical/progression-123-row-clear-console.png" alt="Unity Console shows a clear at row index 10, one row cleared, and score 1000" width="430"> | <img src="images/technical/progression-123-game-over-console.png" alt="Unity Console shows StairPiece queued, a landing, and the Game Over message" width="430"> |
+
+The Game Over screenshot shows 180 informational messages, zero warnings, and zero errors.
+
+<img src="images/technical/progression-123-game-over-counters.png" alt="Unity Console counters showing 180 messages, 0 warnings, and 0 errors" width="168">
+
+### Step 118 lifecycle run (historical)
+
+| Fresh run | Paused | Row cleared | Game Over | Fresh run after Game Over |
+| --- | --- | --- | --- | --- |
+| <img src="images/gameplay/lifecycle-118-line-next.png" alt="Pink stair in play and a golden-orange line queued in NEXT" width="144"> | <img src="images/gameplay/lifecycle-118-paused.png" alt="Paused overlay with Resume and Restart buttons while the line stays in NEXT" width="144"> | <img src="images/gameplay/lifecycle-118-score-100.png" alt="Score 100 with a purple corner queued above the mixed stack" width="144"> | <img src="images/gameplay/lifecycle-118-game-over.png" alt="Game Over overlay shows final score 100 over the finished stack, with an empty NEXT panel" width="144"> | <img src="images/gameplay/lifecycle-118-restarted.png" alt="Score zero and a turquoise square falling over an empty settled board, with a pink stair in NEXT" width="144"> |
 
 | Row clear and score | Blocked spawn |
 | --- | --- |

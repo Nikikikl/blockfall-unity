@@ -6,9 +6,9 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack four
 
 ## Gameplay Screenshots
 
-| Fresh run | Paused | Row cleared | Game Over | Fresh run after Game Over |
+| Starting HUD | Paused | Level 2 | Game Over | Record retained |
 | --- | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/lifecycle-118-line-next.png" alt="Pink stair in play and a golden-orange line queued in NEXT" width="144"> | <img src="docs/images/gameplay/lifecycle-118-paused.png" alt="Paused overlay with Resume and Restart buttons while the line stays in NEXT" width="144"> | <img src="docs/images/gameplay/lifecycle-118-score-100.png" alt="Score 100 with a purple corner queued above the mixed stack" width="144"> | <img src="docs/images/gameplay/lifecycle-118-game-over.png" alt="Game Over overlay shows final score 100 over the finished stack, with an empty NEXT panel" width="144"> | <img src="docs/images/gameplay/lifecycle-118-restarted.png" alt="Score zero and a turquoise square falling over an empty settled board, with a pink stair in NEXT" width="144"> |
+| <img src="docs/images/gameplay/progression-123-initial-hud.png" alt="Full portrait board with Score and High Score at zero, Level 1, and zero cleared lines" width="144"> | <img src="docs/images/gameplay/progression-123-paused.png" alt="Pause overlay with Resume and Restart while a golden line remains in NEXT" width="144"> | <img src="docs/images/gameplay/progression-123-level-2.png" alt="Level 2 at ten cleared lines with Score and High Score both 1000" width="144"> | <img src="docs/images/gameplay/progression-123-game-over.png" alt="Game Over with Final score 1000, Level 2, ten lines, and empty NEXT" width="144"> | <img src="docs/images/gameplay/progression-123-retained-high-score.png" alt="Later run at Level 1 with Score 100 and one cleared line while High Score stays at 1000" width="144"> |
 
 Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
 
