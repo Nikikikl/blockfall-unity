@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
+    [SerializeField] private GameObject lifecycleOverlay;
+    [SerializeField] private TMP_Text finalScoreText;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
@@ -162,6 +164,9 @@ public class GameManager : MonoBehaviour
         {
             nextPiecePreview.Clear();
         }
+
+        finalScoreText.text = "Final score: " + score;
+        lifecycleOverlay.SetActive(true);
     }
 
     private Vector2Int WorldToCell(Vector3 position)
