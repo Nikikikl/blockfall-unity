@@ -27,7 +27,7 @@ For step 98, the developer confirmed both piece colors remain visible after land
 
 The developer reported all four shapes appearing, support for three-, four-, and five-block pieces, and working rotation, movement, landing, and stacking. Piece colors remained visible. Two rows cleared in separate events, taking the score from 0 to 100 to 200. The Console showed zero errors and warnings.
 
-The [piece schematics](../README.md#available-pieces) document prefab geometry. See the [game loop](ARCHITECTURE.md#game-loop) for the order of spawn validation, rotation, locking, row clearing, and scoring.
+The [piece schematics](ARCHITECTURE.md#prefab-footprints) document prefab geometry. See the [game loop](ARCHITECTURE.md#game-loop) for the order of spawn validation, rotation, locking, row clearing, and scoring.
 
 ## Remaining Checks
 
@@ -56,6 +56,21 @@ Step 108 confirmed general rotation and mixed-piece play. The targeted checks be
 - The package's default sprite asset GUID did not resolve in the project or installed package cache. The score uses its assigned font and material and does not use inline sprites. The audit also flagged pre-existing unresolved references in the 2D scene template and renderer probe-debug settings. These are separate from the score scene's references.
 
 ## Technical Screenshot Gallery
+
+### Steps 94–108
+
+| Capture | Evidence |
+| --- | --- |
+| [Mixed-piece score at 200](images/technical/score-200-editor.png) | Two separate single-row clears. The Console records 100 and 200, and the HUD matches the final total. |
+| [Four shapes in play](images/technical/four-shapes-editor.png) | A mixed stack and four prefab thumbnails in the Project panel. |
+| [Line prefab](images/technical/line-prefab-editor.png) | The golden-orange line and its four child blocks. |
+| [Empty prefab array](images/technical/empty-array-editor.png) | Deliberate validation test. Unity logs `No piece prefabs assigned!`. |
+| [Missing prefab entry](images/technical/missing-prefab-editor.png) | Deliberate validation test. Unity logs `Piece prefab is missing!`. |
+| [Step 96 Game Over](images/technical/mixed-game-over-editor.png) | Earlier two-shape build with cyan pieces. The Console confirms a blocked spawn. |
+
+Additional Game view crops show the [step 98 color distinction](images/gameplay/two-colors.png), a [vertical line during the rotation milestone](images/gameplay/vertical-rotation.png), and an [active stair in step 106](images/gameplay/stair-active.png). The captures document those states. They do not establish successful wall kicks at both walls or a simultaneous mixed-piece multi-row clear.
+
+### Earlier development milestones
 
 These original Unity captures preserve the Game view and any visible editor panels or Console output.
 

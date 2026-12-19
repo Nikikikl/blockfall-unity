@@ -6,22 +6,20 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack four
 
 ## Gameplay Screenshots
 
-These earlier Unity captures show the square-piece milestones.
-
-| Stacking | After a row clear | Game Over | Live score |
+| Four shapes in play | Stair rotation | Live score | Earlier Game Over milestone |
 | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/multiple-placed-pieces.png" alt="A falling cyan square above two rows of landed blocks" width="172"> | <img src="docs/images/gameplay/row-clearing-and-shift.png" alt="Blocks shifted to the bottom after a clear, with a new square near the top" width="172"> | <img src="docs/images/gameplay/game-over.png" alt="A stack of cyan blocks filling the center columns up to the spawn area" width="172"> | <img src="docs/images/gameplay/dynamic-score-ui.png" alt="Score 600 above the board after two double clears" width="172"> |
-| Landed pieces stay on the board as the next square falls. | Blocks above the cleared rows shift down. | The stack blocks the next spawn. | The score updates after each clear. |
+| <img src="docs/images/gameplay/four-shapes.png" alt="A pink stair falling above turquoise squares, purple corners, and golden-orange lines" width="172"> | <img src="docs/images/gameplay/stair-rotated.png" alt="A pink stair rotated to face right above a line and square" width="172"> | <img src="docs/images/gameplay/score-200.png" alt="Score 200 above a stack of all four piece types" width="172"> | <img src="docs/images/gameplay/mixed-game-over.png" alt="Cyan squares and lines reaching the spawn area in the earlier two-shape build" width="172"> |
+| Four colors distinguish the shapes. | The stair turns around its local pivot. | Two separate single-row clears add 200 points. | Step 96 capture from before distinct piece colors. |
 
-The [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) preserves the full Unity captures, including the earlier row-detection milestone and the Console messages.
+See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console evidence and earlier milestones.
 
 ## Available Pieces
 
-These schematics show the actual prefab cells in their starting orientations. Colors come from the prefabs’ SpriteRenderer tints.
+Unity Project thumbnails at their original 90 × 90 px size. The editor preview colors are darker than the colors in play. The [prefab schematics](docs/ARCHITECTURE.md#prefab-footprints) show individual block positions.
 
 | SquarePiece | LinePiece | CornerPiece | StairPiece |
 | --- | --- | --- | --- |
-| <img src="docs/images/pieces/square.svg" alt="Turquoise square of four cells arranged two by two" width="144" height="112"> | <img src="docs/images/pieces/line.svg" alt="Golden-orange line of four cells in one row" width="144" height="112"> | <img src="docs/images/pieces/corner.svg" alt="Purple corner with two bottom cells and one above the left cell" width="144" height="112"> | <img src="docs/images/pieces/stair.svg" alt="Pink five-cell stair ascending from left to right" width="144" height="112"> |
+| <img src="docs/images/pieces/square.png" alt="Unity prefab thumbnail of a turquoise two-by-two square" width="90" height="90"> | <img src="docs/images/pieces/line.png" alt="Unity prefab thumbnail of a golden-orange horizontal line" width="90" height="90"> | <img src="docs/images/pieces/corner.png" alt="Unity prefab thumbnail of a purple corner" width="90" height="90"> | <img src="docs/images/pieces/stair.png" alt="Unity prefab thumbnail of a pink stair rising to the right" width="90" height="90"> |
 | 4 blocks · pivot `(1, 1, 0)` | 4 blocks · pivot `(1, 0, 0)` | 3 blocks · pivot `(1, 1, 0)` | 5 blocks · pivot `(1.5, 1.5, 0)` |
 
 ## Current Status

@@ -48,3 +48,12 @@ A quarter-turn is applied only after every rotated block passes the same board b
 When a turn would overlap a wall or a placed block, the rotation tries horizontal offsets in this order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.
 
 `rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. SquarePiece and CornerPiece use `(1, 1, 0)`. LinePiece uses `(1, 0, 0)` and StairPiece uses `(1.5, 1.5, 0)`. The square keeps the same occupied cells when it turns in place.
+
+
+## Prefab Footprints
+
+These schematics show the spawn orientation and the individual cells in each prefab.
+
+| Square | Line | Corner | Stair |
+| --- | --- | --- | --- |
+| ![Turquoise two-by-two square](images/pieces/square.svg) | ![Golden-orange four-cell line](images/pieces/line.svg) | ![Purple three-cell corner](images/pieces/corner.svg) | ![Pink five-cell stair](images/pieces/stair.svg) |
