@@ -8,15 +8,16 @@
 | [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
-| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to all four piece prefabs and the TextMeshPro score label. |
+| [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, score label, and preview panel. |
 
 ## Game Loop
 
 ```mermaid
 flowchart TD
-    A["Select a prefab and compute spawn cells"] --> B{"All spawn cells free?"}
-    B -->|Yes| C["Spawn active piece"]
-    B -->|No| D["Game Over"]
+    A["Read queued prefab and compute spawn cells"] --> B{"All spawn cells free?"}
+    B -->|Yes| C["Spawn piece and refresh preview"]
+    B -->|No| D["Game Over and clear preview"]
     C --> E["Validate movement and rotation"]
     E --> F["Lock piece and register blocks"]
     F --> G["Clear full rows and shift blocks down"]
@@ -34,12 +35,18 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at least one entry, and contains no missing references. Invalid configuration stops spawning and reports an error in the Console.
 
-1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The odd-width stair sits half a cell left of the board center. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
+1. At startup, the manager creates the `PlacedBlocks` container and initializes the queue on the first spawn attempt. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The odd-width stair sits half a cell left of the board center. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager counts the rows cleared in this landing. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the total, and writes it to the serialized `TMP_Text` reference.
-6. The manager clears its active-piece reference and selects another prefab with `Random.Range()`. If any of its starting cells are occupied, it logs `Game Over!` and leaves the board in place. Otherwise it spawns that piece.
+6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. After a successful spawn, the manager selects one new queued prefab with `Random.Range()` and refreshes the preview.
+
+## Next-Piece HUD
+
+`NextPiecePreview.Show()` centers the child-block footprint in the panel using the midpoint of the local X/Y bounds. It copies each child sprite and tint into a UI Image that ignores raycasts. Each refresh deactivates and destroys the old preview root. During Game Over, the panel and title stay visible while the preview blocks disappear.
+
+The scene uses a 360 × 640 Canvas Scaler reference matched to height. The orthographic camera centers at Y = 2 with size 13.5 to leave room for the HUD. The board remains at its original world coordinates.
 
 ## Rotation
 

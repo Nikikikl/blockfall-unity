@@ -29,11 +29,21 @@ The developer reported all four shapes appearing, support for three-, four-, and
 
 The [piece schematics](ARCHITECTURE.md#prefab-footprints) document prefab geometry. See the [game loop](ARCHITECTURE.md#game-loop) for the order of spawn validation, rotation, locking, row clearing, and scoring.
 
+## Next-Piece Preview (Steps 109–113)
+
+The existing Unity Editor log records current and next prefab names on successive spawns, followed by `Game Over!`. These diagnostics provide evidence for the queue sequence. This review used standalone compilation and scene inspection for the HUD.
+
+| Unity check to confirm | Expected result |
+| --- | --- |
+| Start Play Mode, then hard-drop several pieces | Each active piece matches the preceding preview. The next preview replaces the old one and keeps the prefab's color and shape. |
+| Play until a spawn is blocked | The Console logs `Game Over!` and the preview blocks disappear. The panel and title remain visible. |
+| Compare Portrait 9:16 with narrower and wider views | The score and preview remain readable, the board fits, and the grid lines are visible. |
+
 ## Remaining Checks
 
 - Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
 - The switch values for three and four rows were checked in source. Those cases have no reported Play Mode verification.
-- Try several Game view sizes and aspect ratios. The score is a top-center 18 px label on a constant-pixel-size canvas, so the scale and spacing relative to the board can vary.
+- Check HUD spacing at different aspect ratios. The canvas matches height and the score is anchored at the upper left.
 - Verify a Web build and browser behavior before release.
 
 ## Rotation and Spawn Checks
