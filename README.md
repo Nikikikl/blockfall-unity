@@ -1,6 +1,6 @@
 # BlockFall
 
-A playable falling-block game built with C# and Unity 6.6. Rotate and stack four colorful shapes on a 10×20 board, clear rows, and build your score before the spawn area fills.
+A playable falling-block game built with C# and Unity 6.6. Rotate and stack four colorful shapes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
 
 [Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
 
@@ -23,9 +23,9 @@ Unity Project thumbnails at their original 90 × 90 px size. The editor preview 
 
 ## Current Status
 
-Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. The four shapes contain three, four, or five blocks. A piece locks when it can no longer fall. The top-right **NEXT** panel shows the queued piece. When the current piece locks, the queued piece spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** with the final score over the finished board. You can restart from that overlay or from the **PAUSED** overlay.
+Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
 
-Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
+Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. The portrait HUD shows Score and High Score above the board, with NEXT, Level, Lines, and Pause to the right. Restart resets the run and keeps the local High Score.
 
 | Rows cleared in one landing | Points added |
 | --- | ---: |
@@ -41,7 +41,7 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 | Input | Action |
 | --- | --- |
 | Left Arrow / Right Arrow | Move one cell per press if the destination is clear. |
-| Hold Down Arrow | Soft Drop. The fall interval drops from one second to 0.1 seconds. |
+| Hold Down Arrow | Soft Drop at a fixed interval of 0.10 seconds. |
 | X / Z | Rotate 90° clockwise / counterclockwise. The game tries horizontal shifts if needed. |
 | Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
 | Escape | Pause or resume the current run. |
@@ -90,7 +90,7 @@ Select the extracted project in the Hub to open it.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-One of the four shapes appears near the top center. **Score: 0** and **Pause** sit at the upper left, and **NEXT** previews the upcoming piece at the upper right. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`. Use **Pause** or **Escape** to open the pause overlay, then choose **Resume** or **Restart**.
+One of the four shapes appears near the top of the board. A new run starts at **Score 0**, **Level 1**, and **Lines 0**. High Score shows the saved local record, or zero on a first run. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position, the Console should show `Piece landed!`, and the piece shown in NEXT should spawn. Use **Pause** or **Escape** to open the pause overlay.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
@@ -123,7 +123,7 @@ The [lifecycle test record](docs/TESTING.md#game-lifecycle-steps-114118) covers 
 
 ## Development Roadmap
 
-**Steps 1–118 complete.** The latest milestone adds pause, restart, and a Game Over screen with the final score.
+**Steps 1–123 complete.** The latest milestone adds line counting, level-based falling speed, a persistent local high score, and the expanded portrait HUD.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -136,5 +136,6 @@ The [lifecycle test record](docs/TESTING.md#game-lifecycle-steps-114118) covers 
 - [x] Show the queued piece in a responsive HUD and clear the preview on Game Over.
 - [x] Add Playing, Paused, and Game Over states, a final-score overlay, and restart.
 - [x] Verify the lifecycle with developer Play Mode evidence and automated regression tests.
-- [ ] Introduce difficulty progression, menus, and audio.
+- [x] Raise the level every ten lines and save the local high score.
+- [ ] Add menus and audio.
 - [ ] Build and test a browser version for itch.io.

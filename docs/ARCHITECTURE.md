@@ -7,9 +7,9 @@
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
 | [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
-| [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board and game state, handles landings and scoring, spawns pieces, and updates the lifecycle overlay. |
+| [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
-| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, score label, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
 
 ## Game Loop
 
@@ -21,7 +21,7 @@ flowchart TD
     C --> E["Validate movement and rotation"]
     E --> F["Lock piece and register blocks"]
     F --> G["Clear full rows and shift blocks down"]
-    G --> H["Update score and label"]
+    G --> H["Update lines, score, high score, and HUD"]
     H --> A
 ```
 
@@ -37,9 +37,9 @@ stateDiagram-v2
     GameOver --> Playing: Restart reloads SampleScene
 ```
 
-`GameManager.State` exposes the current state for reading. While paused, both gameplay updates return before changing the board or the piece's fall timer. The manager reads Escape before piece input, and both updates skip gameplay on the frame that resumes a run. The score and NEXT panel stay in place during pause.
+`GameManager.State` exposes the current state for reading. While paused, both gameplay updates return before changing the board or the piece's fall timer. The manager reads Escape before piece input, and both updates skip gameplay on the frame that resumes a run. The HUD values and NEXT preview stay in place during pause.
 
-Blocked spawning enters Game Over once, preserves the board and score, clears the preview, and displays the final score. Escape has no action in this state. Pause and Game Over share a Canvas overlay that switches its heading and shows either Resume or the final score.
+Blocked spawning enters Game Over once, preserves the board, score, and progression, clears the preview, and displays the final score. Escape has no action in this state. Pause and Game Over share a Canvas overlay that switches its heading and shows either Resume or the final score.
 
 Restart reloads the enabled [SampleScene entry](../ProjectSettings/EditorBuildSettings.asset) through Unity's runtime scene manager. The old manager, board, HUD, and input objects are replaced by the scene's originals. A fresh manager starts in Playing, creates one placed-block container, spawns one active piece, and fills the next-piece preview. Pause leaves global time unchanged.
 
@@ -57,14 +57,35 @@ Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at le
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
-5. The manager counts the rows cleared in this landing. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the total, and writes it to the serialized `TMP_Text` reference.
+5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the score, updates the record if needed, and refreshes the HUD.
 6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. After a successful spawn, the manager selects one new queued prefab with `Random.Range()` and refreshes the preview.
 
-## Next-Piece HUD
+## Difficulty and High Score
+
+`GameManager` derives Level from the run's cleared rows using `1 + TotalLinesCleared / 10` with integer division. This applies the full count even when several rows clear in one landing. Level changes gravity while scoring keeps the same points per clear.
+
+`PieceMovement` reads `GameManager.FallInterval` in its existing update loop. The formula is `max(0.10, 1.0 × 0.85^(Level − 1))` seconds. Soft Drop uses its fixed 0.10-second interval, and Hard Drop locks the piece immediately. Level can keep increasing once the minimum interval is reached at Level 16.
+
+| Level | Automatic fall interval |
+| ---: | ---: |
+| 1 | 1.00000 s |
+| 2 | 0.85000 s |
+| 3 | 0.72250 s |
+| 5 | 0.52201 s |
+| 10 | 0.23162 s |
+| 15 | 0.10277 s |
+| 16 | 0.10000 s |
+| 20 | 0.10000 s |
+
+At startup the manager reads Unity PlayerPrefs key `BlockFall.HighScore`, treating missing or negative values as zero. When Score passes the record, the manager updates High Score in memory and marks it for saving. Game Over, Restart, application pause, and application quit flush a changed record with `PlayerPrefs.Save()`. Reloading the scene resets Score and Lines to zero and Level to one, then loads the saved record.
+
+## HUD and Next-Piece Preview
+
+`RefreshHud()` updates the four serialized TextMeshPro labels at startup and after a row clear. Score and High Score sit above the board. NEXT, Level, Lines, and Pause sit to its right.
 
 `NextPiecePreview.Show()` centers the child-block footprint in the panel using the midpoint of the local X/Y bounds. It copies each child sprite and tint into a UI Image that ignores raycasts. Each refresh deactivates and destroys the old preview root. During Game Over, the panel and title stay visible while the preview blocks disappear.
 
-The scene uses a 360 × 640 Canvas Scaler reference matched to height. The orthographic camera centers at Y = 2 with size 13.5 to leave room for the HUD. The board remains at its original world coordinates.
+The scene uses a 360 × 640 Canvas Scaler reference matched to height. The camera shifted to X = 2 and keeps Y = 2 and orthographic size 13.5. This leaves room for the right-side HUD at Portrait 9:16. The board remains at its original world coordinates.
 
 ## Rotation
 
