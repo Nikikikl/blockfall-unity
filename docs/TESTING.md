@@ -43,10 +43,43 @@ The developer ran the final step 113 build in Unity Play Mode. A fresh count of 
 
 The full export establishes the queue sequence. The screenshots establish the pictured HUD and Hierarchy states. Earlier duplicate diagnostic messages belong to step 112.
 
+## Game Lifecycle (Steps 114–118)
+
+### Developer Play Mode evidence
+
+The supplied Console export contains six scene initializations, 23 current-piece entries, 23 next-piece entries, and 18 landings. The 17 successful NEXT-to-current transitions all matched within their own scene session. Sixteen occurred in the completed game and one occurred in the following session.
+
+| Evidence | Observed result |
+| --- | --- |
+| Completed game | All 17 spawned pieces landed. The run included five squares, six lines, two corners, and four stairs. Row index 1 cleared and the score reached 100. The final queued StairPiece was blocked and the Console logged `Game Over!` once. |
+| Pause capture | The portrait Game view shows **PAUSED**, **Resume**, and **Restart**, with the golden-orange LinePiece still visible in NEXT. A later capture shows a fresh run after the paused state. |
+| Game Over capture | The HUD and overlay both show 100. The finished stack remains visible, NEXT is empty, and no active piece or preview object is shown in the Hierarchy. The Console shows 57 informational messages, zero warnings, and zero errors. |
+| Fresh run after Game Over | The stack is empty, the score is zero, a square is active, and a stair is in NEXT. The Console shows 59 informational messages, zero warnings, and zero errors. The full export continues after this capture. |
+
+The developer separately confirmed that Escape and Resume work and that gameplay keys are blocked during pause. The captures and logs establish the scene states and sequence. The exact restart click sequence, pause duration, and Escape during Game Over were outside the developer's reported checks.
+
+### Automated Play Mode tests
+
+Three tests passed in Unity 6000.6.9f1 on both the original run and the milestone rerun in a temporary project copy. They covered pause and input suppression, normal falling and Soft Drop, movement and both rotations, Hard Drop and queue transitions, a scored row clear, terminal Game Over with preview cleanup, and repeated restarts without duplicate scene objects. The tests used synthetic keyboard input and invoked the scene's button events directly. The harness and result files were retained locally for the rerun and live outside this repository.
+
+### Manual regression checklist
+
+To repeat the checks, open **Assets > Scenes > SampleScene**, choose **Portrait 9:16** in the **Game** tab, open **Window > General > Console**, and press **Play**.
+
+| Action | Expected result |
+| --- | --- |
+| Start Play Mode and watch the first piece. | One active piece spawns and falls, **Score: 0** appears, **NEXT** shows one upcoming piece, and the Pause button is visible. |
+| Click **Pause**, wait longer than a second, then press Left, Right, X, Z, and Space and hold Down. | **PAUSED** offers Resume and Restart. The piece stays in place and the stack, score, and NEXT preview remain unchanged. |
+| Click **Resume**, then pause and resume with Escape. | The overlay closes each time you resume. Falling continues from its saved progress, with no accumulated drop after the pause. A gameplay key pressed in the same frame as Escape to resume does not move the piece. |
+| Move, rotate, soft-drop, and hard-drop pieces, then complete a row. | Valid movement and rotation still work, the next piece matches the prior preview, the row clears, blocks above shift down, and a single-row clear adds 100 points. |
+| After scoring, hard-drop pieces into a central stack until the spawn area is blocked. | **GAME OVER** shows the same score as the HUD. The final stack remains behind the overlay, the NEXT panel has no preview blocks, and the Console reports `Game Over!` once for that run. Escape and gameplay keys leave the result unchanged. |
+| Click **Restart** on Game Over. Stack a few blocks, then open Pause and click **Restart**. Repeat the pause restart twice. | Each reload starts with an empty stack, **Score: 0**, one active piece, one upcoming preview, and the overlay hidden. In the Hierarchy, check for one GameManager, one PlacedBlocks container, one Canvas, and one EventSystem. Each button click triggers one action. |
+| Inspect both overlays and the HUD at 9:16, then check the Console. | Headings, score, and buttons stay readable and clickable. The board remains visible around the overlay. No new errors or warnings appear during the run. |
+
 ## Remaining Checks
 
-- Capture LinePiece inside NEXT and confirm its appearance. The final Console export shows LinePiece in the queue.
-- Check the score label and preview spacing at higher scores. The final capture shows 100 after Game Over.
+- Exercise the exact restart click sequence and Escape during Game Over in a manual session. The automated rerun covered both through button events and synthetic input.
+- Check the score label and preview spacing at scores higher than 100.
 - Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
 - The switch values for three and four rows were checked in source. Those cases have no reported Play Mode verification.
 - Check HUD spacing at different aspect ratios. The canvas matches height and the score is anchored at the upper left.

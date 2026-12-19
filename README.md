@@ -120,11 +120,11 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. In a later mixed-piece run, the developer cleared two rows in separate events and observed the score advance from 0 to 100 to 200. Three- and four-row scoring still have no reported Play Mode verification. See the [test record and remaining checks](docs/TESTING.md).
 
-The prototype has four shapes. The square rotates around its center and keeps the same footprint. The HUD scales by height against a 360 × 640 reference resolution. The new Pause, Game Over, and Restart UI awaits [manual Play Mode verification](docs/TESTING.md). Layout at other aspect ratios also needs visual checks. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded.
+The [lifecycle test record](docs/TESTING.md#game-lifecycle-steps-114118) covers the developer's portrait 9:16 session and three automated Play Mode tests. The HUD scales by height against a 360 × 640 reference resolution. High scores, other aspect ratios, and browser behavior still need checks. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded.
 
 ## Development Roadmap
 
-**Steps 1–113 complete.** Steps 114–117 add game state, a Game Over screen, restart, and pause. Step 118 tracks integration verification.
+**Steps 1–118 complete.** The latest milestone adds pause, restart, and a Game Over screen with the final score.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -136,6 +136,6 @@ The prototype has four shapes. The square rotates around its center and keeps th
 - [ ] Add more shapes.
 - [x] Show the queued piece in a responsive HUD and clear the preview on Game Over.
 - [x] Add Playing, Paused, and Game Over states, a final-score overlay, and restart.
-- [ ] Verify the game lifecycle in Unity Play Mode.
+- [x] Verify the lifecycle with developer Play Mode evidence and automated regression tests.
 - [ ] Introduce difficulty progression, menus, and audio.
 - [ ] Build and test a browser version for itch.io.
