@@ -67,9 +67,14 @@ public class PieceMovement : MonoBehaviour
         }
 
         if (Keyboard.current != null &&
-            Keyboard.current.upArrowKey.wasPressedThisFrame)
+            Keyboard.current.xKey.wasPressedThisFrame)
         {
             TryRotate(-90f);
+        }
+        else if (Keyboard.current != null &&
+            Keyboard.current.zKey.wasPressedThisFrame)
+        {
+            TryRotate(90f);
         }
 
         float currentInterval = fallInterval;
