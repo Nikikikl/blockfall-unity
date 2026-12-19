@@ -106,7 +106,17 @@ Step 108 confirmed general rotation and mixed-piece play. The targeted checks be
 
 ## Technical Screenshot Gallery
 
-### Step 113 final run
+### Step 118 lifecycle run
+
+| Row clear and score | Blocked spawn |
+| --- | --- |
+| <img src="images/technical/lifecycle-118-row-clear-console.png" alt="Unity Console lists full row 1, one cleared row, and score 100" width="430"> | <img src="images/technical/lifecycle-118-game-over-console.png" alt="Unity Console lists StairPiece next, followed by Piece landed and Game Over" width="430"> |
+
+The Game Over capture shows 57 informational messages, zero warnings, and zero errors.
+
+<img src="images/technical/lifecycle-118-game-over-counters.png" alt="Game Over Console counters showing 57 messages, 0 warnings, and 0 errors" width="158">
+
+### Step 113 final run (historical)
 
 The start of the final run shows SquarePiece active and CornerPiece queued. The Console entries match the board and the visible NEXT preview.
 
@@ -115,6 +125,10 @@ The start of the final run shows SquarePiece active and CornerPiece queued. The 
 At Game Over, the final score is 100 and NEXT is empty. The Hierarchy no longer shows an active piece or preview shape. The Console reports 79 informational messages, zero warnings, and zero errors.
 
 <img src="images/technical/next-113-game-over-editor.png" alt="Step 113 Game Over with score 100, an empty NEXT panel, and Console counters of 79 messages, zero warnings, and zero errors" width="760">
+
+| Step 113 · Corner queued | Step 113 · Game Over | Step 112 · Square queued | Step 112 · Stair queued |
+| --- | --- | --- | --- |
+| <img src="images/gameplay/next-113-corner.png" alt="Purple corner in NEXT while a turquoise square falls on the thicker grid" width="172"> | <img src="images/gameplay/next-113-game-over-score-100.png" alt="Score 100 and an empty NEXT panel after a blocked spawn, before the Game Over overlay was added" width="172"> | <img src="images/gameplay/next-112-square.png" alt="Turquoise square in NEXT and a golden-orange line on the earlier thin grid" width="172"> | <img src="images/gameplay/next-112-stair.png" alt="Pink stair in NEXT above a mixed stack on the earlier thin grid" width="172"> |
 
 ### Earlier gameplay showcase
 

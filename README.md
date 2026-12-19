@@ -6,12 +6,11 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack four
 
 ## Gameplay Screenshots
 
-| Step 113 · CornerPiece in NEXT | Step 113 · Game Over | Step 112 · SquarePiece in NEXT | Step 112 · StairPiece in NEXT |
-| --- | --- | --- | --- |
-| <img src="docs/images/gameplay/next-113-corner.png" alt="Purple corner in NEXT with a turquoise square active on the thicker grid" width="172"> | <img src="docs/images/gameplay/next-113-game-over-score-100.png" alt="Score 100, a blocked spawn area, and an empty NEXT panel at Game Over" width="172"> | <img src="docs/images/gameplay/next-112-square.png" alt="Turquoise square in NEXT and a golden-orange line on the earlier thin grid" width="172"> | <img src="docs/images/gameplay/next-112-stair.png" alt="Pink stair in NEXT above a mixed stack on the earlier thin grid" width="172"> |
-| Final HUD and improved grid. | Final board after a blocked spawn. | Earlier build with a thin grid and pre-final diagnostics. | Earlier build with a thin grid and pre-final diagnostics. |
+| Fresh run | Paused | Row cleared | Game Over | Fresh run after Game Over |
+| --- | --- | --- | --- | --- |
+| <img src="docs/images/gameplay/lifecycle-118-line-next.png" alt="Pink stair in play and a golden-orange line queued in NEXT" width="144"> | <img src="docs/images/gameplay/lifecycle-118-paused.png" alt="Paused overlay with Resume and Restart buttons while the line stays in NEXT" width="144"> | <img src="docs/images/gameplay/lifecycle-118-score-100.png" alt="Score 100 with a purple corner queued above the mixed stack" width="144"> | <img src="docs/images/gameplay/lifecycle-118-game-over.png" alt="Game Over overlay shows final score 100 over the finished stack, with an empty NEXT panel" width="144"> | <img src="docs/images/gameplay/lifecycle-118-restarted.png" alt="Score zero and a turquoise square falling over an empty settled board, with a pink stair in NEXT" width="144"> |
 
-These captures predate the Pause and Game Over overlays. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console evidence and earlier milestones.
+Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
 
 ## Available Pieces
 
