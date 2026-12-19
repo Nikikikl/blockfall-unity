@@ -7,9 +7,9 @@
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
 | [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
-| [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board state, handles landings, awards points, and spawns pieces. |
+| [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board and game state, handles landings and scoring, spawns pieces, and updates the lifecycle overlay. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
-| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, score label, and preview panel. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, score label, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
 
 ## Game Loop
 
@@ -24,6 +24,24 @@ flowchart TD
     G --> H["Update score and label"]
     H --> A
 ```
+
+## Game State and Restart
+
+```mermaid
+stateDiagram-v2
+    [*] --> Playing
+    Playing --> Paused: Escape or Pause
+    Paused --> Playing: Escape or Resume
+    Playing --> GameOver: Spawn cells blocked
+    Paused --> Playing: Restart reloads SampleScene
+    GameOver --> Playing: Restart reloads SampleScene
+```
+
+`GameManager.State` exposes the current state for reading. While paused, both gameplay updates return before changing the board or the piece's fall timer. The manager reads Escape before piece input, and both updates skip gameplay on the frame that resumes a run. The score and NEXT panel stay in place during pause.
+
+Blocked spawning enters Game Over once, preserves the board and score, clears the preview, and displays the final score. Escape has no action in this state. Pause and Game Over share a Canvas overlay that switches its heading and shows either Resume or the final score.
+
+Restart reloads the enabled [SampleScene entry](../ProjectSettings/EditorBuildSettings.asset) through Unity's runtime scene manager. The old manager, board, HUD, and input objects are replaced by the scene's originals. A fresh manager starts in Playing, creates one placed-block container, spawns one active piece, and fills the next-piece preview. Pause leaves global time unchanged.
 
 ## Board Coordinates
 

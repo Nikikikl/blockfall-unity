@@ -11,7 +11,7 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack four
 | <img src="docs/images/gameplay/next-113-corner.png" alt="Purple corner in NEXT with a turquoise square active on the thicker grid" width="172"> | <img src="docs/images/gameplay/next-113-game-over-score-100.png" alt="Score 100, a blocked spawn area, and an empty NEXT panel at Game Over" width="172"> | <img src="docs/images/gameplay/next-112-square.png" alt="Turquoise square in NEXT and a golden-orange line on the earlier thin grid" width="172"> | <img src="docs/images/gameplay/next-112-stair.png" alt="Pink stair in NEXT above a mixed stack on the earlier thin grid" width="172"> |
 | Final HUD and improved grid. | Final board after a blocked spawn. | Earlier build with a thin grid and pre-final diagnostics. | Earlier build with a thin grid and pre-final diagnostics. |
 
-See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console evidence and earlier milestones.
+These captures predate the Pause and Game Over overlays. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console evidence and earlier milestones.
 
 ## Available Pieces
 
@@ -24,7 +24,7 @@ Unity Project thumbnails at their original 90 × 90 px size. The editor preview 
 
 ## Current Status
 
-Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. The four shapes contain three, four, or five blocks. A piece locks when it can no longer fall. The top-right **NEXT** panel shows the queued piece. When the current piece locks, the queued piece spawns if its starting cells are clear. A blocked spawn ends the run, clears the preview blocks, and logs `Game Over!` in the Unity Console.
+Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. The four shapes contain three, four, or five blocks. A piece locks when it can no longer fall. The top-right **NEXT** panel shows the queued piece. When the current piece locks, the queued piece spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** with the final score over the finished board. You can restart from that overlay or from the **PAUSED** overlay.
 
 Completing a row removes its blocks and shifts the rows above it down. If another full row shifts into that position, the game clears it in the same landing cycle. The TextMeshPro label above the board starts at **Score: 0** and updates after each scoring clear.
 
@@ -45,6 +45,9 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 | Hold Down Arrow | Soft Drop. The fall interval drops from one second to 0.1 seconds. |
 | X / Z | Rotate 90° clockwise / counterclockwise. The game tries horizontal shifts if needed. |
 | Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
+| Escape | Pause or resume the current run. |
+| Pause / Resume buttons | Freeze or continue the current run. |
+| Restart button | Start a new run from the Pause or Game Over overlay. |
 
 ## Getting Started
 
@@ -88,7 +91,7 @@ Select the extracted project in the Hub to open it.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-One of the four shapes appears near the top center. **Score: 0** sits at the upper left and **NEXT** previews the upcoming piece at the upper right. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`.
+One of the four shapes appears near the top center. **Score: 0** and **Pause** sit at the upper left, and **NEXT** previews the upcoming piece at the upper right. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position and a new one should spawn. The **Console** should show `Piece landed!`. Use **Pause** or **Escape** to open the pause overlay, then choose **Resume** or **Restart**.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
@@ -102,7 +105,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 | Path | Purpose |
 | --- | --- |
-| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, and score canvas. |
+| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, HUD, and lifecycle overlay. |
 | [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable four-block square. |
 | [Assets/Prefabs/LinePiece.prefab](Assets/Prefabs/LinePiece.prefab) | Horizontal four-block piece. |
 | [Assets/Prefabs/CornerPiece.prefab](Assets/Prefabs/CornerPiece.prefab) | Purple three-block corner. |
@@ -117,11 +120,11 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. In a later mixed-piece run, the developer cleared two rows in separate events and observed the score advance from 0 to 100 to 200. Three- and four-row scoring still have no reported Play Mode verification. See the [test record and remaining checks](docs/TESTING.md).
 
-The prototype has four shapes. The square rotates around its center and keeps the same footprint. Game Over has a Console message, and restarting requires restarting Play Mode. The HUD scales by height against a 360 × 640 reference resolution. Layout at other aspect ratios still needs visual checks. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
+The prototype has four shapes. The square rotates around its center and keeps the same footprint. The HUD scales by height against a 360 × 640 reference resolution. The new Pause, Game Over, and Restart UI awaits [manual Play Mode verification](docs/TESTING.md). Layout at other aspect ratios also needs visual checks. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded.
 
 ## Development Roadmap
 
-**Steps 1–113 complete.** The current milestone adds a next-piece preview and makes the grid easier to see.
+**Steps 1–113 complete.** Steps 114–117 add game state, a Game Over screen, restart, and pause. Step 118 tracks integration verification.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -132,6 +135,7 @@ The prototype has four shapes. The square rotates around its center and keeps th
 - [x] Add CornerPiece and StairPiece, center spawns from prefab geometry, and verify mixed-piece play.
 - [ ] Add more shapes.
 - [x] Show the queued piece in a responsive HUD and clear the preview on Game Over.
-- [ ] Add restart and pause.
+- [x] Add Playing, Paused, and Game Over states, a final-score overlay, and restart.
+- [ ] Verify the game lifecycle in Unity Play Mode.
 - [ ] Introduce difficulty progression, menus, and audio.
 - [ ] Build and test a browser version for itch.io.
