@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     private int resumedFrame = -1;
 
     public GameState State { get; private set; } = GameState.Playing;
+    public int TotalLinesCleared { get; private set; }
 
     // Both updates skip the resume frame so the pause toggle cannot also move a piece.
     public bool CanUpdateGameplay =>
@@ -303,6 +304,7 @@ public class GameManager : MonoBehaviour
         if (clearedRows > 0)
         {
             Debug.Log("Cleared rows: " + clearedRows);
+            TotalLinesCleared += clearedRows;
             AddScore(clearedRows);
         }
     }
