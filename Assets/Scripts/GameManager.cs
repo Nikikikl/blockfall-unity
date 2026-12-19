@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] piecePrefabs;
+    private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
     private Transform[,] placedBlocks = new Transform[10, 20];
@@ -57,7 +58,12 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        GameObject selectedPrefab = SelectRandomPrefab();
+        if (nextPiecePrefab == null)
+        {
+            nextPiecePrefab = SelectRandomPrefab();
+        }
+
+        GameObject selectedPrefab = nextPiecePrefab;
 
         float highestBlockY = float.NegativeInfinity;
         float minX = float.PositiveInfinity;
@@ -95,6 +101,10 @@ public class GameManager : MonoBehaviour
             Quaternion.identity);
 
         activePiece = piece.GetComponent<PieceMovement>();
+
+        nextPiecePrefab = SelectRandomPrefab();
+
+        Debug.Log("Next piece: " + nextPiecePrefab.name);
     }
 
     void Update()
