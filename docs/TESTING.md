@@ -31,16 +31,22 @@ The [piece schematics](ARCHITECTURE.md#prefab-footprints) document prefab geomet
 
 ## Next-Piece Preview (Steps 109–113)
 
-The existing Unity Editor log records current and next prefab names on successive spawns, followed by `Game Over!`. These diagnostics provide evidence for the queue sequence. This review used standalone compilation and scene inspection for the HUD.
+The developer ran the final step 113 build in Unity Play Mode. A fresh count of the supplied Console export found 25 current entries, 25 upcoming entries, and 25 landings. Every one of the 24 successful transitions matched the preceding NEXT piece. The earlier review counted seven transitions in a separate, shorter local Editor log.
 
-| Unity check to confirm | Expected result |
+| Final-run evidence | Observed result |
 | --- | --- |
-| Start Play Mode, then hard-drop several pieces | Each active piece matches the preceding preview. The next preview replaces the old one and keeps the prefab's color and shape. |
-| Play until a spawn is blocked | The Console logs `Game Over!` and the preview blocks disappear. The panel and title remain visible. |
-| Compare Portrait 9:16 with narrower and wider views | The score and preview remain readable, the board fits, and the grid lines are visible. |
+| Spawned and landed pieces | 25 total. Square 6, Line 5, Corner 8, Stair 6. |
+| Row clear and score | Row 11 completed and cleared. The Console and final HUD show 100 points. |
+| Blocked spawn | The final queued StairPiece did not spawn. The last Console message is `Game Over!`. |
+| End-of-run screenshot | 79 informational messages, zero warnings, and zero errors. The NEXT panel is empty, with no active piece or `PreviewShape` visible in the Hierarchy. |
+| Visible preview states | Step 113 shows CornerPiece in NEXT while SquarePiece is active. Earlier step 112 captures show SquarePiece and StairPiece in NEXT on the thin grid, before the final diagnostic fixes. |
+
+The full export establishes the queue sequence. The screenshots establish the pictured HUD and Hierarchy states. Earlier duplicate diagnostic messages belong to step 112.
 
 ## Remaining Checks
 
+- Capture LinePiece inside NEXT and confirm its appearance. The final Console export shows LinePiece in the queue.
+- Check the score label and preview spacing at higher scores. The final capture shows 100 after Game Over.
 - Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
 - The switch values for three and four rows were checked in source. Those cases have no reported Play Mode verification.
 - Check HUD spacing at different aspect ratios. The canvas matches height and the score is anchored at the upper left.
@@ -66,6 +72,23 @@ Step 108 confirmed general rotation and mixed-piece play. The targeted checks be
 - The package's default sprite asset GUID did not resolve in the project or installed package cache. The score uses its assigned font and material and does not use inline sprites. The audit also flagged pre-existing unresolved references in the 2D scene template and renderer probe-debug settings. These are separate from the score scene's references.
 
 ## Technical Screenshot Gallery
+
+### Step 113 final run
+
+The start of the final run shows SquarePiece active and CornerPiece queued. The Console entries match the board and the visible NEXT preview.
+
+<img src="images/technical/next-113-corner-editor.png" alt="Step 113 Hierarchy, board, and Console showing SquarePiece active and CornerPiece next" width="760">
+
+At Game Over, the final score is 100 and NEXT is empty. The Hierarchy no longer shows an active piece or preview shape. The Console reports 79 informational messages, zero warnings, and zero errors.
+
+<img src="images/technical/next-113-game-over-editor.png" alt="Step 113 Game Over with score 100, an empty NEXT panel, and Console counters of 79 messages, zero warnings, and zero errors" width="760">
+
+### Earlier gameplay showcase
+
+| Four shapes in play | Stair rotation | Live score | Earlier Game Over milestone |
+| --- | --- | --- | --- |
+| <img src="images/gameplay/four-shapes.png" alt="A pink stair falling above turquoise squares, purple corners, and golden-orange lines" width="172"> | <img src="images/gameplay/stair-rotated.png" alt="A pink stair rotated to face right above a line and square" width="172"> | <img src="images/gameplay/score-200.png" alt="Score 200 above a stack of all four piece types" width="172"> | <img src="images/gameplay/mixed-game-over.png" alt="Cyan squares and lines reaching the spawn area in the earlier two-shape build" width="172"> |
+| Four colors distinguish the shapes. | The stair turns around its local pivot. | Two separate single-row clears add 200 points. | Step 96 capture from before distinct piece colors. |
 
 ### Steps 94–108
 

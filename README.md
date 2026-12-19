@@ -6,10 +6,10 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack four
 
 ## Gameplay Screenshots
 
-| Four shapes in play | Stair rotation | Live score | Earlier Game Over milestone |
+| Step 113 · CornerPiece in NEXT | Step 113 · Game Over | Step 112 · SquarePiece in NEXT | Step 112 · StairPiece in NEXT |
 | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/four-shapes.png" alt="A pink stair falling above turquoise squares, purple corners, and golden-orange lines" width="172"> | <img src="docs/images/gameplay/stair-rotated.png" alt="A pink stair rotated to face right above a line and square" width="172"> | <img src="docs/images/gameplay/score-200.png" alt="Score 200 above a stack of all four piece types" width="172"> | <img src="docs/images/gameplay/mixed-game-over.png" alt="Cyan squares and lines reaching the spawn area in the earlier two-shape build" width="172"> |
-| Four colors distinguish the shapes. | The stair turns around its local pivot. | Two separate single-row clears add 200 points. | Step 96 capture from before distinct piece colors. |
+| <img src="docs/images/gameplay/next-113-corner.png" alt="Purple corner in NEXT with a turquoise square active on the thicker grid" width="172"> | <img src="docs/images/gameplay/next-113-game-over-score-100.png" alt="Score 100, a blocked spawn area, and an empty NEXT panel at Game Over" width="172"> | <img src="docs/images/gameplay/next-112-square.png" alt="Turquoise square in NEXT and a golden-orange line on the earlier thin grid" width="172"> | <img src="docs/images/gameplay/next-112-stair.png" alt="Pink stair in NEXT above a mixed stack on the earlier thin grid" width="172"> |
+| Final HUD and improved grid. | Final board after a blocked spawn. | Earlier build with a thin grid and pre-final diagnostics. | Earlier build with a thin grid and pre-final diagnostics. |
 
 See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console evidence and earlier milestones.
 
