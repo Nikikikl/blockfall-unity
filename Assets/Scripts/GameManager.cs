@@ -8,6 +8,9 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     private const int LinesPerLevel = 10;
+    private const float BaseFallInterval = 1f;
+    private const float FallIntervalMultiplier = 0.85f;
+    private const float MinimumFallInterval = 0.1f;
 
     public enum GameState
     {
@@ -36,6 +39,9 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.Playing;
     public int TotalLinesCleared { get; private set; }
     public int Level => 1 + TotalLinesCleared / LinesPerLevel;
+    public float FallInterval => Mathf.Max(
+        MinimumFallInterval,
+        BaseFallInterval * Mathf.Pow(FallIntervalMultiplier, Level - 1));
 
     // Both updates skip the resume frame so the pause toggle cannot also move a piece.
     public bool CanUpdateGameplay =>

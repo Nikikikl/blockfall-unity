@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class PieceMovement : MonoBehaviour
 {
     private GameManager gameManager;
-    private float fallInterval = 1f;
     private float softDropInterval = 0.1f;
     private float fallTimer = 0f;
     private bool isLocked = false;
@@ -97,7 +96,7 @@ public class PieceMovement : MonoBehaviour
             TryRotate(90f);
         }
 
-        float currentInterval = fallInterval;
+        float currentInterval = gameManager.FallInterval;
 
         if (Keyboard.current != null &&
             Keyboard.current.downArrowKey.isPressed)
