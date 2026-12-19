@@ -56,17 +56,28 @@ public class GameManager : MonoBehaviour
             piecePrefabs[Random.Range(0, piecePrefabs.Length)];
 
         float highestBlockY = float.NegativeInfinity;
+        float minX = float.PositiveInfinity;
+        float maxX = float.NegativeInfinity;
 
         foreach (Transform block in selectedPrefab.transform)
         {
             highestBlockY = Mathf.Max(
-                highestBlockY,
-                block.localPosition.y
-            );
+                highestBlockY, block.localPosition.y);
+
+            minX = Mathf.Min(
+                minX, block.localPosition.x);
+
+            maxX = Mathf.Max(
+                maxX, block.localPosition.x);
         }
 
-        Vector3 spawnPosition =
-            new Vector3(-1, 9.5f - highestBlockY, 0);
+        float centerX = (minX + maxX) / 2f;
+
+        Vector3 spawnPosition = new Vector3(
+            Mathf.Floor(-centerX),
+            9.5f - highestBlockY,
+            0
+        );
 
         if (!CanSpawnPiece(selectedPrefab, spawnPosition))
         {
