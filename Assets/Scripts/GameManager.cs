@@ -1,6 +1,7 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -148,6 +149,18 @@ public class GameManager : MonoBehaviour
             activePiece = null;
             SpawnPiece();
         }
+    }
+
+    public void RestartGame()
+    {
+        if (!isActiveAndEnabled || State == GameState.Playing)
+        {
+            return;
+        }
+
+        // The scene loads on the next frame. Ignore further UI events during that wait.
+        enabled = false;
+        SceneManager.LoadScene(gameObject.scene.buildIndex);
     }
 
     private void EndGame()
