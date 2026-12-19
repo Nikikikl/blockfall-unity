@@ -616,6 +616,7 @@ GameObject:
   - component: {fileID: 645030757}
   - component: {fileID: 645030759}
   - component: {fileID: 645030758}
+  - component: {fileID: 645030760}
   m_Layer: 5
   m_Name: NextPiecePanel
   m_TagString: Untagged
@@ -681,6 +682,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645030756}
   m_CullTransparentMesh: 1
+--- !u!114 &645030760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645030756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2ffced88d1bf44dc8a4a40d378ed134, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NextPiecePreview
+  blockSize: 20
 --- !u!1 &701158387
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,6 +925,7 @@ MonoBehaviour:
   - {fileID: 3835945524733648279, guid: 038f4e9c7714f4cc3bcd2b1987865d5e, type: 3}
   - {fileID: 3835945524733648279, guid: a7fec6eccc9104ad6b50002b25ca54d2, type: 3}
   - {fileID: 3835945524733648279, guid: 959d556d5464c49a0a734a07cea662ff, type: 3}
+  nextPiecePreview: {fileID: 645030760}
   scoreText: {fileID: 2599576}
 --- !u!1 &1694376372
 GameObject:

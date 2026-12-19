@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] piecePrefabs;
+    [SerializeField] private NextPiecePreview nextPiecePreview;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
@@ -107,6 +108,11 @@ public class GameManager : MonoBehaviour
         nextPiecePrefab = SelectRandomPrefab();
 
         Debug.Log("Next piece: " + nextPiecePrefab.name);
+
+        if (nextPiecePreview != null)
+        {
+            nextPiecePreview.Show(nextPiecePrefab);
+        }
     }
 
     void Update()
