@@ -324,6 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97053258096644e15a04ffb240415ebd, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PieceMovement
+  rotationPivot: {x: 1, y: 0, z: 0}
 --- !u!1 &5954954670163828935
 GameObject:
   m_ObjectHideFlags: 0

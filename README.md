@@ -104,7 +104,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 Manual Unity checks covered stacking, blocked spawn, row removal and shifting, consecutive clears, and score updates for two rows. The developer observed 300, 600, and 900 in the Console after successive double clears, and an on-screen score of 600 after two double clears. The one-, three-, and four-row score values were reviewed in code. See the [test record and remaining checks](docs/TESTING.md).
 
-The prototype has two shapes and fixed orientations. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
+The prototype has two shapes. Square rotation can shift its footprint because its pivot is at a corner. Game Over has a Console message, and restarting requires restarting Play Mode. The score uses a fixed-size canvas label, so its size relative to the board can vary across resolutions. Unity may warn about the version of the bundled Liberation Sans font importer on first import. The observed import succeeded. The [testing notes](docs/TESTING.md) explain the package preservation policy.
 
 ## Development Roadmap
 
@@ -113,6 +113,7 @@ The prototype has two shapes and fixed orientations. Game Over has a Console mes
 - [x] Clear full rows and shift blocks, including consecutive rows.
 - [x] Score each landing and display the total.
 - [x] Add a horizontal line and randomly select between the two prefabs.
-- [ ] Add more shapes and rotation.
+- [x] Add clockwise and counterclockwise rotation, horizontal wall kicks, and a configurable pivot.
+- [ ] Add more shapes.
 - [ ] Add levels, restart, pause, a next-piece preview, menus, and audio.
 - [ ] Build and test a browser version for itch.io.

@@ -30,6 +30,19 @@ For step 98, the developer confirmed both piece colors remain visible after land
 - Try several Game view sizes and aspect ratios. The score is a top-center 18 px label on a constant-pixel-size canvas, so the scale and spacing relative to the board can vary.
 - Verify a Web build and browser behavior before release.
 
+## Rotation and Spawn Checks
+
+These Unity checks still need confirmation. Standalone compilation and coordinate checks do not constitute a Play Mode pass.
+
+| Scenario | Expected result |
+| --- | --- |
+| Start Play Mode until both shapes spawn | Both appear centered with their highest blocks in row 19. |
+| Press X, Z, and Up Arrow on a falling line | X turns clockwise, Z turns counterclockwise, and Up Arrow has no effect. |
+| Turn a vertical line back to horizontal near each wall | A valid horizontal offset lets the turn succeed without crossing the board edge. |
+| Attempt a turn where all offsets hit a boundary or placed blocks | The turn leaves the piece orientation and position unchanged. |
+| Turn a square in open space | Its footprint may move around its corner pivot while staying aligned to the grid. |
+| Clear rows using a mix of squares and lines | Completed rows disappear, blocks above shift down, and the score matches the number cleared. |
+
 ## Import and Repository Notes
 
 - Unity logged a warning because the bundled Liberation Sans `.meta` uses TrueTypeFontImporter version 2 and Unity expects at least version 4. The log shows a successful import. The original metadata stays intact.

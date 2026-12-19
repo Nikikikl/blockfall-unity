@@ -8,6 +8,7 @@ public class PieceMovement : MonoBehaviour
     private float softDropInterval = 0.1f;
     private float fallTimer = 0f;
     private bool isLocked = false;
+    [SerializeField] private Vector3 rotationPivot = Vector3.zero;
 
     public bool IsLocked
     {
@@ -41,7 +42,7 @@ public class PieceMovement : MonoBehaviour
     {
         Quaternion rotation = Quaternion.Euler(0, 0, angle);
 
-        Vector3 pivot = transform.position;
+        Vector3 pivot = transform.TransformPoint(rotationPivot);
 
         int[] kickOffsets = { 0, -1, 1, -2, 2, -3, 3 };
 
@@ -72,7 +73,7 @@ public class PieceMovement : MonoBehaviour
 
             if (canRotate)
             {
-                transform.rotation = rotation * transform.rotation;
+                transform.RotateAround(pivot, Vector3.forward, angle);
                 transform.position += Vector3.right * kick;
                 return;
             }
