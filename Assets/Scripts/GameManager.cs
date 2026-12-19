@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
+    private const int LinesPerLevel = 10;
+
     public enum GameState
     {
         Playing,
@@ -33,6 +35,7 @@ public class GameManager : MonoBehaviour
 
     public GameState State { get; private set; } = GameState.Playing;
     public int TotalLinesCleared { get; private set; }
+    public int Level => 1 + TotalLinesCleared / LinesPerLevel;
 
     // Both updates skip the resume frame so the pause toggle cannot also move a piece.
     public bool CanUpdateGameplay =>
