@@ -52,10 +52,21 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        Vector3 spawnPosition = new Vector3(-1, 8, 0);
-
         GameObject selectedPrefab =
             piecePrefabs[Random.Range(0, piecePrefabs.Length)];
+
+        float highestBlockY = float.NegativeInfinity;
+
+        foreach (Transform block in selectedPrefab.transform)
+        {
+            highestBlockY = Mathf.Max(
+                highestBlockY,
+                block.localPosition.y
+            );
+        }
+
+        Vector3 spawnPosition =
+            new Vector3(-1, 9.5f - highestBlockY, 0);
 
         if (!CanSpawnPiece(selectedPrefab, spawnPosition))
         {

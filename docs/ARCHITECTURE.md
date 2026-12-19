@@ -20,7 +20,7 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at least one entry, and contains no missing references. Invalid configuration stops spawning and reports an error in the Console.
 
-1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab and spawns it at `(-1, 8, 0)`. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
+1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab and spawns it at X = −1, Z = 0. The spawn Y is `9.5 - highestBlockY`, where `highestBlockY` is the maximum child-block local Y. The square starts at Y = 8 and the line at Y = 9. Both footprints occupy centered columns. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores the four block references and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
