@@ -108,12 +108,7 @@ public class GameManager : MonoBehaviour
 
         if (!CanSpawnPiece(selectedPrefab, spawnPosition))
         {
-            Debug.Log("Game Over!");
-
-            if (nextPiecePreview != null)
-            {
-                nextPiecePreview.Clear();
-            }
+            EndGame();
             return;
         }
 
@@ -150,6 +145,22 @@ public class GameManager : MonoBehaviour
             CheckFullRows();
             activePiece = null;
             SpawnPiece();
+        }
+    }
+
+    private void EndGame()
+    {
+        if (State != GameState.Playing)
+        {
+            return;
+        }
+
+        State = GameState.GameOver;
+        Debug.Log("Game Over!");
+
+        if (nextPiecePreview != null)
+        {
+            nextPiecePreview.Clear();
         }
     }
 
