@@ -27,13 +27,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text lifecycleTitle;
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private GameObject resumeButton;
+    [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private TMP_Text highScoreText;
+    [SerializeField] private TMP_Text levelText;
+    [SerializeField] private TMP_Text linesText;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
     private Transform[,] placedBlocks = new Transform[10, 20];
     private Transform placedBlocksParent;
     private int score = 0;
-    [SerializeField] private TMP_Text scoreText;
     private int highScore;
     private bool highScoreNeedsSave;
 
@@ -53,6 +56,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         highScore = Mathf.Max(0, PlayerPrefs.GetInt(HighScoreKey, 0));
+        RefreshHud();
         RefreshLifecycleUI();
         placedBlocksParent = new GameObject("PlacedBlocks").transform;
         SpawnPiece();
@@ -386,7 +390,15 @@ public class GameManager : MonoBehaviour
             highScoreNeedsSave = true;
         }
 
-        scoreText.text = "Score: " + score;
+        RefreshHud();
+    }
+
+    private void RefreshHud()
+    {
+        scoreText.text = "<size=14>SCORE</size>\n" + score;
+        highScoreText.text = "<size=14>HIGH SCORE</size>\n" + highScore;
+        levelText.text = "<size=14>LEVEL</size>\n" + Level;
+        linesText.text = "<size=14>LINES</size>\n" + TotalLinesCleared;
     }
 
     private void SaveHighScore()
