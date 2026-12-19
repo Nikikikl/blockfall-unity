@@ -18,6 +18,8 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 ## Landing and Spawn Sequence
 
+Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at least one entry, and contains no missing references. Invalid configuration stops spawning and reports an error in the Console.
+
 1. At startup, the manager creates the `PlacedBlocks` container and selects a random prefab and spawns it at `(-1, 8, 0)`. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores the four block references and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.

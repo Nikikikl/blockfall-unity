@@ -37,6 +37,21 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPiece()
     {
+        if (piecePrefabs == null || piecePrefabs.Length == 0)
+        {
+            Debug.LogError("No piece prefabs assigned!");
+            return;
+        }
+
+        foreach (GameObject prefab in piecePrefabs)
+        {
+            if (prefab == null)
+            {
+                Debug.LogError("Piece prefab is missing!");
+                return;
+            }
+        }
+
         Vector3 spawnPosition = new Vector3(-1, 8, 0);
 
         GameObject selectedPrefab =

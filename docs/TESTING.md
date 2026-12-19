@@ -19,6 +19,8 @@ The developer reported zero errors and warnings in the final scoring Play Mode c
 
 For steps 94–96, the developer verified that both prefabs spawn and move, and that landing, stacking, collisions, and Game Over still work.
 
+For step 97, the developer checked that an empty prefab array reports `No piece prefabs assigned!` and a missing entry reports `Piece prefab is missing!`. The developer restored both prefab assignments after testing.
+
 ## Remaining Checks
 
 - Confirm row clearing and score updates with a mix of squares and lines. Earlier manual scoring checks used squares.
