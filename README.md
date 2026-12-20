@@ -6,9 +6,9 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack seve
 
 ## Gameplay Screenshots
 
-| Starting HUD | Paused | Level 2 | Game Over | Record retained |
-| --- | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/progression-123-initial-hud.png" alt="Full portrait board with Score and High Score at zero, Level 1, and zero cleared lines" width="144"> | <img src="docs/images/gameplay/progression-123-paused.png" alt="Pause overlay with Resume and Restart while a golden line remains in NEXT" width="144"> | <img src="docs/images/gameplay/progression-123-level-2.png" alt="Level 2 at ten cleared lines with Score and High Score both 1000" width="144"> | <img src="docs/images/gameplay/progression-123-game-over.png" alt="Game Over with Final score 1000, Level 2, ten lines, and empty NEXT" width="144"> | <img src="docs/images/gameplay/progression-123-retained-high-score.png" alt="Later run at Level 1 with Score 100 and one cleared line while High Score stays at 1000" width="144"> |
+| Z in play, L queued | S in play, T queued | O in play, J queued | Paused after double clear | All seven colors | Game Over |
+| --- | --- | --- | --- | --- | --- |
+| <img src="docs/images/gameplay/pieces-128-z-and-l.png" alt="Red Z near the left wall with an orange L in NEXT" width="120"> | <img src="docs/images/gameplay/pieces-128-s-and-t.png" alt="Green S falling above placed blocks with a purple T in NEXT" width="120"> | <img src="docs/images/gameplay/pieces-128-o-and-j.png" alt="Turquoise O with blue J in NEXT at score 200 and two lines" width="120"> | <img src="docs/images/gameplay/pieces-128-double-clear-paused.png" alt="Pause overlay with 500 points and four cleared lines after the double clear" width="120"> | <img src="docs/images/gameplay/pieces-128-all-seven-colors.png" alt="Purple T in play, golden-orange I queued, and all seven piece colors visible" width="120"> | <img src="docs/images/gameplay/pieces-128-game-over.png" alt="Game Over at score 500 and four lines, high score 1000 retained, NEXT empty" width="120"> |
 
 Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
 

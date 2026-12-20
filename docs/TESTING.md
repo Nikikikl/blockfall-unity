@@ -151,7 +151,21 @@ Step 128 closed the manual wall-kick and normal-play mixed-piece double-clear ch
 
 ## Technical Screenshot Gallery
 
-### Step 123 progression run
+### Step 128 complete piece set
+
+| Double-clear result | Final landing and Game Over |
+| --- | --- |
+| <img src="images/technical/pieces-128-double-clear-console.png" alt="Console shows Full row 4, two cleared rows, and score 500" width="430"> | <img src="images/technical/pieces-128-game-over-console.png" alt="Console shows LinePiece queued, a landing, and the Game Over message" width="430"> |
+
+The focused double-clear crop shows one of the repeated row-index entries. The raw export shows two entries and a single `Cleared rows: 2` result. The final Console counters show 107 informational messages, zero warnings, and zero errors.
+
+<img src="images/technical/pieces-128-game-over-counters.png" alt="Unity Console counters showing 107 messages, 0 warnings, and 0 errors" width="162">
+
+### Step 123 progression run (historical)
+
+| Starting HUD | Paused | Level 2 | Game Over | Record retained |
+| --- | --- | --- | --- | --- |
+| <img src="images/gameplay/progression-123-initial-hud.png" alt="Full portrait board with Score and High Score at zero, Level 1, and zero cleared lines" width="144"> | <img src="images/gameplay/progression-123-paused.png" alt="Pause overlay with Resume and Restart while a golden line remains in NEXT" width="144"> | <img src="images/gameplay/progression-123-level-2.png" alt="Level 2 at ten cleared lines with Score and High Score both 1000" width="144"> | <img src="images/gameplay/progression-123-game-over.png" alt="Game Over with Final score 1000, Level 2, ten lines, and empty NEXT" width="144"> | <img src="images/gameplay/progression-123-retained-high-score.png" alt="Later run at Level 1 with Score 100 and one cleared line while High Score stays at 1000" width="144"> |
 
 | Tenth line and score | Blocked spawn |
 | --- | --- |
@@ -188,6 +202,13 @@ At Game Over, the final score is 100 and NEXT is empty. The Hierarchy no longer 
 | Step 113 · Corner queued | Step 113 · Game Over | Step 112 · Square queued | Step 112 · Stair queued |
 | --- | --- | --- | --- |
 | <img src="images/gameplay/next-113-corner.png" alt="Purple corner in NEXT while a turquoise square falls on the thicker grid" width="172"> | <img src="images/gameplay/next-113-game-over-score-100.png" alt="Score 100 and an empty NEXT panel after a blocked spawn, before the Game Over overlay was added" width="172"> | <img src="images/gameplay/next-112-square.png" alt="Turquoise square in NEXT and a golden-orange line on the earlier thin grid" width="172"> | <img src="images/gameplay/next-112-stair.png" alt="Pink stair in NEXT above a mixed stack on the earlier thin grid" width="172"> |
+
+### Original four-piece thumbnails (historical)
+
+| SquarePiece | LinePiece | CornerPiece | StairPiece |
+| --- | --- | --- | --- |
+| <img src="images/pieces/square.png" alt="Unity prefab thumbnail of a turquoise two-by-two square" width="90" height="90"> | <img src="images/pieces/line.png" alt="Unity prefab thumbnail of a golden-orange horizontal line" width="90" height="90"> | <img src="images/pieces/corner.png" alt="Unity prefab thumbnail of a purple corner" width="90" height="90"> | <img src="images/pieces/stair.png" alt="Unity prefab thumbnail of a pink stair rising to the right" width="90" height="90"> |
+| 4 blocks · pivot `(1, 1, 0)` | 4 blocks · pivot `(1, 0, 0)` | 3 blocks · pivot `(1, 1, 0)` | 5 blocks · pivot `(1.5, 1.5, 0)` |
 
 ### Earlier gameplay showcase
 
