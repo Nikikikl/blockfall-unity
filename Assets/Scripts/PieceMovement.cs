@@ -19,9 +19,9 @@ public class PieceMovement : MonoBehaviour
     }
     private bool CanMove(Vector3 direction)
     {
-        foreach (Transform block in transform)
+        for (int i = 0; i < transform.childCount; i++)
         {
-            Vector3 newPosition = block.position + direction;
+            Vector3 newPosition = transform.GetChild(i).position + direction;
 
             Vector2Int cell = new Vector2Int(
                 Mathf.FloorToInt(newPosition.x + 5),
@@ -35,6 +35,23 @@ public class PieceMovement : MonoBehaviour
         }
 
         return true;
+    }
+
+    internal int GetDropDistance()
+    {
+        if (!this || isLocked || !isActiveAndEnabled || !gameManager ||
+            transform.childCount == 0 || !CanMove(Vector3.zero))
+        {
+            return 0;
+        }
+
+        int distance = 0;
+        while (distance < gameManager.BoardHeight && CanMove(Vector3.down * (distance + 1)))
+        {
+            distance++;
+        }
+
+        return distance;
     }
 
     private void TryRotate(float angle)
@@ -135,11 +152,7 @@ public class PieceMovement : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            while (CanMove(Vector3.down))
-            {
-                transform.position += Vector3.down;
-            }
-
+            transform.position += Vector3.down * GetDropDistance();
             isLocked = true;
         }
     }

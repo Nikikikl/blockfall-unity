@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     private int resumedFrame = -1;
 
     public GameState State { get; private set; } = GameState.Playing;
+    internal int BoardHeight => occupiedCells.GetLength(1);
     public int TotalLinesCleared { get; private set; }
     public int Level => 1 + TotalLinesCleared / LinesPerLevel;
     public float FallInterval => Mathf.Max(
