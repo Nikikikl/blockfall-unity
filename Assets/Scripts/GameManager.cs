@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text highScoreText;
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text linesText;
+    private SevenBagRandomizer randomizer;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
@@ -79,36 +80,59 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    private GameObject SelectRandomPrefab()
+    private GameObject DrawNextPrefab()
     {
-        return piecePrefabs[Random.Range(0, piecePrefabs.Length)];
+        return piecePrefabs[randomizer.DrawIndex()];
+    }
+
+    private bool ValidatePiecePrefabs()
+    {
+        if (piecePrefabs == null || piecePrefabs.Length == 0)
+        {
+            Debug.LogError("No piece prefabs assigned!");
+            return false;
+        }
+
+        if (piecePrefabs.Length != SevenBagRandomizer.PieceCount)
+        {
+            Debug.LogError("Assign exactly seven piece prefabs to GameManager.");
+            return false;
+        }
+
+        for (int i = 0; i < piecePrefabs.Length; i++)
+        {
+            GameObject prefab = piecePrefabs[i];
+            if (prefab == null)
+            {
+                Debug.LogError("Piece prefab is missing!");
+                return false;
+            }
+
+            for (int j = 0; j < i; j++)
+            {
+                if (piecePrefabs[j] == prefab)
+                {
+                    Debug.LogError("Assign each piece prefab only once in GameManager.");
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     private void SpawnPiece()
     {
-        if (State != GameState.Playing)
+        if (State != GameState.Playing || !ValidatePiecePrefabs())
         {
             return;
         }
 
-        if (piecePrefabs == null || piecePrefabs.Length == 0)
-        {
-            Debug.LogError("No piece prefabs assigned!");
-            return;
-        }
-
-        foreach (GameObject prefab in piecePrefabs)
-        {
-            if (prefab == null)
-            {
-                Debug.LogError("Piece prefab is missing!");
-                return;
-            }
-        }
+        randomizer ??= new SevenBagRandomizer(new System.Random());
 
         if (nextPiecePrefab == null)
         {
-            nextPiecePrefab = SelectRandomPrefab();
+            nextPiecePrefab = DrawNextPrefab();
         }
 
         GameObject selectedPrefab = nextPiecePrefab;
@@ -152,7 +176,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Current piece: " + selectedPrefab.name);
 
-        nextPiecePrefab = SelectRandomPrefab();
+        nextPiecePrefab = DrawNextPrefab();
 
         Debug.Log("Next piece: " + nextPiecePrefab.name);
 
