@@ -122,6 +122,73 @@ All 16 tests reported at implementation passed again in the isolated Unity 6000.
 
 The nine progression and lifecycle tests passed again, including storage across separate Unity Editor processes. The test copy used its own PlayerPrefs identity to protect the developer's high score.
 
+## Seven-Bag Randomizer (Steps 129–133)
+
+Step 129 audited the original independent draws and the seven active prefab references. Steps 130–133 implement and exercise the bag against the real GameManager, NEXT preview, and scene reload paths.
+
+### Developer Play Mode evidence
+
+The final Console export contains 264 entries, three `GameManager.Start` sessions, 72 CURRENT records, 72 NEXT records, 70 landings, and one Game Over. The 225-entry partial export is a prefix of that export. Only the final export was counted.
+
+The first run produced 70 successful spawns. All 69 within-session NEXT transitions matched, no legacy piece appeared, and the final queued L could not spawn. The following two sessions began L → I and J → L (CURRENT → NEXT). Each stopped at one successful spawn in the export, so neither contributed a complete bag.
+
+| Bag | Aligned CURRENT sequence |
+| ---: | --- |
+| 1 | I Z J T L O S |
+| 2 | I L S Z O J T |
+| 3 | O S I J Z T L |
+| 4 | O I J Z S L T |
+| 5 | L Z T S O J I |
+| 6 | J T S O I L Z |
+| 7 | T Z J O L S I |
+| 8 | I O T J L Z S |
+| 9 | T L Z O S I J |
+| 10 | T S L J O Z I |
+
+Each shape appeared ten times in the first run. The only adjacent repeat was I across bags 7 and 8. The longest observed gap was 11 intervening pieces. The theoretical maximum is 12, when a shape appears first in one bag and last in the next.
+
+Fifteen single clears and one double clear produced 17 lines and a final score of 1,800. The captures show score 100 after one clear, score 400 after the double clear, and score 700 at six lines. The 14:42:39 capture shows active Level 2 play at score 1,600 and 15 lines. The 14:42:40 capture shows Pause with the same I queued. Game Over kept the finished board visible, emptied NEXT, and showed Level 2, 17 lines, and a final score of 1,800. High Score rose from 1,000 to 1,800. The Game Over restart capture shows Score 0, Lines 0, Level 1, and High Score 1,800. The Game Over and restart captures show 260 and 262 Console messages respectively, both with zero warnings and errors.
+
+The developer confirmed horizontal movement, X/Z rotation, wall kicks, Soft Drop and Hard Drop, row clearing and scoring, level progression and faster gravity, Pause and Resume, Game Over, and restart from both overlays with the record retained. Restart from Pause and the Resume action are developer confirmations. The captures establish the pictured board and queue states. The developer observed faster gravity without timing the interval manually.
+
+### Automated results
+
+The publication review rechecked the original XML results and Editor logs against the same production files. The counts below are from implementation.
+
+| Suite | Passed | Coverage |
+| --- | ---: | --- |
+| Randomizer unit tests | 9/9 | First bag, refill on draw eight, valid index range, deterministic seeds, independent instances, null argument, and a scripted repeat across adjacent bags. The aligned-bag check covered 10,000 bags per seed for four seeds. The drought check reached a maximum of 12 intervening pieces across four additional fixed seeds. |
+| Unity integration | 6/6 | Exact scene pool, invalid configurations before and during a run, initial active piece and preview, exact draw and NEXT order over four complete bags, preview refresh without a draw, pause and resume, blocked spawn at a bag boundary, and restart from both overlays with a fresh bag and retained High Score. |
+| Previous regression suite | 16/16 | Seven-piece gameplay and preview, wall kicks, drops, locking, row clearing and scoring, progression, lifecycle, HUD, and persistence across separate Unity Editor processes. Selection fixtures that used Unity's old independent draws now seed the production bag. |
+
+Each category ran in a separate Unity 6000.6.9f1 Editor process using the same temporary project copy. That copy used its own PlayerPrefs identity. The tests used synthetic input, direct button events, and controlled board fixtures. Unity compilation and standalone C# compilation passed with zero C# compiler warnings or errors.
+
+```sh
+for category in SevenBagUnit SevenBagIntegration PieceSet MilestoneSuite WritePersistentRecord ReadPersistentRecord; do
+  "$unity" -batchmode -nographics -projectPath "$test_project" \
+    -runTests -testPlatform PlayMode -testCategory "$category" \
+    -testResults "$test_project/$category.xml" -logFile "$test_project/$category.log"
+done
+```
+
+Set `unity` to the Unity Editor executable and `test_project` to the isolated copy. The adapted harness is in that copy's `Assets/LifecycleChecks`. The XML results and Editor logs are at its root.
+
+### Manual regression checklist
+
+1. Open `SampleScene` in Unity 6000.6.9f1, set the Game view to **Portrait 9:16**, open **Window > General > Console**, and turn off **Collapse**. Clear the Console before pressing Play.
+2. Record the starting High Score. Note the active piece and NEXT. Move with Left/Right, rotate with X/Z, hold Down for Soft Drop, and press Space for Hard Drop. Confirm the previous NEXT becomes active after each successful spawn.
+3. Keep one run going through at least 21 spawned pieces if possible. Clear rows as usual and confirm score, lines, and level update. Three complete groups of seven in one run give evidence of two crossed bag boundaries.
+4. Pause and confirm that the active piece and NEXT stay the same. Resume and confirm the queued piece still becomes active. Restart from Pause and check the reset board, score, and lines, Level 1, and retained High Score.
+5. Play until the spawn is blocked. Confirm the Console reports Game Over once, the finished board remains, and NEXT is empty. Restart from the overlay and check the same reset and retention behavior. Check the Console warning and error counters.
+
+### Console export and analysis
+
+Keep informational messages and their stack traces visible. With the Console list focused, select the entries with **⌘A**, copy with **⌘C**, and paste them into a local plain-text file. If the copied entries lack stack traces, use **Open Editor Log** from the Console menu and copy the relevant session range from `~/Library/Logs/Unity/Editor.log`. Keep the raw file private because it may contain local paths.
+
+- Start a new group at a `Current piece:` entry whose stack trace shows `GameManager.Start` (it may appear as `GameManager:Start ()`). Mark `Game Over!` and Restart boundaries. Compare NEXT only within the same session.
+- Use only `Current piece:` entries to group actual spawns into aligned blocks of seven, starting with the first piece in each run. Each complete group should contain SquarePiece, LinePiece, TPiece, SPiece, ZPiece, JPiece, and LPiece once. A partial final group is valid.
+- Compare each `Next piece:` with the following successful `Current piece:` in that run. A queue entry at a blocked spawn has no matching CURRENT. Matching shapes across two bags are valid.
+
 ## Remaining Checks
 
 - Check visual readability with very large numerical values. Manual captures reach 1,000, and the ten-digit check was automated.
@@ -151,7 +218,21 @@ Step 128 closed the manual wall-kick and normal-play mixed-piece double-clear ch
 
 ## Technical Screenshot Gallery
 
-### Step 128 complete piece set
+### Step 133 seven-bag run
+
+| Level 2 active | Double-clear Console |
+| --- | --- |
+| <img src="images/gameplay/seven-bag-133-level-2.png" alt="Active green S at Level 2, score 1600, 15 lines, and an I in NEXT" width="144"> | <img src="images/technical/seven-bag-133-double-clear-console.png" alt="Unity Console shows a two-row clear and score 400" width="430"> |
+
+| Game Over counters | Restart counters |
+| --- | --- |
+| <img src="images/technical/seven-bag-133-game-over-counters.png" alt="Unity Console counters show 260 messages, zero warnings, and zero errors at Game Over" width="166"> | <img src="images/technical/seven-bag-133-restart-counters.png" alt="Unity Console counters show 262 messages, zero warnings, and zero errors after Restart" width="166"> |
+
+### Step 128 complete piece set (historical)
+
+| Z in play, L queued | S in play, T queued | O in play, J queued | Paused after double clear | All seven colors | Game Over |
+| --- | --- | --- | --- | --- | --- |
+| <img src="images/gameplay/pieces-128-z-and-l.png" alt="Red Z near the left wall with an orange L in NEXT" width="120"> | <img src="images/gameplay/pieces-128-s-and-t.png" alt="Green S falling above placed blocks with a purple T in NEXT" width="120"> | <img src="images/gameplay/pieces-128-o-and-j.png" alt="Turquoise O with blue J in NEXT at score 200 and two lines" width="120"> | <img src="images/gameplay/pieces-128-double-clear-paused.png" alt="Pause overlay with 500 points and four cleared lines after the double clear" width="120"> | <img src="images/gameplay/pieces-128-all-seven-colors.png" alt="Purple T in play, golden-orange I queued, and all seven piece colors visible" width="120"> | <img src="images/gameplay/pieces-128-game-over.png" alt="Game Over at score 500 and four lines, high score 1000 retained, NEXT empty" width="120"> |
 
 | Double-clear result | Final landing and Game Over |
 | --- | --- |

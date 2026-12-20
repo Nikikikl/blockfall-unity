@@ -6,9 +6,9 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack seve
 
 ## Gameplay Screenshots
 
-| Z in play, L queued | S in play, T queued | O in play, J queued | Paused after double clear | All seven colors | Game Over |
-| --- | --- | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/pieces-128-z-and-l.png" alt="Red Z near the left wall with an orange L in NEXT" width="120"> | <img src="docs/images/gameplay/pieces-128-s-and-t.png" alt="Green S falling above placed blocks with a purple T in NEXT" width="120"> | <img src="docs/images/gameplay/pieces-128-o-and-j.png" alt="Turquoise O with blue J in NEXT at score 200 and two lines" width="120"> | <img src="docs/images/gameplay/pieces-128-double-clear-paused.png" alt="Pause overlay with 500 points and four cleared lines after the double clear" width="120"> | <img src="docs/images/gameplay/pieces-128-all-seven-colors.png" alt="Purple T in play, golden-orange I queued, and all seven piece colors visible" width="120"> | <img src="docs/images/gameplay/pieces-128-game-over.png" alt="Game Over at score 500 and four lines, high score 1000 retained, NEXT empty" width="120"> |
+| First draw | Double clear | Paused at Level 2 | Game Over | Record retained |
+| --- | --- | --- | --- | --- |
+| <img src="docs/images/gameplay/seven-bag-133-start.png" alt="Golden I active, red Z in NEXT, and the previous high score of 1000" width="144"> | <img src="docs/images/gameplay/seven-bag-133-double-clear.png" alt="Blue J active after a double clear raises score to 400 and lines to three" width="144"> | <img src="docs/images/gameplay/seven-bag-133-paused.png" alt="Pause overlay with 1600 points, 15 lines, and the golden I still in NEXT" width="144"> | <img src="docs/images/gameplay/seven-bag-133-game-over.png" alt="Finished board with final score and high score of 1800, 17 lines, and empty NEXT" width="144"> | <img src="docs/images/gameplay/seven-bag-133-restart.png" alt="Fresh run with an orange L active, Score and Lines at zero, and High Score 1800" width="144"> |
 
 Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
 
@@ -28,7 +28,7 @@ These seven four-block pieces make up the active pool. The three-cell CornerPiec
 
 ## Current Status
 
-Stack the seven pieces on a 10×20 board. Each selection is a new random draw from the active pool. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
+Stack the seven pieces on a 10×20 board. Each complete seven-piece bag contains every tetromino exactly once. Shuffling a fresh bag limits the gap between copies of any shape to 12 intervening pieces. Consecutive pieces can still match where two bags meet. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
 
 Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. The portrait HUD shows Score and High Score above the board, with NEXT, Level, Lines, and Pause to the right. Restart resets the run and keeps the local High Score.
 
@@ -121,11 +121,11 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 The developer's seven-piece run reached 500 points and four cleared lines, including a mixed-piece double clear worth 300 points. The developer also confirmed kicks at both walls and a retained high score after Restart. Sixteen automated Play Mode tests passed in an isolated copy. See the [complete piece set test record](docs/TESTING.md#complete-piece-set-steps-124128).
 
-Narrower portrait layouts, visual checks with very large numbers, normal-play triple and four-row clears, standalone persistence, and browser play remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
+The [seven-bag test record](docs/TESTING.md#seven-bag-randomizer-steps-129133) verifies ten complete bags in one developer run. Narrower portrait layouts, visual checks with very large numbers, normal-play triple and four-row clears, standalone persistence, and browser play remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
 
 ## Development Roadmap
 
-**Steps 1–128 complete.** The active pool now contains all seven standard tetrominoes.
+**Steps 1–133 complete.** The seven-bag generator passed automated and developer Play Mode validation.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -139,6 +139,7 @@ Narrower portrait layouts, visual checks with very large numbers, normal-play tr
 - [x] Verify the lifecycle with developer Play Mode evidence and automated regression tests.
 - [x] Raise the level every ten lines and save the local high score.
 - [x] Add T, S, Z, J, and L and activate the complete standard set.
-- [ ] Next milestone · 7-Bag Randomizer.
+- [x] Generate pieces in shuffled seven-piece bags and verify bag boundaries.
+- [ ] Next milestone · Ghost Piece.
 - [ ] Add menus and audio.
 - [ ] Build and test a browser version for itch.io.

@@ -8,6 +8,7 @@
 | [Piece prefabs](../Assets/Prefabs/) | Seven active four-block tetrominoes and two preserved legacy pieces. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
+| [SevenBagRandomizer](../Assets/Scripts/SevenBagRandomizer.cs) | Shuffles and yields the seven prefab indices for one session using an injected `System.Random`. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
 | [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the seven active prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
 
@@ -51,14 +52,22 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 ## Landing and Spawn Sequence
 
-Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at least one entry, and contains no missing references. Invalid configuration stops spawning and reports an error in the Console.
+Before choosing a prefab, `SpawnPiece()` requires exactly seven distinct assigned prefab references. Invalid configuration logs an error and returns before drawing a piece or updating NEXT.
 
-1. At startup, the manager creates the `PlacedBlocks` container and initializes the queue on the first spawn attempt. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The odd-width stair sits half a cell left of the board center. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
+1. At startup, the manager creates the `PlacedBlocks` container and draws the first spawn candidate after validating the prefab list. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the score, updates the record if needed, and refreshes the HUD.
-6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. After a successful spawn, the manager selects one new queued prefab by drawing a random index from `piecePrefabs` with `Random.Range()` and refreshes the preview.
+6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. Each successful spawn draws exactly one replacement for NEXT.
+
+## Seven-Bag Generation
+
+`SevenBagRandomizer` is a sealed C# class with no Unity dependency. It reuses one array of indices 0–6. Fisher–Yates walks backward through the array, swapping each index with a uniformly chosen index at or before it. The constructor takes a `System.Random` instance, so tests can supply fixed seeds without adding Unity dependencies. Each draw advances one position. The eighth draw shuffles a fresh permutation and consumes its first item.
+
+`GameManager` maps each index to its serialized `piecePrefabs` array. The scene order is O, I, T, S, Z, J, L. The first successful spawn consumes two draws, one for the active piece and one for NEXT. On later spawns the queued piece becomes active and one new draw replaces it. The preview renders the queued prefab without drawing from the bag.
+
+Pause and Resume preserve the bag position and queue. If the queued piece cannot spawn, Game Over clears NEXT without consuming a replacement. Restart reloads the scene, creating a new manager with its own randomizer and a fresh bag. Every complete aligned bag contains one of each shape. Repeats between adjacent bags are valid, and at most 12 other pieces can occur between two copies of a shape.
 
 ## Difficulty and High Score
 
