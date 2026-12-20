@@ -2,7 +2,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
@@ -17,7 +16,8 @@ public class GameManager : MonoBehaviour
     {
         Playing,
         Paused,
-        GameOver
+        GameOver,
+        MainMenu
     }
 
     [SerializeField] private GameObject[] piecePrefabs;
@@ -27,6 +27,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text lifecycleTitle;
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private GameObject resumeButton;
+    [SerializeField] private GameObject restartButton;
+    [SerializeField] private GameObject playButton;
+    [SerializeField] private GameObject mainMenuButton;
+    [SerializeField] private GameObject gameplayHud;
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text highScoreText;
     [SerializeField] private TMP_Text levelText;
@@ -44,7 +48,7 @@ public class GameManager : MonoBehaviour
 
     private int resumedFrame = -1;
 
-    public GameState State { get; private set; } = GameState.Playing;
+    public GameState State { get; private set; } = GameState.MainMenu;
     internal int BoardHeight => occupiedCells.GetLength(1);
     public int TotalLinesCleared { get; private set; }
     public int Level => 1 + TotalLinesCleared / LinesPerLevel;
@@ -58,12 +62,15 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        WebGLInput.captureAllKeyboardInput = false;
+#endif
         highScore = Mathf.Max(0, PlayerPrefs.GetInt(HighScoreKey, 0));
+        placedBlocksParent = new GameObject("PlacedBlocks").transform;
+        placedBlocksParent.SetParent(transform, false);
+        ghostPreview = new GhostPiecePreview(transform);
         RefreshHud();
         RefreshLifecycleUI();
-        placedBlocksParent = new GameObject("PlacedBlocks").transform;
-        ghostPreview = new GhostPiecePreview(transform);
-        SpawnPiece();
     }
 
     private bool CanSpawnPiece(GameObject prefab, Vector3 spawnPosition)
@@ -177,11 +184,7 @@ public class GameManager : MonoBehaviour
 
         activePiece = piece.GetComponent<PieceMovement>();
 
-        Debug.Log("Current piece: " + selectedPrefab.name);
-
         nextPiecePrefab = DrawNextPrefab();
-
-        Debug.Log("Next piece: " + nextPiecePrefab.name);
 
         if (nextPiecePreview != null)
         {
@@ -211,7 +214,6 @@ public class GameManager : MonoBehaviour
 
         if (activePiece != null && activePiece.IsLocked)
         {
-            Debug.Log("Piece landed!");
             RegisterPiece(activePiece);
             CheckFullRows();
             activePiece = null;
@@ -221,7 +223,7 @@ public class GameManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        ghostPreview?.Refresh(State == GameState.GameOver ? null : activePiece);
+        ghostPreview?.Refresh(activePiece);
     }
 
     private void OnDisable()
@@ -250,15 +252,61 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        if (!isActiveAndEnabled || State == GameState.Playing)
+        if (State == GameState.Paused || State == GameState.GameOver)
+        {
+            ResetSession();
+            PlayGame();
+        }
+    }
+
+    public void PlayGame()
+    {
+        if (!isActiveAndEnabled || State != GameState.MainMenu)
         {
             return;
         }
 
-        // The scene loads on the next frame. Ignore further UI events during that wait.
-        enabled = false;
+        resumedFrame = Time.frameCount;
+        State = GameState.Playing;
+        RefreshLifecycleUI();
+        SpawnPiece();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        if (State == GameState.Paused || State == GameState.GameOver)
+        {
+            ResetSession();
+            RefreshLifecycleUI();
+        }
+    }
+
+    private void ResetSession()
+    {
+        State = GameState.MainMenu;
         SaveHighScore();
-        SceneManager.LoadScene(gameObject.scene.buildIndex);
+        if (activePiece != null)
+        {
+            activePiece.gameObject.SetActive(false);
+            Destroy(activePiece.gameObject);
+        }
+
+        foreach (Transform block in placedBlocksParent)
+        {
+            block.gameObject.SetActive(false);
+            Destroy(block.gameObject);
+        }
+
+        System.Array.Clear(occupiedCells, 0, occupiedCells.Length);
+        System.Array.Clear(placedBlocks, 0, placedBlocks.Length);
+        activePiece = null;
+        nextPiecePrefab = null;
+        randomizer = null;
+        ghostPreview.Hide();
+        nextPiecePreview.Clear();
+        score = 0;
+        TotalLinesCleared = 0;
+        RefreshHud();
     }
 
     private void EndGame()
@@ -284,12 +332,17 @@ public class GameManager : MonoBehaviour
     {
         bool isPlaying = State == GameState.Playing;
         bool isPaused = State == GameState.Paused;
+        bool isMenu = State == GameState.MainMenu;
+        gameplayHud.SetActive(!isMenu);
         pauseButton.SetActive(isPlaying);
         lifecycleOverlay.SetActive(!isPlaying);
         resumeButton.SetActive(isPaused);
-        finalScoreText.gameObject.SetActive(State == GameState.GameOver);
-        lifecycleTitle.text = isPaused ? "PAUSED" : "GAME OVER";
-        finalScoreText.text = "Final score: " + score;
+        restartButton.SetActive(isPaused || State == GameState.GameOver);
+        playButton.SetActive(isMenu);
+        mainMenuButton.SetActive(!isMenu && !isPlaying);
+        finalScoreText.gameObject.SetActive(isMenu || State == GameState.GameOver);
+        lifecycleTitle.text = isMenu ? "BlockFall" : isPaused ? "PAUSED" : "GAME OVER";
+        finalScoreText.text = isMenu ? "High score: " + highScore : "Final score: " + score;
     }
 
     private Vector2Int WorldToCell(Vector3 position)
@@ -349,7 +402,6 @@ public class GameManager : MonoBehaviour
         {
             if (IsRowFull(y))
             {
-                Debug.Log("Full row: " + y);
                 ClearRow(y);
                 MoveRowsDown(y);
                 clearedRows++;
@@ -359,7 +411,6 @@ public class GameManager : MonoBehaviour
 
         if (clearedRows > 0)
         {
-            Debug.Log("Cleared rows: " + clearedRows);
             TotalLinesCleared += clearedRows;
             AddScore(clearedRows);
         }
@@ -420,11 +471,11 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        Debug.Log("Score: " + score);
         if (score > highScore)
         {
             highScore = score;
             highScoreNeedsSave = true;
+            SaveHighScore();
         }
 
         RefreshHud();
@@ -445,8 +496,16 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        PlayerPrefs.SetInt(HighScoreKey, highScore);
-        PlayerPrefs.Save();
+        try
+        {
+            PlayerPrefs.SetInt(HighScoreKey, highScore);
+            PlayerPrefs.Save();
+        }
+        catch (PlayerPrefsException)
+        {
+            Debug.LogWarning("High score storage is unavailable. The record remains visible for this visit.");
+        }
+
         highScoreNeedsSave = false;
     }
 
@@ -454,7 +513,16 @@ public class GameManager : MonoBehaviour
     {
         if (paused)
         {
+            PauseGame();
             SaveHighScore();
+        }
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            PauseGame();
         }
     }
 
