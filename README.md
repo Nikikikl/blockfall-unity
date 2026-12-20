@@ -6,9 +6,9 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack seve
 
 ## Gameplay Screenshots
 
-| First draw | Double clear | Paused at Level 2 | Game Over | Record retained |
+| Landing preview | Uneven stack | Paused | Game Over | Restart |
 | --- | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/seven-bag-133-start.png" alt="Golden I active, red Z in NEXT, and the previous high score of 1000" width="144"> | <img src="docs/images/gameplay/seven-bag-133-double-clear.png" alt="Blue J active after a double clear raises score to 400 and lines to three" width="144"> | <img src="docs/images/gameplay/seven-bag-133-paused.png" alt="Pause overlay with 1600 points, 15 lines, and the golden I still in NEXT" width="144"> | <img src="docs/images/gameplay/seven-bag-133-game-over.png" alt="Finished board with final score and high score of 1800, 17 lines, and empty NEXT" width="144"> | <img src="docs/images/gameplay/seven-bag-133-restart.png" alt="Fresh run with an orange L active, Score and Lines at zero, and High Score 1800" width="144"> |
+| <img src="docs/images/gameplay/ghost-138-first-projection.png" alt="Purple T and its translucent landing preview beside a placed orange L" width="144"> | <img src="docs/images/gameplay/ghost-138-uneven-stack.png" alt="Rotated green S projects onto the uneven stack below" width="144"> | <img src="docs/images/gameplay/ghost-138-paused.png" alt="Pause overlay with the green Ghost visible over the stack and NEXT retained" width="144"> | <img src="docs/images/gameplay/ghost-138-game-over.png" alt="Finished board remains visible with Ghost and NEXT cleared" width="144"> | <img src="docs/images/gameplay/ghost-138-restart.png" alt="Fresh run shows a red Z and its Ghost, score and lines zero, and high score 1800" width="144"> |
 
 Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
 
@@ -40,6 +40,8 @@ Full rows disappear and the blocks above them shift down. **Lines** counts every
 | 4 | 800 |
 
 ## Controls
+
+The translucent **Ghost Piece** shows where **Hard Drop** would land the active piece. It follows movement and rotation, and disappears when the active piece reaches its landing position.
 
 Click inside the Game view in Play Mode to give it keyboard focus.
 
@@ -125,7 +127,7 @@ The [seven-bag test record](docs/TESTING.md#seven-bag-randomizer-steps-129133) v
 
 ## Development Roadmap
 
-**Steps 1–133 complete.** The seven-bag generator passed automated and developer Play Mode validation.
+**Steps 1–138 complete.** The Ghost Piece passed automated and [developer Play Mode validation](docs/TESTING.md#ghost-piece-steps-134138).
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -140,6 +142,9 @@ The [seven-bag test record](docs/TESTING.md#seven-bag-randomizer-steps-129133) v
 - [x] Raise the level every ten lines and save the local high score.
 - [x] Add T, S, Z, J, and L and activate the complete standard set.
 - [x] Generate pieces in shuffled seven-piece bags and verify bag boundaries.
-- [ ] Next milestone · Ghost Piece.
-- [ ] Add menus and audio.
-- [ ] Build and test a browser version for itch.io.
+- [x] Add the Ghost Piece and verify its projection against Hard Drop.
+- [ ] Steps 139–143 · Minimal main menu, control instructions, and responsive layout corrections.
+- [ ] Steps 144–148 · Web build and final end-to-end validation.
+- [ ] Step 149 · First public BlockFall v0.1.0 release.
+
+The release plan prioritizes a stable, playable build. Nonessential features and full mobile optimization are deferred.
