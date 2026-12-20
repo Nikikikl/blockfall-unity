@@ -2,15 +2,15 @@
 
 A playable falling-block game built with C# and Unity 6.6. Rotate and stack seven standard tetrominoes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
 
-[Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+[Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Web build](docs/RELEASE.md)
 
 ## Gameplay Screenshots
 
-| Landing preview | Uneven stack | Paused | Game Over | Restart |
-| --- | --- | --- | --- | --- |
-| <img src="docs/images/gameplay/ghost-138-first-projection.png" alt="Purple T and its translucent landing preview beside a placed orange L" width="144"> | <img src="docs/images/gameplay/ghost-138-uneven-stack.png" alt="Rotated green S projects onto the uneven stack below" width="144"> | <img src="docs/images/gameplay/ghost-138-paused.png" alt="Pause overlay with the green Ghost visible over the stack and NEXT retained" width="144"> | <img src="docs/images/gameplay/ghost-138-game-over.png" alt="Finished board remains visible with Ghost and NEXT cleared" width="144"> | <img src="docs/images/gameplay/ghost-138-restart.png" alt="Fresh run shows a red Z and its Ghost, score and lines zero, and high score 1800" width="144"> |
+| Main Menu | Safari at Level 2 | Game Over |
+| --- | --- | --- |
+| <img src="docs/images/gameplay/v010-safari-menu.png" alt="BlockFall title screen with a Play button and the saved record above it" width="180"> | <img src="docs/images/gameplay/v010-safari-level-two.png" alt="Safari gameplay at 1,700 points and 15 cleared lines, with a red Ghost and a turquoise NEXT piece" width="180"> | <img src="docs/images/gameplay/v010-safari-game-over.png" alt="Game Over at 1,700 points, with the finished stack and Restart and Main Menu buttons" width="180"> |
 
-Cropped from the developer's Unity Play Mode captures. See the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery) for Console excerpts and earlier milestones.
+Screenshots from the developer's v0.1.0 browser run. See the [browser QA gallery](docs/TESTING.md#browser-qa-gallery) for fullscreen, Pause, Restart, resizing, and Chrome. Earlier captures remain in the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery).
 
 ## Available Pieces
 
@@ -28,9 +28,9 @@ These seven four-block pieces make up the active pool. The three-cell CornerPiec
 
 ## Current Status
 
-Stack the seven pieces on a 10×20 board. Each complete seven-piece bag contains every tetromino exactly once. Shuffling a fresh bag limits the gap between copies of any shape to 12 intervening pieces. Consecutive pieces can still match where two bags meet. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
+Stack the seven pieces on a 10×20 board. Each complete seven-piece bag contains every tetromino exactly once. Shuffling a fresh bag limits the gap between copies of any shape to 12 intervening pieces. Consecutive pieces can still match where two bags meet. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. Choose **Play** in the **BlockFall** menu to start. From **PAUSED** or **GAME OVER**, choose **Restart** for a fresh run or **Main Menu** to end the session.
 
-Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. The portrait HUD shows Score and High Score above the board, with NEXT, Level, Lines, and Pause to the right. Restart resets the run and keeps the local High Score.
+Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. Score and High Score sit above the board, with NEXT, Level, Lines, and Pause to the right. A control guide appears below the board. The camera and HUD scale together in portrait and landscape. New highs are saved locally as they are earned.
 
 | Rows cleared in one landing | Points added |
 | --- | ---: |
@@ -53,7 +53,8 @@ Click inside the Game view in Play Mode to give it keyboard focus.
 | Space | Hard Drop. Move to the lowest reachable row in one frame and lock the piece. |
 | Escape | Pause or resume the current run. |
 | Pause / Resume buttons | Freeze or continue the current run. |
-| Restart button | Start a new run from the Pause or Game Over overlay. |
+| Play / Restart | Start a fresh run. |
+| Main Menu | End the current run and keep the local high score. |
 
 ## Getting Started
 
@@ -91,13 +92,13 @@ Select the extracted project in the Hub to open it.
 1. In the Unity Editor's **Project** window, the file browser for the project, open **Assets > Scenes**.
 2. Double-click [SampleScene.unity](Assets/Scenes/SampleScene.unity). A scene is a saved arrangement of objects, including the camera and the board.
 3. Open the **Game** tab. If it is hidden, choose **Window > General > Game**.
-4. Open the Game view's aspect ratio dropdown and choose **Portrait 9:16**, the format used to check the full board. This sets the preview's width-to-height ratio.
+4. Open the Game view's aspect ratio dropdown and choose **Portrait 9:16** or a landscape aspect ratio. This sets the preview's width-to-height ratio.
 5. If that option is missing, choose **Add** (the **+** button) in the dropdown. Set **Type: Aspect Ratio**, **Width: 9**, and **Height: 16**. Enter **Portrait 9:16** as the label, confirm with **OK**, and select the new entry.
-6. Click the **Play** button at the top of the Editor.
+6. Click the **Play** button at the top of the Editor. Choose **Play** in the BlockFall menu.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-One of the seven tetrominoes appears near the top of the board. A new run starts at **Score 0**, **Level 1**, and **Lines 0**. High Score shows the saved local record, or zero on a first run. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position, the Console should show `Piece landed!`, and the piece shown in NEXT should spawn. Use **Pause** or **Escape** to open the pause overlay.
+One of the seven tetrominoes appears near the top of the board. A new run starts at **Score 0**, **Level 1**, and **Lines 0**. High Score shows the saved local record, or zero on a first run. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position, and the piece shown in NEXT should spawn. Use **Pause** or **Escape** to open the pause overlay.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
@@ -111,23 +112,24 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 | Path | Purpose |
 | --- | --- |
-| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, HUD, and lifecycle overlay. |
+| [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, HUD, and session menus. |
 | [Assets/Prefabs/](Assets/Prefabs/) | Seven active tetrominoes and two inactive legacy pieces. |
-| [Assets/Scripts/](Assets/Scripts/) | Grid drawing, piece movement, the game loop, and the next-piece preview. |
+| [Assets/Scripts/](Assets/Scripts/) | Grid drawing, camera framing, piece movement, the game loop, and previews. |
 | [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
 | [Assets/Settings/](Assets/Settings/) | Rendering and input assets. |
 | [Packages/](Packages/) and [ProjectSettings/](ProjectSettings/) | Package versions, Unity version, and project configuration. |
+| [Assets/WebGLTemplates/BlockFall/](Assets/WebGLTemplates/BlockFall/) | Responsive browser canvas and fullscreen control. |
 | [docs/](docs/) | Architecture, testing, and milestone screenshots. |
 
 ## Verification and Known Limitations
 
-The developer's seven-piece run reached 500 points and four cleared lines, including a mixed-piece double clear worth 300 points. The developer also confirmed kicks at both walls and a retained high score after Restart. Sixteen automated Play Mode tests passed in an isolated copy. See the [complete piece set test record](docs/TESTING.md#complete-piece-set-steps-124128).
+The developer tested the v0.1.0 Web build in desktop Safari and Chrome on December 20, 2026. A Safari run reached **1,700 points, 15 lines, and Level 2**. The record survived restarting the run, refreshing the page, and closing and reopening Safari. **42 automated Unity tests passed**, including session transitions, scoring, and rendering. See the [test results](docs/TESTING.md#v010-release-candidate-steps-139149).
 
-The [seven-bag test record](docs/TESTING.md#seven-bag-randomizer-steps-129133) verifies ten complete bags in one developer run. Narrower portrait layouts, visual checks with very large numbers, normal-play triple and four-row clears, standalone persistence, and browser play remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
+BlockFall requires a keyboard. Firefox, mobile play, and performance benchmarks are outside the verified release scope. A browser or embed can restrict access to the local High Score. The [release notes and Web build instructions](docs/RELEASE.md) cover the tested archive and the hosted smoke check.
 
 ## Development Roadmap
 
-**Steps 1–138 complete.** The Ghost Piece passed automated and [developer Play Mode validation](docs/TESTING.md#ghost-piece-steps-134138).
+**Published through Step 138.** The local v0.1.0 candidate has passed Unity regression checks and desktop browser QA and awaits publication approval.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -143,8 +145,10 @@ The [seven-bag test record](docs/TESTING.md#seven-bag-randomizer-steps-129133) v
 - [x] Add T, S, Z, J, and L and activate the complete standard set.
 - [x] Generate pieces in shuffled seven-piece bags and verify bag boundaries.
 - [x] Add the Ghost Piece and verify its projection against Hard Drop.
-- [ ] Steps 139–143 · Minimal main menu, control instructions, and responsive layout corrections.
-- [ ] Steps 144–148 · Web build and final end-to-end validation.
-- [ ] Step 149 · First public BlockFall v0.1.0 release.
+- [x] Steps 139–143 · Main Menu, session navigation, control instructions, and responsive layout. See the automated Unity results.
+- [x] Steps 144–145 · Configure and generate a local Web build.
+- [x] Steps 146–148 · Verify locally in Safari and Chrome, review release security, and complete final regression checks.
+- [x] Step 149 · Prepare the local release archive, notes, and publishing checklist.
+- [ ] After approval, verify the hosted itch.io preview and publish v0.1.0.
 
 The release plan prioritizes a stable, playable build. Nonessential features and full mobile optimization are deferred.

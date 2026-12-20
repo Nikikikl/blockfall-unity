@@ -250,15 +250,58 @@ Useful evidence includes captures of the empty board, after horizontal movement 
 
 ### Known visual limitation
 
-In an earlier manual session, shrinking the Unity Game view at Portrait 9:16 made the golden I in NEXT appear to merge into rectangular segments, made grid lines look uneven, and reduced HUD readability. The cause remains unconfirmed. This is a nonblocking issue for the later responsive validation milestone, which will cover portrait and landscape resolutions, aspect ratios and fractional scaling, board and preview readability, mobile safe areas, phone and tablet layouts, touch controls, and browser resizing.
+In an earlier manual session, shrinking the Unity Game view at Portrait 9:16 made the golden I in NEXT appear to merge into rectangular segments, made grid lines look uneven, and reduced HUD readability. The cause remains unconfirmed. The release candidate checks the board and HUD geometry at five sizes. A visual check of grid and preview readability at fractional browser scales remains open. Phone layouts and touch controls are outside this release.
+
+## v0.1.0 release candidate (Steps 139–149)
+
+**42 Unity checks passed, with zero failures and zero skips.** The suite ran in an isolated project with a separate PlayerPrefs identity. The earlier fixtures now start a run with the Play button and verify in-place session cleanup and immediate High Score saves.
+
+| Unity check | Passed | Coverage |
+| --- | ---: | --- |
+| Headless Play Mode regression | 39/39 | Ghost geometry, input and locking, seven-piece rotation and wall kicks, seven-bag order and NEXT, scoring and progression, session navigation, and five viewport geometries. |
+| Metal rendering | 1/1 | Actual URP pixels show the Ghost in an empty cell, keep grid lines visible, and prioritize opaque placed blocks. |
+| PlayerPrefs across Editor processes | 2/2 | A score is written in one process and read in the next. |
+| Session stress | Included above | 32 cycles through Pause and Game Over, with rapid repeated button actions and checks for cleared board arrays, previews, and retained records. |
+
+Controlled Unity fixtures cover single, double, triple, and four-row scoring, including consecutive rows and level changes. The browser run below used normal play.
+
+### Developer browser validation
+
+On **December 20, 2026**, the developer completed all seven remaining checklist items in desktop Safari and Chrome on macOS, using the release ZIP extracted and served over loopback HTTP. The developer confirmed:
+
+- Safari and Chrome opened the game. Main Menu, Play, and fullscreen worked.
+- Movement, NEXT, Ghost, scoring, and progression worked. In Safari, the run reached **1,700 points, 15 cleared lines, and Level 2**.
+- Resume preserved the run. Restart and Main Menu worked from both Pause and Game Over.
+- High Score 1,700 survived restarting a game, refreshing the page, fully closing Safari, and reopening it on the same origin.
+- Substantial browser-window resizing preserved the board and HUD layout.
+
+### Browser QA gallery
+
+| Safari Main Menu | Safari fullscreen gameplay | Safari Pause |
+| --- | --- | --- |
+| <img src="images/gameplay/v010-safari-menu.png" alt="Title screen showing Play and High Score 0" width="155"> | <img src="images/gameplay/v010-safari-fullscreen.png" alt="Playfield during the fullscreen run, with an orange L, its Ghost, and a blue J in NEXT" width="155"> | <img src="images/gameplay/v010-safari-pause.png" alt="Pause overlay with Resume, Restart, and Main Menu and the queued blue J beside it" width="155"> |
+
+| Safari Level 2 | Safari Game Over | Safari fresh run |
+| --- | --- | --- |
+| <img src="images/gameplay/v010-safari-level-two.png" alt="Active run at 1,700 points, Level 2, and 15 cleared lines" width="155"> | <img src="images/gameplay/v010-safari-game-over.png" alt="Final score 1,700 with Restart and Main Menu visible and NEXT empty" width="155"> | <img src="images/gameplay/v010-safari-restart.png" alt="Fresh run at Score 0 and Level 1, with High Score 1,700 retained" width="155"> |
+
+| Safari resized viewport | Chrome gameplay |
+| --- | --- |
+| <img src="images/gameplay/v010-safari-resized-window.png" alt="Board, HUD, controls, and Pause overlay fit inside a smaller Safari game viewport" width="300"> | <img src="images/gameplay/v010-chrome-gameplay.png" alt="Active red Z, its Ghost, and purple T in NEXT running in Chrome" width="155"> |
+
+The nine original captures show the menu in a browser window and in fullscreen, fullscreen gameplay and Pause, the Level 2 run, Game Over, the fresh run, the resized Pause screen, and gameplay in Chrome. The fullscreen originals display **Exit fullscreen**. The resized original shows the smaller browser window. The public crops remove browser and desktop details. Button transitions, refresh and relaunch persistence, and play across resizing are based on the developer's report.
+
+### Build and distribution checks
+
+The Web build took 3 minutes 32 seconds with **three Unity-reported warnings and zero errors**. Unity's IL2CPP backend emitted separate generated C++ files for the TextMeshPro parsing initializer and the world-space and UI text-mesh methods to handle their compilation cost. The browser evidence shows the menu, overlays, and HUD text rendering. See the [exact build warnings](RELEASE.md#build-warnings).
+
+The archive is 15.11 MB and extracts to 51.05 MB. The archive checksum, file contents served over HTTP, and tested production inputs were verified. The loopback server log showed successful game asset requests, cached revalidations, and optional browser icon lookups returning 404. The log covers only that server and does not capture outbound browser traffic. No browser performance benchmarks were recorded.
 
 ## Remaining Checks
 
-- Check visual readability with very large numerical values. Manual captures reach 1,000, and the ten-digit check was automated.
-- Verify three- and four-row scoring through normal manual gameplay. The progression tests seeded the board for multi-row clears.
-- Check narrower portrait aspect ratios where the HUD may crowd or clip the board.
-- Verify high-score persistence across a standalone player relaunch.
-- Verify a Web build and play it in a browser before release.
+- After authorization, smoke-test the hosted itch.io frame in Safari and Chrome. Check loading, input and fullscreen, browser Console and Network, and High Score after a reload on the hosted origin.
+- Firefox, private or restricted browser storage, mobile, and standalone-player relaunch are outside this validation.
+- Triple and four-row scoring passed controlled tests. Those cases and ten-digit HUD values remain unconfirmed in normal play.
 
 ## Rotation and Spawn Checks
 

@@ -142,3 +142,6 @@ crashlytics-build.properties
 
 # macOS Finder files
 .DS_Store
+
+# Private browser QA originals
+/BlockFall-v*-Browser-QA-Screenshots.zip

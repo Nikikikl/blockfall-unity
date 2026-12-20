@@ -5,6 +5,7 @@
 | Component | Role |
 | --- | --- |
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
+| [BoardFraming](../Assets/Scripts/BoardFraming.cs) | Keeps the camera aligned with the scaled HUD at 22 reference pixels per board cell. |
 | [Piece prefabs](../Assets/Prefabs/) | Seven active four-block tetrominoes and two preserved legacy pieces. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
@@ -31,19 +32,22 @@ flowchart TD
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Playing
-    Playing --> Paused: Escape or Pause
+    [*] --> MainMenu
+    MainMenu --> Playing: Play
+    Playing --> Paused: Escape, Pause or focus loss
     Paused --> Playing: Escape or Resume
     Playing --> GameOver: Spawn cells blocked
-    Paused --> Playing: Restart reloads SampleScene
-    GameOver --> Playing: Restart reloads SampleScene
+    Paused --> Playing: Restart starts a fresh run
+    GameOver --> Playing: Restart starts a fresh run
+    Paused --> MainMenu: Main Menu
+    GameOver --> MainMenu: Main Menu
 ```
 
-`GameManager.State` exposes the current state for reading. While paused, both gameplay updates return before changing the board or the piece's fall timer. The manager reads Escape before piece input, and both updates skip gameplay on the frame that resumes a run. The HUD values and NEXT preview stay in place during pause.
+`GameManager.State` starts in Main Menu. Play creates an active piece and fills NEXT. Pausing leaves the HUD, board, Ghost, and fall timer in place. The manager reads Escape before piece input, and gameplay waits until the frame after Play or Resume. Losing focus pauses a running game. Resume requires deliberate input.
 
-Blocked spawning enters Game Over once, preserves the board, score, and progression, clears the preview, and displays the final score. Escape has no action in this state. Pause and Game Over share a Canvas overlay that switches its heading and shows either Resume or the final score.
+A blocked spawn enters Game Over once, preserves the board and final score, and clears both previews. The menu, pause screen, and Game Over screen share one Canvas overlay. Its buttons match the actions available in the current state.
 
-Restart reloads the enabled [SampleScene entry](../ProjectSettings/EditorBuildSettings.asset) through Unity's runtime scene manager. The old manager, board, HUD, and input objects are replaced by the scene's originals. A fresh manager starts in Playing, creates one placed-block container, spawns one active piece, and fills the next-piece preview. Pause leaves global time unchanged.
+Restart resets the run in the current scene and starts another immediately. Main Menu uses the same reset and waits for Play. The manager deactivates and destroys the old active piece and placed blocks, clears both board arrays and NEXT, hides the reusable Ghost, and discards the bag. Score and Lines return to zero and Level to one. The manager, Canvas, EventSystem, Ghost renderers, and saved High Score survive the transition.
 
 ## Board Coordinates
 
@@ -55,11 +59,11 @@ Both board arrays use `[x, y]`. `occupiedCells` answers whether a cell contains 
 
 Before choosing a prefab, `SpawnPiece()` requires exactly seven distinct assigned prefab references. Invalid configuration logs an error and returns before drawing a piece or updating NEXT.
 
-1. At startup, the manager creates the `PlacedBlocks` container and draws the first spawn candidate after validating the prefab list. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
+1. The manager creates one `PlacedBlocks` container at startup, then waits for Play before validating the prefab list and drawing the first spawn candidate. Spawn X is `Floor(-(minX + maxX) / 2)`, where the bounds are the child-block local X values. Spawn Y stays `9.5 - highestBlockY`, and Z is 0. Flooring the horizontal offset keeps block centers on the cell lattice. The manager computes each starting cell from the prefab block offsets and checks it against the board before spawning.
 2. `PieceMovement.CanMove()` checks each proposed block position with `IsCellFree()`. The piece locks once downward movement is blocked, or when Hard Drop finishes.
 3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
-5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the score, updates the record if needed, and refreshes the HUD.
+5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, updates the record if needed, and refreshes the HUD.
 6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. Each successful spawn draws exactly one replacement for NEXT.
 
 ## Shared Landing Distance and Ghost Piece
@@ -70,7 +74,7 @@ Before choosing a prefab, `SpawnPiece()` requires exactly seven distinct assigne
 
 The manager's `Update()` runs before `PieceMovement.Update()`. Ghost synchronization runs in `LateUpdate()` so it uses the final movement and rotation for that frame, including a wall kick. It hides when the piece is locked, grounded, absent, or invalid. After a landing and row clear, the same renderers show the next piece against the updated board.
 
-Pause holds the piece and board still, so the projection remains stationary. Resume preserves the existing input guard. Game Over and a disabled manager hide the Ghost. Scene reload and manager destruction remove the old preview through its parent, and a fresh session creates one new root. Projection leaves scoring, gravity, and the bag and NEXT queue untouched.
+Pause holds the piece and board still, so the projection remains stationary. Resume preserves the existing input guard. Game Over, Main Menu, and a disabled manager hide the Ghost. Restart reuses the same renderers. Destroying the manager also destroys the Ghost root. Projection leaves scoring, gravity, and the bag and NEXT queue untouched.
 
 ## Seven-Bag Generation
 
@@ -78,7 +82,7 @@ Pause holds the piece and board still, so the projection remains stationary. Res
 
 `GameManager` maps each index to its serialized `piecePrefabs` array. The scene order is O, I, T, S, Z, J, L. The first successful spawn consumes two draws, one for the active piece and one for NEXT. On later spawns the queued piece becomes active and one new draw replaces it. The preview renders the queued prefab without drawing from the bag.
 
-Pause and Resume preserve the bag position and queue. If the queued piece cannot spawn, Game Over clears NEXT without consuming a replacement. Restart reloads the scene, creating a new manager with its own randomizer and a fresh bag. Every complete aligned bag contains one of each shape. Repeats between adjacent bags are valid, and at most 12 other pieces can occur between two copies of a shape.
+Pause and Resume preserve the bag position and queue. If the queued piece cannot spawn, Game Over clears NEXT without consuming a replacement. Restart discards the queue and starts the next run with a fresh bag. Every complete aligned bag contains one of each shape. Repeats between adjacent bags are valid, and at most 12 other pieces can occur between two copies of a shape.
 
 ## Difficulty and High Score
 
@@ -97,7 +101,7 @@ Pause and Resume preserve the bag position and queue. If the queued piece cannot
 | 16 | 0.10000 s |
 | 20 | 0.10000 s |
 
-At startup the manager reads Unity PlayerPrefs key `BlockFall.HighScore`, treating missing or negative values as zero. When Score passes the record, the manager updates High Score in memory and marks it for saving. Game Over, Restart, application pause, and application quit flush a changed record with `PlayerPrefs.Save()`. Reloading the scene resets Score and Lines to zero and Level to one, then loads the saved record.
+At startup the manager reads Unity PlayerPrefs key `BlockFall.HighScore`, treating missing or negative values as zero. A new high score is saved immediately with `PlayerPrefs.Save()` so browser reloads can retain it. If storage rejects the write, the record stays visible for that visit. Unity Web uses browser IndexedDB. Its availability can depend on the browser, embedding, privacy settings, and origin.
 
 ## HUD and Next-Piece Preview
 
@@ -105,7 +109,13 @@ At startup the manager reads Unity PlayerPrefs key `BlockFall.HighScore`, treati
 
 `NextPiecePreview.Show()` centers the child-block footprint in the panel using the midpoint of the local X/Y bounds. It copies each child sprite and tint into a UI Image that ignores raycasts. Each refresh deactivates and destroys the old preview root. During Game Over, the panel and title stay visible while the preview blocks disappear.
 
-The scene uses a 360 × 640 Canvas Scaler reference matched to height. The camera shifted to X = 2 and keeps Y = 2 and orthographic size 13.5. This leaves room for the right-side HUD at Portrait 9:16. The board remains at its original world coordinates.
+A centered 360 × 640 HUD reference area sits inside a Canvas Scaler set to Expand. On a taller or wider viewport, `BoardFraming` adjusts the camera's orthographic height using the canvas scale so the board stays aligned with the HUD. The board stays at world origin. The EventSystem has navigation events disabled so arrow keys and Space cannot submit an overlay button.
+
+## Web Runtime
+
+The [BlockFall Web template](../Assets/WebGLTemplates/BlockFall/index.html) fills the available space with a focusable game canvas and provides a fullscreen button. Clicking the canvas gives the game keyboard focus. Leaving it sends a pause request to `GameManager`. The loader, framework, WebAssembly module, and game data are loaded from relative paths on the same origin. On Web, Unity stores the player's record in the browser's IndexedDB. A local test and the hosted game use different origins, so they have separate records.
+
+The developer verified that fullscreen and browser resizing preserved the game layout. In Safari, the record survived Refresh and a full browser relaunch. The [browser validation record](TESTING.md#developer-browser-validation) describes the tested environment and limits of that evidence.
 
 ## Rotation
 
