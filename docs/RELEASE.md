@@ -16,19 +16,21 @@ The ZIP and checksum are kept locally in the ignored `Builds/BlockFall-v0.1.0/` 
 
 The packaged files match the extracted copy used for the browser tests. The production scripts, scene, Web template, and player settings match the recorded build inputs. If those inputs change, build a new archive, compute its checksum, and repeat affected validation.
 
+Before preparing a new distribution from this release, review the [separate notice-only candidate and remaining Unity distribution checks](LICENSING.md#release-status-and-distribution-checks).
+
 ## Build the Web player
 
 1. Install Unity Editor `6000.6.9f1` with **Web Build Support** in Unity Hub. Open the project at its root.
 2. Open **File > Build Profiles**. Choose **Web** and switch to it. Keep [SampleScene](../Assets/Scenes/SampleScene.unity) as the sole enabled scene, using the [shared scene list](../ProjectSettings/EditorBuildSettings.asset).
 3. In Web Player Settings, verify the product name **BlockFall**, version **0.1.0**, and **BlockFall** Web template. Use **Disabled** for compression, with debug symbols, diagnostics and native Web threading disabled. Leave **Development Build** unchecked.
-4. Choose **Build** and select a fresh folder outside the project. Preserve the generated `index.html` at its root and the files under `Build/`. Include the [Liberation Sans redistribution notice](../Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt) in the distribution.
+4. Choose **Build** and select a fresh folder outside the project. Preserve the generated `index.html` at its root and the files under `Build/`. Include the [Liberation Sans redistribution notice](../Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt) and review the [applicable Web player and package notices](LICENSING.md#web-build-evidence-and-notices) for that build.
 5. Serve the folder through HTTP. For a local check, run `python3 -m http.server 8764 --bind 127.0.0.1 --directory /path/to/web-build` and open `http://127.0.0.1:8764/` in a desktop browser. Click **Play** inside the game to begin.
 
 HTTP hosting must serve `.wasm` as `application/wasm`. The uncompressed Unity files need no precompressed-file headers. Hosts can compress transfers normally. The build uses single-threaded WebAssembly, so it requires no cross-origin isolation headers. For a public deployment, use HTTPS. See [Unity's Web build settings](https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/building-distribution/web-build-settings) and [deployment documentation](https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/building-distribution/deploying).
 
 ## Package and validate
 
-Zip the contents of the build folder with `index.html` at the archive root. Include the font notice and exclude debug information, Editor logs, caches, and captures. Run `unzip -t BlockFall-v0.1.0-Web.zip` and `shasum -a 256 BlockFall-v0.1.0-Web.zip`. Extract the ZIP to an empty folder and exercise the resulting page over HTTP. itch.io accepts this ZIP as an HTML game and can compress supported files at its CDN. [itch.io HTML5 upload guide](https://itch.io/docs/creators/html5)
+Zip the contents of the build folder with `index.html` at the archive root. Include the applicable notices and exclude debug information, Editor logs, caches, and captures. Run `unzip -t BlockFall-v0.1.0-Web.zip` and `shasum -a 256 BlockFall-v0.1.0-Web.zip`. Extract the ZIP to an empty folder and exercise the resulting page over HTTP. itch.io accepts this ZIP as an HTML game and can compress supported files at its CDN. [itch.io HTML5 upload guide](https://itch.io/docs/creators/html5)
 
 ## Before publishing
 

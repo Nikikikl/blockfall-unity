@@ -129,7 +129,7 @@ BlockFall requires a keyboard. Firefox, mobile play, and performance benchmarks 
 
 ## Source and Asset Rights
 
-The BlockFall developer reserves all rights in the original project code, artwork, and documentation. No general open-source license is granted. Unity components and other third-party materials are subject to their own terms.
+The BlockFall developer reserves all rights in the original project code, artwork, and documentation. No general open-source license is granted. Unity components and other third-party materials are subject to their own terms. See the [third-party notices and distribution review](docs/LICENSING.md).
 
 ## Development Roadmap
 

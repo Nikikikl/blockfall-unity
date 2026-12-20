@@ -1,0 +1,29 @@
+BlockFall v0.1.0 Web player
+Third-party notices
+
+The BlockFall developer reserves rights in the original project materials.
+The components below are governed by their own terms.
+
+Unity Runtime
+Unity 6000.6.9f1, WebGL, IL2CPP, changeset 8c45277fb9c5.
+See LICENSES/Unity-WebGL-Player-6000.6.9f1.pdf for Unity's player
+copyright notices, component versions, and license texts. This includes
+Emscripten 4.0.19 under the MIT and University of Illinois/NCSA licenses.
+This software is based in part on the work of the FreeType Team.
+Unity Editor Software Terms
+https://unity.com/legal/editor-terms-of-service/software
+
+Unity packages and template
+See LICENSES/Unity-Package-Copyrights.txt for the copyright statements
+from the installed packages and the Universal 2D project template.
+See LICENSES/Unity-Companion-License.txt and
+LICENSES/Unity-Package-Distribution-License.txt for the terms applicable
+to the packages identified there. TextMeshPro is supplied through uGUI.
+See LICENSES/Package-Third-Party-Notices.txt for the additional notices
+identified in the shipped package content and its dependencies.
+
+Liberation Sans
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+See LICENSES/LiberationSans-OFL.txt for the original copyright notices,
+reserved names, and complete SIL Open Font License 1.1.
