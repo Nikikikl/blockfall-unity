@@ -928,8 +928,11 @@ MonoBehaviour:
   piecePrefabs:
   - {fileID: 3835945524733648279, guid: 23adc5dd039894625a31828aec64742d, type: 3}
   - {fileID: 3835945524733648279, guid: 038f4e9c7714f4cc3bcd2b1987865d5e, type: 3}
-  - {fileID: 3835945524733648279, guid: a7fec6eccc9104ad6b50002b25ca54d2, type: 3}
-  - {fileID: 3835945524733648279, guid: 959d556d5464c49a0a734a07cea662ff, type: 3}
+  - {fileID: 3835945524733648279, guid: f2aaa5d5b4cb45a993d0b9f0cc1b9a47, type: 3}
+  - {fileID: 3835945524733648279, guid: 5bc26d5b88094e4598455cee888d83c2, type: 3}
+  - {fileID: 3835945524733648279, guid: 8dc41d7e69bd4b72a31ec461da5ff383, type: 3}
+  - {fileID: 3835945524733648279, guid: 3a9e2f769c0644bea8d414eb35e843d3, type: 3}
+  - {fileID: 3835945524733648279, guid: 67f461ef9c5641d386b795a3380afdb8, type: 3}
   nextPiecePreview: {fileID: 645030760}
   scoreText: {fileID: 2599576}
   highScoreText: {fileID: 1823000002}
