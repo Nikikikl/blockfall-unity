@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text linesText;
     private SevenBagRandomizer randomizer;
+    private GhostPiecePreview ghostPreview;
     private GameObject nextPiecePrefab;
     private PieceMovement activePiece;
     private bool[,] occupiedCells = new bool[10, 20];
@@ -61,6 +62,7 @@ public class GameManager : MonoBehaviour
         RefreshHud();
         RefreshLifecycleUI();
         placedBlocksParent = new GameObject("PlacedBlocks").transform;
+        ghostPreview = new GhostPiecePreview(transform);
         SpawnPiece();
     }
 
@@ -215,6 +217,16 @@ public class GameManager : MonoBehaviour
             activePiece = null;
             SpawnPiece();
         }
+    }
+
+    private void LateUpdate()
+    {
+        ghostPreview?.Refresh(State == GameState.GameOver ? null : activePiece);
+    }
+
+    private void OnDisable()
+    {
+        ghostPreview?.Hide();
     }
 
     public void PauseGame()
