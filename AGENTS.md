@@ -16,6 +16,14 @@ BlockFall is a first learning project: an original 2D falling-block game built w
 - Explain what changed and why in plain language. Help the developer understand the C# and Unity concepts involved.
 - Update the README and relevant notes in `docs/` after major milestones. Keep documentation commits separate from gameplay commits.
 
+## Small atomic commits
+
+- Each commit must contain one small, independent logical change, compile on its own, and pass the relevant checks.
+- Separate features, bug fixes, build configuration, security changes, tests, and documentation when each change can stand on its own.
+- Apply these rules even when one task covers several development steps. Break large requests into small commits and review their scope before publication.
+- Get explicit developer approval before combining independent changes or rewriting published history.
+- Keep tightly coupled edits together when splitting them would leave a broken or non-compilable snapshot.
+
 ## Testing and verification
 
 - Check the modified code and relevant project files. Give exact steps and expected results for testing each change in the Unity Editor.
