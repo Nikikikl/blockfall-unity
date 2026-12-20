@@ -127,6 +127,10 @@ The developer tested the v0.1.0 Web build in desktop Safari and Chrome on Decemb
 
 BlockFall requires a keyboard. Firefox, mobile play, and performance benchmarks are outside the verified release scope. A browser or embed can restrict access to the local High Score. The [release notes and Web build instructions](docs/RELEASE.md) cover the tested archive and the hosted smoke check.
 
+## Source and Asset Rights
+
+The BlockFall developer reserves all rights in the original project code, artwork, and documentation. No general open-source license is granted. Unity components and other third-party materials are subject to their own terms.
+
 ## Development Roadmap
 
 **Published through Step 138.** The local v0.1.0 candidate has passed Unity regression checks and desktop browser QA and awaits publication approval.
