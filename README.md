@@ -1,6 +1,6 @@
 # BlockFall
 
-A playable falling-block game built with C# and Unity 6.6. Rotate and stack four colorful shapes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
+A playable falling-block game built with C# and Unity 6.6. Rotate and stack seven standard tetrominoes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
 
 [Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
 
@@ -14,16 +14,21 @@ Cropped from the developer's Unity Play Mode captures. See the [technical screen
 
 ## Available Pieces
 
-Unity Project thumbnails at their original 90 × 90 px size. The editor preview colors are darker than the colors in play. The [prefab schematics](docs/ARCHITECTURE.md#prefab-footprints) show individual block positions.
+| Type | Prefab | Color |
+| --- | --- | --- |
+| O | [SquarePiece](Assets/Prefabs/SquarePiece.prefab) | Turquoise |
+| I | [LinePiece](Assets/Prefabs/LinePiece.prefab) | Golden-orange |
+| T | [TPiece](Assets/Prefabs/TPiece.prefab) | Purple |
+| S | [SPiece](Assets/Prefabs/SPiece.prefab) | Green |
+| Z | [ZPiece](Assets/Prefabs/ZPiece.prefab) | Red |
+| J | [JPiece](Assets/Prefabs/JPiece.prefab) | Blue |
+| L | [LPiece](Assets/Prefabs/LPiece.prefab) | Orange |
 
-| SquarePiece | LinePiece | CornerPiece | StairPiece |
-| --- | --- | --- | --- |
-| <img src="docs/images/pieces/square.png" alt="Unity prefab thumbnail of a turquoise two-by-two square" width="90" height="90"> | <img src="docs/images/pieces/line.png" alt="Unity prefab thumbnail of a golden-orange horizontal line" width="90" height="90"> | <img src="docs/images/pieces/corner.png" alt="Unity prefab thumbnail of a purple corner" width="90" height="90"> | <img src="docs/images/pieces/stair.png" alt="Unity prefab thumbnail of a pink stair rising to the right" width="90" height="90"> |
-| 4 blocks · pivot `(1, 1, 0)` | 4 blocks · pivot `(1, 0, 0)` | 3 blocks · pivot `(1, 1, 0)` | 5 blocks · pivot `(1.5, 1.5, 0)` |
+These seven four-block pieces make up the active pool. The three-cell CornerPiece and five-cell StairPiece remain in the project as inactive legacy assets. See the [prefab footprints](docs/ARCHITECTURE.md#prefab-footprints) for exact geometry.
 
 ## Current Status
 
-Place turquoise squares, golden-orange lines, purple corners, and pink stairs on a 10×20 board. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
+Stack the seven pieces on a 10×20 board. Each selection is a new random draw from the active pool. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. You can restart from that overlay or from **PAUSED**.
 
 Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. The portrait HUD shows Score and High Score above the board, with NEXT, Level, Lines, and Pause to the right. Restart resets the run and keeps the local High Score.
 
@@ -90,7 +95,7 @@ Select the extracted project in the Hub to open it.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
-One of the four shapes appears near the top of the board. A new run starts at **Score 0**, **Level 1**, and **Lines 0**. High Score shows the saved local record, or zero on a first run. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position, the Console should show `Piece landed!`, and the piece shown in NEXT should spawn. Use **Pause** or **Escape** to open the pause overlay.
+One of the seven tetrominoes appears near the top of the board. A new run starts at **Score 0**, **Level 1**, and **Lines 0**. High Score shows the saved local record, or zero on a first run. Click inside the **Game** view and press **Space**. The piece should lock at the lowest reachable position, the Console should show `Piece landed!`, and the piece shown in NEXT should spawn. Use **Pause** or **Escape** to open the pause overlay.
 
 Click **Play** again to stop. To open the Console, choose **Window > General > Console**.
 
@@ -105,10 +110,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 | Path | Purpose |
 | --- | --- |
 | [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, HUD, and lifecycle overlay. |
-| [Assets/Prefabs/SquarePiece.prefab](Assets/Prefabs/SquarePiece.prefab) | Reusable four-block square. |
-| [Assets/Prefabs/LinePiece.prefab](Assets/Prefabs/LinePiece.prefab) | Horizontal four-block piece. |
-| [Assets/Prefabs/CornerPiece.prefab](Assets/Prefabs/CornerPiece.prefab) | Purple three-block corner. |
-| [Assets/Prefabs/StairPiece.prefab](Assets/Prefabs/StairPiece.prefab) | Pink five-block staircase. |
+| [Assets/Prefabs/](Assets/Prefabs/) | Seven active tetrominoes and two inactive legacy pieces. |
 | [Assets/Scripts/](Assets/Scripts/) | Grid drawing, piece movement, the game loop, and the next-piece preview. |
 | [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
 | [Assets/Settings/](Assets/Settings/) | Rendering and input assets. |
@@ -123,7 +125,7 @@ The HUD uses a 360 × 640 reference resolution. Narrower portrait layouts and ve
 
 ## Development Roadmap
 
-**Steps 1–123 complete.** The latest milestone adds line counting, level-based falling speed, a persistent local high score, and the expanded portrait HUD.
+**Steps 1–128 complete.** The active pool now contains all seven standard tetrominoes.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -132,10 +134,11 @@ The HUD uses a 360 × 640 reference resolution. Narrower portrait layouts and ve
 - [x] Add a horizontal line and randomly select between the two prefabs.
 - [x] Add clockwise and counterclockwise rotation, horizontal wall kicks, and a configurable pivot.
 - [x] Add CornerPiece and StairPiece, center spawns from prefab geometry, and verify mixed-piece play.
-- [ ] Add more shapes.
 - [x] Show the queued piece in a responsive HUD and clear the preview on Game Over.
 - [x] Add Playing, Paused, and Game Over states, a final-score overlay, and restart.
 - [x] Verify the lifecycle with developer Play Mode evidence and automated regression tests.
 - [x] Raise the level every ten lines and save the local high score.
+- [x] Add T, S, Z, J, and L and activate the complete standard set.
+- [ ] Next milestone · 7-Bag Randomizer.
 - [ ] Add menus and audio.
 - [ ] Build and test a browser version for itch.io.

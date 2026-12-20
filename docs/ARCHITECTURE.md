@@ -5,11 +5,11 @@
 | Component | Role |
 | --- | --- |
 | [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
-| [Piece prefabs](../Assets/Prefabs/) | Square and Line have four blocks. Corner has three, and Stair has five. |
+| [Piece prefabs](../Assets/Prefabs/) | Seven active four-block tetrominoes and two preserved legacy pieces. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
-| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the four prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
+| [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the seven active prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
 
 ## Game Loop
 
@@ -58,7 +58,7 @@ Before choosing a prefab, `SpawnPiece()` checks that the array exists, has at le
 3. `RegisterPiece()` stores each block reference and marks their cells occupied. It moves the blocks under `PlacedBlocks` while keeping their world positions, then destroys the empty piece parent.
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the score, updates the record if needed, and refreshes the HUD.
-6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. After a successful spawn, the manager selects one new queued prefab with `Random.Range()` and refreshes the preview.
+6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. After a successful spawn, the manager selects one new queued prefab by drawing a random index from `piecePrefabs` with `Random.Range()` and refreshes the preview.
 
 ## Difficulty and High Score
 
@@ -93,12 +93,28 @@ A quarter-turn is applied only after every rotated block passes the same board b
 
 When a turn would overlap a wall or a placed block, the rotation tries horizontal offsets in this order: `0, -1, 1, -2, 2, -3, 3`. It applies the first valid offset with the turn and leaves the piece in place if all attempts fail.
 
-`rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. SquarePiece and CornerPiece use `(1, 1, 0)`. LinePiece uses `(1, 0, 0)` and StairPiece uses `(1.5, 1.5, 0)`. The square keeps the same occupied cells when it turns in place.
+`rotationPivot` is a prefab-local point. `TransformPoint()` converts it to world space for both the candidate positions and `RotateAround()`. Block centers sit on half-unit coordinates. Quarter turns around pivots with two integer coordinates or two half-unit coordinates return centers to the same grid. The new pieces pivot around the center of the middle block in their bottom row. The square keeps the same occupied cells when it turns in place.
 
 
 ## Prefab Footprints
 
-These schematics show the spawn orientation and the individual cells in each prefab.
+The table gives normalized grid coordinates with the bottom-left of each footprint at `(0, 0)`. These are cell indices. The prefab transforms place each block at a half-unit center.
+
+| Type | Prefab | Normalized cells | Local rotation pivot | Tint |
+| --- | --- | --- | --- | --- |
+| O | SquarePiece | `(0,0) (1,0) (0,1) (1,1)` | `(1,1,0)` | Turquoise |
+| I | LinePiece | `(0,0) (1,0) (2,0) (3,0)` | `(1,0,0)` | Golden-orange |
+| T | TPiece | `(0,0) (1,0) (2,0) (1,1)` | `(1.5,0.5,0)` | Purple `#A84DF2` |
+| S | SPiece | `(0,0) (1,0) (1,1) (2,1)` | `(1.5,0.5,0)` | Green `#40DB6B` |
+| Z | ZPiece | `(0,1) (1,1) (1,0) (2,0)` | `(1.5,0.5,0)` | Red `#F13751` |
+| J | JPiece | `(0,0) (1,0) (2,0) (0,1)` | `(1.5,0.5,0)` | Blue `#3688FF` |
+| L | LPiece | `(0,0) (1,0) (2,0) (2,1)` | `(1.5,0.5,0)` | Orange `#F46B20` |
+
+Step 124 found three connected cells in CornerPiece and five in StairPiece. Both prefabs and their metadata were preserved as inactive assets for possible experiments. The scene lists only the seven standards, so the two legacy shapes are outside both active selection and NEXT. The five additions reuse the existing `PieceMovement`, square sprite, and URP `Sprite-Lit-Default` material. Spawn validation, movement, and NEXT already read child positions and sprite data from the prefab, so the scene references and new assets completed the change without runtime code changes.
+
+### Historical footprints
+
+These schematics show the original four-piece pool, including the two legacy assets.
 
 | Square | Line | Corner | Stair |
 | --- | --- | --- | --- |
