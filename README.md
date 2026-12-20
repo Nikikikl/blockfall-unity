@@ -119,9 +119,9 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 ## Verification and Known Limitations
 
-In the developer's Portrait 9:16 session, ten single-row clears brought the score to 1,000 and the run to Level 2. The developer confirmed that the record survived closing and reopening Unity Editor. Nine automated tests passed in an isolated copy, covering progression, lifecycle, HUD bounds, and saving and reloading the record across Editor processes. See the [test record](docs/TESTING.md#difficulty-progression-and-high-score-steps-119123).
+The developer's seven-piece run reached 500 points and four cleared lines, including a mixed-piece double clear worth 300 points. The developer also confirmed kicks at both walls and a retained high score after Restart. Sixteen automated Play Mode tests passed in an isolated copy. See the [complete piece set test record](docs/TESTING.md#complete-piece-set-steps-124128).
 
-The HUD uses a 360 × 640 reference resolution. Narrower portrait layouts and very large values still need visual checks. Targeted wall kicks, simultaneous mixed-piece multi-row scoring through normal play, standalone persistence, and browser play also remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
+Narrower portrait layouts, visual checks with very large numbers, normal-play triple and four-row clears, standalone persistence, and browser play remain open. See the [remaining checks](docs/TESTING.md#remaining-checks).
 
 ## Development Roadmap
 

@@ -92,10 +92,39 @@ The implementation report recorded nine passing tests, and all nine passed again
 
 The other two tests saved High Score 1,200 in one Editor process and loaded it from disk in a separate Editor process. The temporary test project's application identity isolated its PlayerPrefs from the developer's profile. The tests used synthetic keyboard input and direct button events. The harness and result files stayed outside the repository.
 
+## Complete Piece Set (Steps 124–128)
+
+### Geometry audit
+
+The original SquarePiece and LinePiece matched O and I. CornerPiece and StairPiece had three and five connected cells respectively. The developer approved retaining both as inactive legacy assets and adding the five missing tetrominoes. The [prefab audit](ARCHITECTURE.md#prefab-footprints) lists the exact footprints and pivots. The seven active shapes each contain four distinct, orthogonally connected cells, and their normalized rotations preserve the S/Z and J/L mirror distinctions.
+
+### Developer Play Mode evidence
+
+The Console export contains 33 current-piece records, 33 NEXT records, 32 landings, two scene starts, and one Game Over. All 31 within-session NEXT transitions matched. The first run accounts for 32 spawns and all 32 landings. The second begins with SquarePiece active and JPiece queued. The final NEXT from the first run was excluded from cross-session comparison. Neither legacy piece appeared in either role.
+
+| Active prefab | Recorded selections |
+| --- | ---: |
+| TPiece | 6 |
+| LPiece | 6 |
+| LinePiece | 5 |
+| SquarePiece | 5 |
+| ZPiece | 5 |
+| SPiece | 4 |
+| JPiece | 2 |
+
+The run logged two single clears for scores of 100 and 200. A SquarePiece landing then cleared two rows at once and added 300 points for a score of 500. Both `Full row: 4` records belong to that single double-clear operation. After a clear, the blocks above shift down and the same row index is checked again.
+
+The developer confirmed X/Z rotation, successful kicks at the left and right walls, Soft Drop and Hard Drop, Resume after Pause, Game Over, and Restart retaining High Score. The captures show Score 500, four lines, Level 1, and High Score 1,000. The final capture shows empty NEXT and a Console with 107 messages, zero warnings, and zero errors. The supplied export continues into the next scene. The wall kicks and retained record after Restart are developer confirmations without separate captures of those actions.
+
+### Automated Play Mode tests
+
+All 16 tests reported at implementation passed again in the isolated Unity 6000.6.9f1 test copy. Seven exercised geometry and materials, deterministic reachability, movement and rotation in both directions, both walls and blocked turns, gravity and drops, four-cell locking, and preview fit and transitions. They included a T kick at each wall and a controlled mixed-piece double clear that awarded 300 points. The automated test used synthetic input and controlled board fixtures. The normal-play double clear above came from the developer's run.
+
+The nine progression and lifecycle tests passed again, including storage across separate Unity Editor processes. The test copy used its own PlayerPrefs identity to protect the developer's high score.
+
 ## Remaining Checks
 
 - Check visual readability with very large numerical values. Manual captures reach 1,000, and the ten-digit check was automated.
-- Confirm simultaneous multiple-row scoring with mixed pieces. Step 108 covered separate single clears. Earlier double clears used squares.
 - Verify three- and four-row scoring through normal manual gameplay. The progression tests seeded the board for multi-row clears.
 - Check narrower portrait aspect ratios where the HUD may crowd or clip the board.
 - Verify high-score persistence across a standalone player relaunch.
@@ -103,7 +132,7 @@ The other two tests saved High Score 1,200 in one Editor process and loaded it f
 
 ## Rotation and Spawn Checks
 
-Step 108 confirmed general rotation and mixed-piece play. The targeted checks below still need individual confirmation in Unity, including successful kicks at both walls.
+Step 128 closed the manual wall-kick and normal-play mixed-piece double-clear checks. The table retains those scenarios for regression testing. The specific LinePiece turn and the blocked-rotation case can also be repeated in the editor.
 
 | Scenario | Expected result |
 | --- | --- |
