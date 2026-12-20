@@ -10,6 +10,7 @@
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
 | [SevenBagRandomizer](../Assets/Scripts/SevenBagRandomizer.cs) | Shuffles and yields the seven prefab indices for one session using an injected `System.Random`. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
+| [GhostPiecePreview](../Assets/Scripts/GhostPiecePreview.cs) | Reuses four world-space sprites to show the active piece's Hard Drop landing. |
 | [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the seven active prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
 
 ## Game Loop
@@ -60,6 +61,16 @@ Before choosing a prefab, `SpawnPiece()` requires exactly seven distinct assigne
 4. `CheckFullRows()` scans from bottom to top. `ClearRow()` destroys each block in a full row and clears both arrays there. `MoveRowsDown()` moves blocks above it down one cell and updates their source and destination entries. The scan rechecks the same row because another full row may have shifted into it.
 5. The manager adds the rows cleared in this landing to `TotalLinesCleared`. `AddScore()` awards 100, 300, 500, or 800 points for one through four rows, logs the score, updates the record if needed, and refreshes the HUD.
 6. The manager clears its active-piece reference and attempts to spawn the queued prefab. A blocked spawn logs `Game Over!` and clears the preview. Each successful spawn draws exactly one replacement for NEXT.
+
+## Shared Landing Distance and Ghost Piece
+
+`PieceMovement.GetDropDistance()` checks successive downward offsets through `CanMove()` and `GameManager.IsCellFree()`. The search is bounded by the board height and stops at the first blocked offset, including a block with free space underneath. It reads the piece and board without moving either. Hard Drop applies that distance once and locks the piece.
+
+`GameManager` owns one runtime GhostPiece root with four reusable SpriteRenderers. The root is a child of the manager. This keeps the visual blocks outside the active piece's hierarchy, whose direct children become real board blocks when it lands. The preview copies each block's world rotation, scale, sprite, RGB tint, and shared material. It offsets the block downward by the drop distance, uses 30% of the source opacity, and draws one sorting order below the source on the same sorting layer.
+
+The manager's `Update()` runs before `PieceMovement.Update()`. Ghost synchronization runs in `LateUpdate()` so it uses the final movement and rotation for that frame, including a wall kick. It hides when the piece is locked, grounded, absent, or invalid. After a landing and row clear, the same renderers show the next piece against the updated board.
+
+Pause holds the piece and board still, so the projection remains stationary. Resume preserves the existing input guard. Game Over and a disabled manager hide the Ghost. Scene reload and manager destruction remove the old preview through its parent, and a fresh session creates one new root. Projection leaves scoring, gravity, and the bag and NEXT queue untouched.
 
 ## Seven-Bag Generation
 

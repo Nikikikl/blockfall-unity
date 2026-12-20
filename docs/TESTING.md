@@ -189,6 +189,69 @@ Keep informational messages and their stack traces visible. With the Console lis
 - Use only `Current piece:` entries to group actual spawns into aligned blocks of seven, starting with the first piece in each run. Each complete group should contain SquarePiece, LinePiece, TPiece, SPiece, ZPiece, JPiece, and LPiece once. A partial final group is valid.
 - Compare each `Next piece:` with the following successful `Current piece:` in that run. A queue entry at a blocked spawn has no matching CURRENT. Matching shapes across two bags are valid.
 
+## Ghost Piece (Steps 134–138)
+
+Step 134 reviewed the existing collision, movement, and locking order. Steps 135–138 share the landing-distance query between Hard Drop and a visual-only Ghost, synchronized after movement.
+
+### Developer Play Mode evidence
+
+The final Console export contains 107 informational entries across five scene starts, with 34 successful spawns, 34 NEXT records, 31 landings, two single-row clears, and two Game Over events. All 29 within-session NEXT transitions matched. The earlier export is an exact byte prefix and was excluded from the counts. No legacy pieces appeared.
+
+| Run | CURRENT sequence | NEXT matches |
+| ---: | --- | ---: |
+| 1 | LTISJOZS | 7/7 |
+| 2 | JLOIZTSOTIL | 10/10 |
+| 3 | JS | 1/1 |
+| 4 | TOLISJZISTJZ | 11/11 |
+| 5 | Z | 0/0 |
+
+Runs 1, 2, and 4 each start with one complete aligned bag containing all seven shapes. The remaining partial bags are excluded from that count. At Game Over, the final queued piece does not spawn.
+
+The developer confirmed left/right movement, both rotations, wall kicks, Soft Drop and gravity, and that Hard Drop landed on the Ghost's projected cells. The developer also confirmed a stationary Ghost during Pause, Resume, and Restart from both Pause and Game Over. These checks cover behavior across frames. The exported logs establish scene starts and queue transitions, while the screenshots establish the pictured board states.
+
+The captures show the Ghost over an uneven stack and beneath the Pause overlay at score 200 and two lines. Game Over retains the finished board and clears Ghost and NEXT. The final restart capture shows an active Z with its Ghost, J in NEXT, Score and Lines at zero, Level 1, and High Score 1,800. Its Console shows zero warnings and zero errors.
+
+### Automated results
+
+Seven new headless Play Mode tests passed in Unity 6000.6.9f1. An independent column-scan reference checked all seven shapes in four orientations at the left edge, center, and right edge across four board layouts. Other fixtures covered floating obstacles, zero distance, and invalid or locked pieces. The tests compared projections with actual Hard Drop placements, including a double clear and the next spawn.
+
+The integration checks verified movement synchronization in the same frame, rotation and wall kicks, blocked rotation, gravity and Soft Drop, visibility on the locking frame, four reused renderers, and unchanged bag and NEXT consumption. Pause, both restart routes, Game Over, manager disabling, and manager destruction were also exercised.
+
+All 31 prior tests ran again with the original harness during implementation and passed. The publication review rechecked the original XML and Editor logs, then reran all 39 tests in the same isolated project with byte-identical production files. All 39 passed again. Unity and standalone C# compilation passed with zero C# warnings or errors in the final headless runs. Tests used synthetic input and controlled boards in a temporary project with its own PlayerPrefs identity.
+
+```sh
+for category in GhostPiece SevenBagUnit SevenBagIntegration PieceSet MilestoneSuite WritePersistentRecord ReadPersistentRecord; do
+  "$unity" -batchmode -nographics -projectPath "$test_project" \
+    -runTests -testPlatform PlayMode -testCategory "$category" \
+    -testResults "$test_project/$category.xml" -logFile "$test_project/$category.log"
+done
+```
+
+The same headless command reran the strengthened Ghost assertions with `GhostPiece-final.xml` and `GhostPiece-final.log`. An eighth new test passed using the actual URP camera and lighting with Metal. Offscreen pixel checks verified that the Ghost was visible in an empty cell, the grid drew over it, and an opaque block covered it at the same cell.
+
+```sh
+"$unity" -batchmode -projectPath "$test_project" \
+  -runTests -testPlatform PlayMode -testCategory GhostRender \
+  -testResults "$test_project/GhostRender.xml" -logFile "$test_project/GhostRender.log"
+```
+
+The harness is in the isolated project's `Assets/LifecycleChecks`. XML results and Editor logs are at its root.
+
+### Manual regression checklist
+
+1. Open `SampleScene` in Unity 6000.6.9f1, set the Game view to **Portrait 9:16**, open the Console, and start Play Mode. Note the High Score. On the empty board, confirm the Ghost matches the active shape and tint and appears below it at reduced opacity.
+2. Move left and right with the arrow keys. Rotate clockwise and counterclockwise with **X/Z** and try a wall kick at each edge. Check that the Ghost follows successful moves and turns and stays put when a move is rejected. Repeat across all seven shapes.
+3. Build an uneven stack and move the piece over it. Include a block with a gap beneath it. The Ghost should stop above the first obstruction. Compare that forecast with the cells occupied immediately after pressing **Space**.
+4. Observe normal gravity and hold **Down** for Soft Drop. The Ghost should stay at the same landing cells while the piece falls straight toward it and disappear at contact or lock. Clear a row and check the new piece's projection against the shifted board.
+5. Pause with a visible Ghost, confirm it stays stationary, and Resume. Restart from Pause and check that the board and Ghost reset while High Score stays.
+6. Trigger Game Over. Check that Ghost and NEXT disappear while the finished board remains. Restart from the overlay, confirm a fresh Ghost and retained record, and check the Console warning and error counters.
+
+Useful evidence includes captures of the empty board, after horizontal movement and rotation, above an uneven stack, before and after the same Hard Drop, during Pause, at Game Over, and immediately after Restart.
+
+### Known visual limitation
+
+In an earlier manual session, shrinking the Unity Game view at Portrait 9:16 made the golden I in NEXT appear to merge into rectangular segments, made grid lines look uneven, and reduced HUD readability. The cause remains unconfirmed. This is a nonblocking issue for the later responsive validation milestone, which will cover portrait and landscape resolutions, aspect ratios and fractional scaling, board and preview readability, mobile safe areas, phone and tablet layouts, touch controls, and browser resizing.
+
 ## Remaining Checks
 
 - Check visual readability with very large numerical values. Manual captures reach 1,000, and the ten-digit check was automated.
@@ -218,7 +281,17 @@ Step 128 closed the manual wall-kick and normal-play mixed-piece double-clear ch
 
 ## Technical Screenshot Gallery
 
-### Step 133 seven-bag run
+### Step 138 Ghost Piece run
+
+The final restart capture shows 107 informational messages, zero warnings, and zero errors.
+
+<img src="images/technical/ghost-138-console-counters.png" alt="Unity Console counters after restart show 107 informational messages, zero warnings, and zero errors" width="166">
+
+### Step 133 seven-bag run (historical)
+
+| First draw | Double clear | Paused at Level 2 | Game Over | Record retained |
+| --- | --- | --- | --- | --- |
+| <img src="images/gameplay/seven-bag-133-start.png" alt="Golden I active, red Z in NEXT, and the previous high score of 1000" width="144"> | <img src="images/gameplay/seven-bag-133-double-clear.png" alt="Blue J active after a double clear raises score to 400 and lines to three" width="144"> | <img src="images/gameplay/seven-bag-133-paused.png" alt="Pause overlay with 1600 points, 15 lines, and the golden I still in NEXT" width="144"> | <img src="images/gameplay/seven-bag-133-game-over.png" alt="Finished board with final score and high score of 1800, 17 lines, and empty NEXT" width="144"> | <img src="images/gameplay/seven-bag-133-restart.png" alt="Fresh run with an orange L active, Score and Lines at zero, and High Score 1800" width="144"> |
 
 | Level 2 active | Double-clear Console |
 | --- | --- |
