@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
         MainMenu
     }
 
+    [SerializeField] private GameObject menuEmblem;
+    [SerializeField] private GameObject menuTagline;
     [SerializeField] private Sprite landingOutline;
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
@@ -340,9 +342,11 @@ public class GameManager : MonoBehaviour
         resumeButton.SetActive(isPaused);
         restartButton.SetActive(isPaused || State == GameState.GameOver);
         playButton.SetActive(isMenu);
+        menuEmblem.SetActive(isMenu);
+        menuTagline.SetActive(isMenu);
         mainMenuButton.SetActive(!isMenu && !isPlaying);
         finalScoreText.gameObject.SetActive(isMenu || State == GameState.GameOver);
-        lifecycleTitle.text = isMenu ? "BlockFall" : isPaused ? "PAUSED" : "GAME OVER";
+        lifecycleTitle.text = isMenu ? "Tesselumi" : isPaused ? "PAUSED" : "GAME OVER";
         finalScoreText.text = isMenu ? "High score: " + highScore : "Final score: " + score;
     }
 
