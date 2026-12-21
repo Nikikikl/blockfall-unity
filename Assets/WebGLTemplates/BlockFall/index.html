@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{{ PRODUCT_NAME }}}</title>
+  <title>Tesselumi</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #0a1120; color: #eef4ff; font: 14px system-ui, sans-serif; }
@@ -16,10 +16,10 @@
 </head>
 <body>
   <main>
-    <canvas id="game" tabindex="0" aria-label="BlockFall game. Use a keyboard to play."></canvas>
+    <canvas id="game" tabindex="0" aria-label="Tesselumi game. Use a keyboard to play."></canvas>
     <footer><button id="fullscreen" type="button" disabled>Fullscreen</button></footer>
   </main>
-  <p id="status" role="status">Loading BlockFall…</p>
+  <p id="status" role="status">Loading Tesselumi…</p>
   <script src="Build/{{{ LOADER_FILENAME }}}"></script>
   <script>
     const canvas = document.getElementById("game");
@@ -43,7 +43,7 @@
       productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
       productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
     }, (progress) => {
-      status.textContent = "Loading BlockFall… " + Math.round(progress * 100) + "%";
+      status.textContent = "Loading Tesselumi… " + Math.round(progress * 100) + "%";
     }).then((game) => {
       status.hidden = true;
       canvas.addEventListener("blur", () => game.SendMessage("GameManager", "PauseGame"));
@@ -62,7 +62,7 @@
         fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
       });
     }).catch((error) => {
-      status.textContent = "BlockFall could not load. Try reloading in a desktop browser with WebGL enabled.";
+      status.textContent = "Tesselumi could not load. Try reloading in a desktop browser with WebGL enabled.";
       console.error(error);
     });
   </script>
