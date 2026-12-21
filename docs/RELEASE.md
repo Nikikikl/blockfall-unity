@@ -2,7 +2,9 @@
 
 ## Tesselumi v0.1.1 local candidate
 
-The Frozen Mosaic build stays local while the working title and distribution requirements are reviewed. Keep the candidate files under the ignored `Builds/Tesselumi-v0.1.1/` folder. The ZIP includes the existing Unity and package notices and the Liberation Sans license. The separate checksum identifies the exact candidate archive.
+The Frozen Mosaic candidate passed developer validation in desktop Safari and Chrome on December 21, 2026. A Safari run reached 400 points, three cleared lines, and Level 1. Restart retained High Score 400, and the developer confirmed persistence after a browser reload. The same candidate passed 42 automated Unity checks before browser validation. See the [developer validation and screenshot evidence](TESTING.md#developer-browser-validation).
+
+Keep the candidate files under the ignored `Builds/Tesselumi-v0.1.1/` folder. The ZIP includes the existing Unity and package notices and the Liberation Sans license. The separate checksum identifies the exact tested archive.
 
 | Web archive | Compressed bytes | Uncompressed game payload bytes |
 | --- | ---: | ---: |
@@ -15,7 +17,11 @@ The game payload is the HTML shell and four Unity player files. Archive sizes in
 b588fd9cf723523d0c01e4b03d06c5e0905dfe20c873de2f508f418618b30fa0  Tesselumi-v0.1.1-Web.zip
 ```
 
-See the [local browser checklist](TESTING.md#desktop-browser-review). Desktop browser and hosted checks from the v0.1.0 release do not establish compatibility for this build.
+### Release readiness
+
+- **Local validation complete.** The developer passed the [desktop browser checklist](TESTING.md#desktop-browser-review). Browser performance was unmeasured. Hosted behavior, Firefox, and mobile remain unverified for this candidate.
+- **Publication pending.** Tesselumi remains a working title pending name clearance. Unity distribution requirements and the player-facing terms remain open. See the [distribution review](LICENSING.md#release-status-and-distribution-checks).
+- **Hosted verification pending.** After publication approval, use the same archive for hosted testing and check loading, layout, fullscreen, browser Console and Network activity, and High Score persistence on the hosted origin.
 
 ## BlockFall v0.1.0 published release
 

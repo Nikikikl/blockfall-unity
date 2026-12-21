@@ -128,9 +128,9 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 ## Verification and Known Limitations
 
-The developer tested the v0.1.0 Web build in desktop Safari and Chrome on December 20, 2026. A Safari run reached **1,700 points, 15 lines, and Level 2**. The record survived restarting the run, refreshing the page, and closing and reopening Safari. **42 automated Unity tests passed**, including session transitions, scoring, and rendering. See the [test results](docs/TESTING.md#v010-release-candidate-steps-139149).
+The developer validated the local Frozen Mosaic Web candidate in desktop Safari and Chrome on December 21, 2026. The Safari run reached **400 points, three cleared lines, and Level 1**. The developer confirmed that High Score survived restarting the run and reloading the page. The candidate passed **42 automated Unity checks**. See the [validation record](docs/TESTING.md#developer-browser-validation).
 
-BlockFall requires a keyboard. Firefox, mobile play, and performance benchmarks are outside the verified release scope. A browser or embed can restrict access to the local High Score. The [release notes and Web build instructions](docs/RELEASE.md) cover the tested archive and the hosted smoke check.
+Tesselumi requires a keyboard. Firefox, mobile play, hosted behavior, and measured browser performance are outside the verified scope. A browser or embed can restrict access to the local High Score. See the [local release readiness notes](docs/RELEASE.md#release-readiness).
 
 ## Source and Asset Rights
 
@@ -138,7 +138,7 @@ The BlockFall developer reserves all rights in the original project code, artwor
 
 ## Development Roadmap
 
-**Published through v0.1.0.** The Frozen Mosaic presentation is under local review for v0.1.1.
+**Published through v0.1.0.** Frozen Mosaic v0.1.1 has passed local validation and is pending publication review.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
