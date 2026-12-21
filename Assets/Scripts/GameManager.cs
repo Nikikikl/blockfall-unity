@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject menuEmblem;
     [SerializeField] private GameObject menuTagline;
+    [SerializeField] private IceClearEffect lineClearEffect;
     [SerializeField] private Sprite landingOutline;
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
@@ -334,6 +335,11 @@ public class GameManager : MonoBehaviour
     private void RefreshLifecycleUI()
     {
         bool isPlaying = State == GameState.Playing;
+        if (!isPlaying)
+        {
+            lineClearEffect?.Hide();
+        }
+
         bool isPaused = State == GameState.Paused;
         bool isMenu = State == GameState.MainMenu;
         gameplayHud.SetActive(!isMenu);
@@ -433,6 +439,8 @@ public class GameManager : MonoBehaviour
 
             occupiedCells[x, row] = false;
         }
+
+        lineClearEffect?.Play(row);
     }
 
     private void MoveRowsDown(int clearedRow)
