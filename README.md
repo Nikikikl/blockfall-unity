@@ -8,25 +8,25 @@ A playable falling-block game built with C# and Unity 6.6. Rotate and stack seve
 
 ## Gameplay Screenshots
 
-These screenshots show the published BlockFall v0.1.0 release.
+The Frozen Mosaic browser build, captured by the developer on December 21, 2026.
 
-| Main Menu | Safari at Level 2 | Game Over |
-| --- | --- | --- |
-| <img src="docs/images/gameplay/v010-safari-menu.png" alt="BlockFall title screen with a Play button and the saved record above it" width="180"> | <img src="docs/images/gameplay/v010-safari-level-two.png" alt="Safari gameplay at 1,700 points and 15 cleared lines, with a red Ghost and a turquoise NEXT piece" width="180"> | <img src="docs/images/gameplay/v010-safari-game-over.png" alt="Game Over at 1,700 points, with the finished stack and Restart and Main Menu buttons" width="180"> |
+| Winter Main Menu | Safari at 400 points | Game Over | Chrome gameplay |
+| --- | --- | --- | --- |
+| <img src="docs/images/gameplay/v011-safari-menu.png" alt="Tesselumi title, snowflake emblem, snowfall and Play button in Safari" width="160"> | <img src="docs/images/gameplay/v011-safari-three-lines.png" alt="Frozen board with score and high score of 400, three cleared lines, a frost landing guide and NEXT" width="160"> | <img src="docs/images/gameplay/v011-safari-game-over.png" alt="Game Over at 400 points with Restart and Main Menu buttons" width="160"> | <img src="docs/images/gameplay/v011-chrome-gameplay.png" alt="Frosted square, its landing outline and the next piece in Chrome" width="160"> |
 
-Screenshots from the developer's v0.1.0 browser run. See the [browser QA gallery](docs/TESTING.md#browser-qa-gallery) for fullscreen, Pause, Restart, resizing, and Chrome. Earlier captures remain in the [technical screenshot gallery](docs/TESTING.md#technical-screenshot-gallery).
+See the [BlockFall v0.1.0 browser gallery](docs/TESTING.md#browser-qa-gallery) and [technical gallery](docs/TESTING.md#technical-screenshot-gallery) for earlier releases and milestones.
 
 ## Available Pieces
 
 | Type | Prefab | Color |
 | --- | --- | --- |
-| O | [SquarePiece](Assets/Prefabs/SquarePiece.prefab) | Turquoise |
-| I | [LinePiece](Assets/Prefabs/LinePiece.prefab) | Golden-orange |
-| T | [TPiece](Assets/Prefabs/TPiece.prefab) | Purple |
-| S | [SPiece](Assets/Prefabs/SPiece.prefab) | Green |
-| Z | [ZPiece](Assets/Prefabs/ZPiece.prefab) | Red |
-| J | [JPiece](Assets/Prefabs/JPiece.prefab) | Blue |
-| L | [LPiece](Assets/Prefabs/LPiece.prefab) | Orange |
+| O | [SquarePiece](Assets/Prefabs/SquarePiece.prefab) | Ice white |
+| I | [LinePiece](Assets/Prefabs/LinePiece.prefab) | Glacier blue |
+| T | [TPiece](Assets/Prefabs/TPiece.prefab) | Lavender |
+| S | [SPiece](Assets/Prefabs/SPiece.prefab) | Mint turquoise |
+| Z | [ZPiece](Assets/Prefabs/ZPiece.prefab) | Indigo |
+| J | [JPiece](Assets/Prefabs/JPiece.prefab) | Slate blue |
+| L | [LPiece](Assets/Prefabs/LPiece.prefab) | Cyan |
 
 These seven four-block pieces make up the active pool. The three-cell CornerPiece and five-cell StairPiece remain in the project as inactive legacy assets. See the [prefab footprints](docs/ARCHITECTURE.md#prefab-footprints) for exact geometry.
 
