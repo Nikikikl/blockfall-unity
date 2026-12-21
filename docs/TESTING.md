@@ -483,9 +483,28 @@ Frozen Mosaic changes the presentation while retaining the seven-bag game loop, 
 
 Unity 6000.6.9f1 passed all 42 existing checks in an isolated project. The run covered 39 Play Mode cases, one Metal raster case for the landing guide, and two separate processes that wrote and reloaded a High Score record. The raster check verifies a visible stroke, a clear center, stable grid pixels, and occlusion by a solid block.
 
-The release candidate still needs a developer browser pass. The published v0.1.0 browser results earlier on this page apply to that release.
+### Developer browser validation
 
-### Captures and render cost
+On December 21, 2026, the developer completed the manual checks in Safari and Chrome against the checksum-verified Frozen Mosaic Web candidate.
+
+| Area | Developer-confirmed result |
+| --- | --- |
+| Presentation | The Main Menu, winter branding, all seven tile designs, small-window layout, and fullscreen worked. |
+| Gameplay | Movement, rotation, landing, NEXT, and the frost Ghost matching Hard Drop worked. Line clearing triggered the ice effect and updated the score and High Score. |
+| Session controls | Pause, Resume, Restart, Main Menu, and Game Over worked. The High Score survived Restart and reloading the same browser URL. |
+| Browser observations | The developer reported no noticeable freezes or new browser Console errors. Browser frame rate and frame times were unmeasured. |
+
+### Browser screenshot evidence
+
+The 12 original captures show the Tesselumi menu, active play in Safari and Chrome, the landing guide and NEXT, Pause, Game Over, and a fresh Safari run. The Safari HUD shows Score **400**, High Score **400**, **3** cleared lines, and **Level 1**. Game Over shows a final score of **400**. The following capture shows Score **0** and High Score **400**. The developer confirmed Restart between those two captures.
+
+| Safari Pause | Safari after Restart |
+| --- | --- |
+| <img src="images/gameplay/v011-safari-pause.png" alt="Paused Safari game with Resume, Restart and Main Menu, with the landing outline visible" width="160"> | <img src="images/gameplay/v011-safari-restart.png" alt="New Safari run with Score 0, High Score 400, Level 1 and zero cleared lines" width="160"> |
+
+See the [README gameplay gallery](../README.md#gameplay-screenshots) for the menu, 400-point run, Game Over, and Chrome gameplay. The stills show the visible states and counters. Ghost and Hard Drop matching, the ice-clear animation, persistence after browser reload, small-window and fullscreen behavior, and Console observations are developer-confirmed checks.
+
+### Unity captures and render cost
 
 The local captures are under `Builds/Tesselumi-v0.1.1/Evidence/`. The Unity fixture rendered the production scene at 720×1280 and 1280×720. It staged the seven-piece display, completed row, and blocked spawn so each visual state could be captured. It also checked the NEXT block count, menu-only snowfall, ice burst expiration, and the transition to Game Over.
 
