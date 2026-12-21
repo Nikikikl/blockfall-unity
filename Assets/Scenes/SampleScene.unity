@@ -922,6 +922,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b23779e11806e479d80ee61adf0b42f5, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  landingOutline: {fileID: 21300000, guid: 837e5c8169c13e2e1726b9fc0a9cec65, type: 3}
   piecePrefabs:
   - {fileID: 3835945524733648279, guid: 23adc5dd039894625a31828aec64742d, type: 3}
   - {fileID: 3835945524733648279, guid: 038f4e9c7714f4cc3bcd2b1987865d5e, type: 3}

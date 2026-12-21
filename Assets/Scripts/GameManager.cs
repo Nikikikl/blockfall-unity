@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
         MainMenu
     }
 
+    [SerializeField] private Sprite landingOutline;
     [SerializeField] private GameObject[] piecePrefabs;
     [SerializeField] private NextPiecePreview nextPiecePreview;
     [SerializeField] private GameObject pauseButton;
@@ -68,7 +69,7 @@ public class GameManager : MonoBehaviour
         highScore = Mathf.Max(0, PlayerPrefs.GetInt(HighScoreKey, 0));
         placedBlocksParent = new GameObject("PlacedBlocks").transform;
         placedBlocksParent.SetParent(transform, false);
-        ghostPreview = new GhostPiecePreview(transform);
+        ghostPreview = new GhostPiecePreview(transform, landingOutline);
         RefreshHud();
         RefreshLifecycleUI();
     }

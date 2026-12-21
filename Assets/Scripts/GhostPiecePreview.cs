@@ -2,13 +2,16 @@ using UnityEngine;
 
 internal sealed class GhostPiecePreview
 {
-    private const float Opacity = 0.3f;
+    private const float Opacity = 0.85f;
 
     private readonly GameObject root;
+    private readonly Sprite outline;
     private readonly SpriteRenderer[] blocks = new SpriteRenderer[4];
 
-    internal GhostPiecePreview(Transform owner)
+    internal GhostPiecePreview(Transform owner, Sprite outline)
     {
+        this.outline = outline;
+
         // Keep the visuals outside the active piece so its children remain the real blocks.
         root = new GameObject("GhostPiece");
         root.transform.SetParent(owner, true);
@@ -51,7 +54,7 @@ internal sealed class GhostPiecePreview
             SpriteRenderer block = blocks[i];
             block.transform.SetPositionAndRotation(source.position + offset, source.rotation);
             block.transform.localScale = source.lossyScale;
-            block.sprite = renderer.sprite;
+            block.sprite = outline ? outline : renderer.sprite;
             block.sharedMaterial = renderer.sharedMaterial;
             block.flipX = renderer.flipX;
             block.flipY = renderer.flipY;
