@@ -1,6 +1,25 @@
-# BlockFall v0.1.0 release candidate
+# Web Release Notes
 
-BlockFall is a keyboard-controlled falling-block puzzle for desktop browsers with WebGL 2 and WebAssembly. The v0.1.0 release candidate passed local Safari and Chrome validation on December 20, 2026, and awaits publication approval.
+## Tesselumi v0.1.1 local candidate
+
+The Frozen Mosaic build stays local while the working title and distribution requirements are reviewed. Keep the candidate files under the ignored `Builds/Tesselumi-v0.1.1/` folder. The ZIP includes the existing Unity and package notices and the Liberation Sans license. The separate checksum identifies the exact candidate archive.
+
+| Web archive | Compressed bytes | Uncompressed game payload bytes |
+| --- | ---: | ---: |
+| Published BlockFall v0.1.0 | 15,108,679 | 51,041,130 |
+| Tesselumi v0.1.1 candidate | 15,129,603 | 51,059,554 |
+
+The game payload is the HTML shell and four Unity player files. Archive sizes include each release’s notices. The candidate built with zero errors and the same three TextMeshPro IL2CPP warnings listed below. The ZIP passed an integrity check, and the loopback server returned the exact extracted player files.
+
+```text
+b588fd9cf723523d0c01e4b03d06c5e0905dfe20c873de2f508f418618b30fa0  Tesselumi-v0.1.1-Web.zip
+```
+
+See the [local browser checklist](TESTING.md#desktop-browser-review). Desktop browser and hosted checks from the v0.1.0 release do not establish compatibility for this build.
+
+## BlockFall v0.1.0 published release
+
+BlockFall is a keyboard-controlled falling-block puzzle for desktop browsers with WebGL 2 and WebAssembly. The v0.1.0 release passed local Safari and Chrome validation on December 20, 2026.
 
 ## Publication artifacts
 

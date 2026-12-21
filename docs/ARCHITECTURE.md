@@ -4,15 +4,23 @@
 
 | Component | Role |
 | --- | --- |
-| [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines. |
+| [BoardGrid](../Assets/Scripts/BoardGrid.cs) | Draws 11 vertical and 21 horizontal grid lines over the recessed board and aurora layers. |
 | [BoardFraming](../Assets/Scripts/BoardFraming.cs) | Keeps the camera aligned with the scaled HUD at 22 reference pixels per board cell. |
 | [Piece prefabs](../Assets/Prefabs/) | Seven active four-block tetrominoes and two preserved legacy pieces. |
 | [PieceMovement](../Assets/Scripts/PieceMovement.cs) | Handles keyboard input and timed falling. Checks each block's destination before moving and exposes the locked state. |
 | [GameManager](../Assets/Scripts/GameManager.cs) | Owns the board, game state, progression, and high score. Handles landings, spawns pieces, and refreshes the HUD. |
 | [SevenBagRandomizer](../Assets/Scripts/SevenBagRandomizer.cs) | Shuffles and yields the seven prefab indices for one session using an injected `System.Random`. |
 | [NextPiecePreview](../Assets/Scripts/NextPiecePreview.cs) | Draws the queued prefab as centered UI blocks and removes the previous preview. |
-| [GhostPiecePreview](../Assets/Scripts/GhostPiecePreview.cs) | Reuses four world-space sprites to show the active piece's Hard Drop landing. |
+| [GhostPiecePreview](../Assets/Scripts/GhostPiecePreview.cs) | Reuses four world-space frost outlines to show the active piece's Hard Drop landing. |
+| [MenuSnowfall](../Assets/Scripts/MenuSnowfall.cs) | Updates 24 non-interactive UI flakes while the main-menu emblem is active. |
+| [IceClearEffect](../Assets/Scripts/IceClearEffect.cs) | Reuses up to 32 shards after rows clear and hides the effect when gameplay leaves the Playing state. |
 | [SampleScene](../Assets/Scenes/SampleScene.unity) | Connects the manager to the seven active prefabs, TextMeshPro labels, preview panel, and lifecycle UI. The Canvas buttons call the manager's public actions. |
+
+## Frozen Mosaic Presentation
+
+The seven active prefabs keep their original child positions and rotation pivots. Each has a frosted sprite, a tint, and a distinct crystal marking. Registered blocks retain their renderers after landing. NEXT uses the queued prefab’s sprites and tints directly.
+
+The landing guide uses a transparent center and a visible frost stroke. Its position still comes from the same drop distance used by Hard Drop. The menu and row-clear effects do not consume the piece generator’s random sequence. The Unity product identifier and `BlockFall.HighScore` key keep their existing values. Web saves also depend on how the browser identifies the hosted game.
 
 ## Game Loop
 

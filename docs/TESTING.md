@@ -474,3 +474,30 @@ These Unity screenshots show earlier milestones, from the empty board to the fir
 **Landing**. The square locks at the bottom, and the Unity Console shows one `Piece landed!` message.
 
 <img src="images/piece-landed.png" alt="Square at the bottom of the board with one Piece landed message in the Unity Console" width="520">
+
+## Frozen Mosaic v0.1.1 candidate
+
+Frozen Mosaic changes the presentation while retaining the seven-bag game loop, board geometry, input bindings, scoring, and save key. The landing guide checks still compare its cells against Hard Drop and test the draw order against solid blocks. The approved art change moves the raster sample to the frost stroke and checks that the center is transparent. The scene tests expect the Tesselumi menu title.
+
+### Automated Unity checks
+
+Unity 6000.6.9f1 passed all 42 existing checks in an isolated project. The run covered 39 Play Mode cases, one Metal raster case for the landing guide, and two separate processes that wrote and reloaded a High Score record. The raster check verifies a visible stroke, a clear center, stable grid pixels, and occlusion by a solid block.
+
+The release candidate still needs a developer browser pass. The published v0.1.0 browser results earlier on this page apply to that release.
+
+### Captures and render cost
+
+The local captures are under `Builds/Tesselumi-v0.1.1/Evidence/`. The Unity fixture rendered the production scene at 720×1280 and 1280×720. It staged the seven-piece display, completed row, and blocked spawn so each visual state could be captured. It also checked the NEXT block count, menu-only snowfall, ice burst expiration, and the transition to Game Over.
+
+A separate Unity Metal check rendered the same static portrait board and active square for both versions. It timed 60 world renders with a one-pixel readback after 10 warmup renders. The median was 0.690 ms for v0.1.0 and 0.960 ms for v0.1.1. The 95th percentiles were 0.912 and 1.907 ms. These measurements exclude the HUD and browser and do not establish browser frame rates. The new source PNGs total 17,435 bytes. The effects cap their pools at 24 menu flakes and 32 ice shards.
+
+### Desktop browser review
+
+Serve only the extracted candidate Web folder. From the repository root, run `python3 -m http.server 8765 --bind 127.0.0.1 --directory Builds/Tesselumi-v0.1.1/Web` and open `http://127.0.0.1:8765/` in Safari or Chrome.
+
+1. Check that the title, emblem, tagline, snowfall, and Play button remain readable at portrait and landscape sizes. Resize the window and enter and exit fullscreen.
+2. Start a game and click the canvas. Check Left/Right, X/Z, the Down Arrow, Space, and Escape. Compare NEXT with the following spawn and the frost outline with the actual Hard Drop landing.
+3. Look at all seven pieces over at least one full bag. Check that active, landed, and NEXT tiles keep their markings and colors. Fill a row and check the short ice burst, the block shift, and the score.
+4. Use Resume, Restart, and Main Menu from Pause. Block the spawn to exercise Game Over, then try Restart and Main Menu. Check that snowfall appears only in the main menu.
+5. Set a high score, refresh, and close and reopen the same URL. Keep the same browser profile and URL for the persistence check. A new local port or hosted path can have separate storage.
+6. In the browser’s developer tools, check for Console errors and verify that the loader, framework, WebAssembly, and game data requests succeed.

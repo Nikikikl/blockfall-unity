@@ -1,10 +1,14 @@
-# BlockFall
+# Tesselumi · Frozen Mosaic
 
 A playable falling-block game built with C# and Unity 6.6. Rotate and stack seven standard tetrominoes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
+
+**Every piece finds its place.** Tesselumi is the local name for the v0.1.1 winter candidate. The published v0.1.0 release uses the BlockFall name. [Frozen Mosaic testing and local preview](docs/TESTING.md#frozen-mosaic-v011-candidate).
 
 [Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Web build](docs/RELEASE.md)
 
 ## Gameplay Screenshots
+
+These screenshots show the published BlockFall v0.1.0 release.
 
 | Main Menu | Safari at Level 2 | Game Over |
 | --- | --- | --- |
@@ -28,7 +32,7 @@ These seven four-block pieces make up the active pool. The three-cell CornerPiec
 
 ## Current Status
 
-Stack the seven pieces on a 10×20 board. Each complete seven-piece bag contains every tetromino exactly once. Shuffling a fresh bag limits the gap between copies of any shape to 12 intervening pieces. Consecutive pieces can still match where two bags meet. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. Choose **Play** in the **BlockFall** menu to start. From **PAUSED** or **GAME OVER**, choose **Restart** for a fresh run or **Main Menu** to end the session.
+Stack the seven pieces on a 10×20 board. Each complete seven-piece bag contains every tetromino exactly once. Shuffling a fresh bag limits the gap between copies of any shape to 12 intervening pieces. Consecutive pieces can still match where two bags meet. A piece locks when it can no longer fall. **NEXT** shows the queued piece, which spawns if its starting cells are clear. A blocked spawn clears the preview and shows **GAME OVER** over the finished board. Choose **Play** in the **Tesselumi** menu to start. From **PAUSED** or **GAME OVER**, choose **Restart** for a fresh run or **Main Menu** to end the session.
 
 Full rows disappear and the blocks above them shift down. **Lines** counts every cleared row. Each 10 lines raises **Level** by one and speeds up automatic falling until the interval reaches 0.10 seconds. Score and High Score sit above the board, with NEXT, Level, Lines, and Pause to the right. A control guide appears below the board. The camera and HUD scale together in portrait and landscape. New highs are saved locally as they are earned.
 
@@ -94,7 +98,7 @@ Select the extracted project in the Hub to open it.
 3. Open the **Game** tab. If it is hidden, choose **Window > General > Game**.
 4. Open the Game view's aspect ratio dropdown and choose **Portrait 9:16** or a landscape aspect ratio. This sets the preview's width-to-height ratio.
 5. If that option is missing, choose **Add** (the **+** button) in the dropdown. Set **Type: Aspect Ratio**, **Width: 9**, and **Height: 16**. Enter **Portrait 9:16** as the label, confirm with **OK**, and select the new entry.
-6. Click the **Play** button at the top of the Editor. Choose **Play** in the BlockFall menu.
+6. Click the **Play** button at the top of the Editor. Choose **Play** in the Tesselumi menu.
 
 This is an Editor preview setting. A custom aspect ratio added on one computer may be missing on another; add it there using the same steps if needed.
 
@@ -113,6 +117,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 | Path | Purpose |
 | --- | --- |
 | [Assets/Scenes/SampleScene.unity](Assets/Scenes/SampleScene.unity) | Main scene with the board, game manager, HUD, and session menus. |
+| [Assets/Art/FrozenMosaic/](Assets/Art/FrozenMosaic/) | Original ice tiles, markings, aurora, frost outline, and menu emblem. |
 | [Assets/Prefabs/](Assets/Prefabs/) | Seven active tetrominoes and two inactive legacy pieces. |
 | [Assets/Scripts/](Assets/Scripts/) | Grid drawing, camera framing, piece movement, the game loop, and previews. |
 | [Assets/TextMesh Pro/](Assets/TextMesh%20Pro/) | Bundled TMP resources, including the Liberation Sans font and license. |
@@ -133,7 +138,7 @@ The BlockFall developer reserves all rights in the original project code, artwor
 
 ## Development Roadmap
 
-**Published through Step 138.** The local v0.1.0 candidate has passed Unity regression checks and desktop browser QA and awaits publication approval.
+**Published through v0.1.0.** The Frozen Mosaic presentation is under local review for v0.1.1.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
