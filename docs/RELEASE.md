@@ -2,6 +2,8 @@
 
 ## Tesselumi v0.1.1 — Frozen Mosaic
 
+Published on itch.io on December 22, 2026. [Play for free in your desktop browser](https://nikikikl.itch.io/tesselumi) · [GitHub Release and verified ZIP](https://github.com/Nikikikl/blockfall-unity/releases/tag/v0.1.1).
+
 The Frozen Mosaic candidate passed developer validation in desktop Safari and Chrome on December 21, 2026. A Safari run reached 400 points, three cleared lines, and Level 1. Restart retained High Score 400, and the developer confirmed persistence after a browser reload. The same candidate passed 42 automated Unity checks before browser validation. See the [developer validation and screenshot evidence](TESTING.md#developer-browser-validation).
 
 Keep the candidate files under the ignored `Builds/Tesselumi-v0.1.1/` folder. The ZIP includes the existing Unity and package notices and the Liberation Sans license. The separate checksum identifies the exact tested archive.
@@ -19,7 +21,7 @@ b588fd9cf723523d0c01e4b03d06c5e0905dfe20c873de2f508f418618b30fa0  Tesselumi-v0.1
 
 ### Public Web package
 
-The separate `Tesselumi-v0.1.1-Web-Public.zip` adds a visible footer notice and an accessible local terms page. It retains all four Unity player files and all third-party notices byte for byte. The original, manually tested ZIP and its checksum remain unchanged. Use the public package for the GitHub attachment and manual itch.io upload.
+The separate `Tesselumi-v0.1.1-Web-Public.zip` adds a visible footer notice and an accessible local terms page. It retains all four Unity player files and all third-party notices byte for byte. The original, manually tested ZIP and its checksum remain unchanged. This package is the GitHub release attachment and the build the developer uploaded to itch.io.
 
 | Public package | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -27,9 +29,9 @@ The separate `Tesselumi-v0.1.1-Web-Public.zip` adds a visible footer notice and 
 
 ### Release readiness
 
-- **Local validation complete.** The developer passed the [desktop browser checklist](TESTING.md#desktop-browser-review). Browser performance was unmeasured. Hosted behavior, Firefox, and mobile remain unverified for this candidate.
-- **Public package approved.** The developer passed all 10 [Safari and Chrome smoke checks](TESTING.md#public-web-package-smoke-test) and approved GitHub publication. The notice gives players an opportunity to review the [Web player terms](PLAYER-TERMS.md) before play. Enforceability is not guaranteed. The developer accepted the remaining name similarity risk.
-- **Hosted verification pending.** Use the same archive for hosted testing and check loading, layout, fullscreen, browser Console and Network activity, and High Score persistence on the hosted origin.
+- **Local validation complete.** The developer passed the [desktop browser checklist](TESTING.md#desktop-browser-review) in Safari and Chrome. All 42 automated Unity checks passed before publication.
+- **Public package verified.** The developer passed all 10 [Safari and Chrome smoke checks](TESTING.md#public-web-package-smoke-test) before GitHub publication. The notice gives players an opportunity to review the [Web player terms](PLAYER-TERMS.md) before play. Enforceability is not guaranteed. The developer accepted the remaining name similarity risk.
+- **Hosting verified.** In Chrome on itch.io, the developer reached **2,100 points, 20 cleared lines, and Level 3** and confirmed that High Score persists between sessions. An independent unsigned-in check reached the hosted main menu and opened the Player Terms. Hosted Safari, Firefox, and mobile remain unverified. Browser performance was unmeasured. See the [hosted validation record](TESTING.md#hosted-itchio-validation).
 
 ## BlockFall v0.1.0 published release
 
