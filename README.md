@@ -2,7 +2,11 @@
 
 A playable falling-block game built with C# and Unity 6.6. Rotate and stack seven standard tetrominoes on a 10×20 board, clear rows to raise the difficulty, and try to beat your local high score.
 
-**Every piece finds its place.** Tesselumi is the local name for the v0.1.1 winter candidate. The published v0.1.0 release uses the BlockFall name. [Frozen Mosaic testing and local preview](docs/TESTING.md#frozen-mosaic-v011-candidate).
+**Every piece finds its place.** Tesselumi is free to play in desktop browsers.
+
+**[Play on itch.io](https://nikikikl.itch.io/tesselumi)** · [v0.1.1 — Frozen Mosaic on GitHub](https://github.com/Nikikikl/blockfall-unity/releases/tag/v0.1.1)
+
+Public itch.io release · December 22, 2026.
 
 [Gameplay](#gameplay-screenshots) · [Available pieces](#available-pieces) · [Play locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Web build](docs/RELEASE.md)
 
@@ -130,7 +134,7 @@ When a piece locks, `GameManager` records occupancy in `occupiedCells` and store
 
 The developer validated the local Frozen Mosaic Web candidate in desktop Safari and Chrome on December 21, 2026. The Safari run reached **400 points, three cleared lines, and Level 1**. The developer confirmed that High Score survived restarting the run and reloading the page. The candidate passed **42 automated Unity checks**. See the [validation record](docs/TESTING.md#developer-browser-validation).
 
-Tesselumi requires a keyboard. Firefox, mobile play, hosted behavior, and measured browser performance are outside the verified scope. A browser or embed can restrict access to the local High Score. See the [local release readiness notes](docs/RELEASE.md#release-readiness).
+The developer also tested the public itch.io build in desktop Chrome. Tesselumi requires a keyboard. Hosted Safari, Firefox, and mobile play remain unverified, and browser performance was unmeasured. A browser or embed can restrict access to the local High Score. See the [release record](docs/RELEASE.md#release-readiness).
 
 ## Source and Asset Rights
 
@@ -138,7 +142,7 @@ The BlockFall developer reserves all rights in the original project code, artwor
 
 ## Development Roadmap
 
-**Published through v0.1.0.** Frozen Mosaic v0.1.1 has passed local validation and is pending publication review.
+**Published through v0.1.1.** Frozen Mosaic is live on GitHub and itch.io.
 
 - [x] Draw the board and add square movement, gravity, Soft Drop, and Hard Drop.
 - [x] Lock pieces, detect collisions, spawn the next piece, and stop on a blocked spawn.
@@ -158,6 +162,6 @@ The BlockFall developer reserves all rights in the original project code, artwor
 - [x] Steps 144–145 · Configure and generate a local Web build.
 - [x] Steps 146–148 · Verify locally in Safari and Chrome, review release security, and complete final regression checks.
 - [x] Step 149 · Prepare the local release archive, notes, and publishing checklist.
-- [ ] After approval, verify the hosted itch.io preview and publish v0.1.0.
+- [x] Publish Frozen Mosaic v0.1.1 and verify hosted play on itch.io.
 
 The release plan prioritizes a stable, playable build. Nonessential features and full mobile optimization are deferred.
