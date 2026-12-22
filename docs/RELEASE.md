@@ -20,7 +20,7 @@ b588fd9cf723523d0c01e4b03d06c5e0905dfe20c873de2f508f418618b30fa0  Tesselumi-v0.1
 ### Release readiness
 
 - **Local validation complete.** The developer passed the [desktop browser checklist](TESTING.md#desktop-browser-review). Browser performance was unmeasured. Hosted behavior, Firefox, and mobile remain unverified for this candidate.
-- **Publication pending.** Tesselumi remains a working title pending name clearance. Unity distribution requirements and the player-facing terms remain open. See the [distribution review](LICENSING.md#release-status-and-distribution-checks).
+- **Publication pending.** The developer selected Tesselumi and accepted the remaining name similarity risk. The [Web player terms](PLAYER-TERMS.md) are ready for release notes. The original ZIP predates these terms, so a direct asset download can lead to play without displaying them. See the [distribution review](LICENSING.md#release-status-and-distribution-checks).
 - **Hosted verification pending.** After publication approval, use the same archive for hosted testing and check loading, layout, fullscreen, browser Console and Network activity, and High Score persistence on the hosted origin.
 
 ## BlockFall v0.1.0 published release
