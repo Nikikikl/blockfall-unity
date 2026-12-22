@@ -510,6 +510,20 @@ The local captures are under `Builds/Tesselumi-v0.1.1/Evidence/`. The Unity fixt
 
 A separate Unity Metal check rendered the same static portrait board and active square for both versions. It timed 60 world renders with a one-pixel readback after 10 warmup renders. The median was 0.690 ms for v0.1.0 and 0.960 ms for v0.1.1. The 95th percentiles were 0.912 and 1.907 ms. These measurements exclude the HUD and browser and do not establish browser frame rates. The new source PNGs total 17,435 bytes. The effects cap their pools at 24 menu flakes and 32 ice shards.
 
+### Public Web package smoke test
+
+The developer confirmed all 10 manual checks on `Tesselumi-v0.1.1-Web-Public.zip`, with each check passing in desktop Safari and Chrome.
+
+| Check | Safari | Chrome |
+| --- | --- | --- |
+| Player terms notice is visible before Play | Pass | Pass |
+| The local player terms link opens | Pass | Pass |
+| Keyboard controls work after clicking Play | Pass | Pass |
+| The layout remains usable in a narrow window | Pass | Pass |
+| Entering and exiting fullscreen works | Pass | Pass |
+
+The four Unity player files match those used for the earlier 42 automated Unity checks byte for byte. Hosted behavior and browser performance remain unverified.
+
 ### Desktop browser review
 
 Serve only the extracted candidate Web folder. From the repository root, run `python3 -m http.server 8765 --bind 127.0.0.1 --directory Builds/Tesselumi-v0.1.1/Web` and open `http://127.0.0.1:8765/` in Safari or Chrome.
