@@ -522,7 +522,15 @@ The developer confirmed all 10 manual checks on `Tesselumi-v0.1.1-Web-Public.zip
 | The layout remains usable in a narrow window | Pass | Pass |
 | Entering and exiting fullscreen works | Pass | Pass |
 
-The four Unity player files match those used for the earlier 42 automated Unity checks byte for byte. Hosted behavior and browser performance remain unverified.
+The four Unity player files match those used for the earlier 42 automated Unity checks byte for byte.
+
+### Hosted itch.io validation
+
+The developer published [Tesselumi on itch.io](https://nikikikl.itch.io/tesselumi) on December 22, 2026 and tested the public build in desktop Chrome. Unity WebGL loaded, and the developer verified keyboard controls, scoring, line clearing, level progression, the Ghost and NEXT previews, Game Over and restart, High Score persistence between sessions, fullscreen, and the Player Terms notice. The hosted run reached **2,100 points, 20 cleared lines, and Level 3**.
+
+An independent check received HTTP 200 from the public page without authentication. In a separate unsigned-in browser session, **Run game** loaded the Tesselumi main menu and the Player Terms link opened the hosted terms. The gameplay and persistence results above are from the developer’s longer run.
+
+Hosted Safari, Firefox, and mobile remain unverified. Browser performance was unmeasured.
 
 ### Desktop browser review
 
